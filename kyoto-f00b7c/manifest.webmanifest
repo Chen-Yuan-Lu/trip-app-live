@@ -1,0 +1,21 @@
+{
+  "name": "京都關西・鐵道秘境與海港美食 10 日",
+  "short_name": "關西鐵道遊",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FBF8F3",
+  "theme_color": "#9F1239",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

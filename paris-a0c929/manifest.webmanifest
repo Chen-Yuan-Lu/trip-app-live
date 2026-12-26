@@ -1,0 +1,21 @@
+{
+  "name": "巴黎 8 天在地巷弄職人與老城深度漫遊",
+  "short_name": "巴黎 8 天職人老城",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FBF8F3",
+  "theme_color": "#1E3A8A",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

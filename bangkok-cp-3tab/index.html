@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="曼谷CP快閃" />
+  <meta name="theme-color" content="#1D4ED8" id="theme-color-meta" />
+  <title>🇹🇭 曼谷極致 CP 4天快閃</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg: #FBF8F3;
+      --bg-elevated: #FFFFFF;
+      --bg-soft: #F2ECE1;
+      --text: #1B1917;
+      --text-muted: #676058;
+      --border: #E7DFD2;
+      --primary: #1D4ED8;
+      --primary-dark: #163CA8;
+      --primary-soft: rgba(15, 118, 110, 0.14);
+      --primary-text: #FFFFFF;
+      --accent: #D97706;
+      --accent-soft: rgba(217, 119, 6, 0.14);
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --shadow: 0 2px 10px rgba(27, 25, 23, 0.06);
+      --radius: 16px;
+      --nav-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    body.dark-mode {
+      --bg: #0B0E17;
+      --bg-elevated: #141928;
+      --bg-soft: #1E2538;
+      --text: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --border: #283149;
+      --primary: #8B5CF6;
+      --primary-dark: #5B21B6;
+      --primary-soft: rgba(139, 92, 246, 0.22);
+      --primary-text: #FFFFFF;
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.18);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.18);
+      --ok: #4ADE80;
+      --ok-soft: rgba(74, 222, 128, 0.16);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      --nav-bg: rgba(15, 19, 32, 0.94);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand { min-width: 0; }
+    .brand h1 {
+      margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand .sub {
+      font-size: 11px; color: var(--text-muted); font-weight: 500;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px; font-weight: 700;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+      transition: transform 0.1s ease, background 0.2s ease;
+    }
+    .pill-btn:active { transform: scale(0.95); }
+    .pill-btn.mode-dark {
+      background: linear-gradient(135deg, #4C1D95, #7C3AED);
+      color: #FFF; border-color: transparent;
+    }
+    .pill-btn.home-btn {
+      background: var(--primary); color: var(--primary-text); border-color: transparent;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 14px calc(86px + env(safe-area-inset-bottom));
+    }
+
+    .section-view { display: none; animation: fadeIn 0.2s ease; }
+    .section-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Horizontal Scrollers */
+    .h-scroll {
+      display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .h-scroll::-webkit-scrollbar { display: none; }
+
+    .day-chip {
+      flex: 0 0 auto;
+      min-width: 68px;
+      padding: 10px 10px 8px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .day-chip .d-date { font-size: 13px; font-weight: 800; }
+    .day-chip .d-wk { font-size: 11px; color: var(--text-muted); }
+    .day-chip .d-ico { font-size: 14px; margin-top: 2px; }
+    .day-chip.active {
+      background: var(--primary); color: #FFF; border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+    .day-chip.active .d-wk { color: rgba(255,255,255,0.85); }
+    .day-chip .fest-dot {
+      position: absolute; top: 2px; right: 4px; font-size: 9px; line-height: 1;
+    }
+
+    /* Filter Chips */
+    .filter-chip {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 13px; font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: var(--primary); color: #FFF; border-color: var(--primary);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #FFF; border: none;
+    }
+    body.dark-mode .hero-card {
+      background: linear-gradient(135deg, #2E1065, #5B21B6);
+    }
+    .hero-card .muted { color: rgba(255,255,255,0.88); font-size: 13px; }
+    .hero-title { font-size: 18px; font-weight: 800; margin: 2px 0 6px; line-height: 1.3; }
+    .weather-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .w-badge {
+      background: rgba(255,255,255,0.18);
+      padding: 4px 9px; border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+    }
+
+    .card-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    }
+    .card-head > .badge { flex-shrink: 0; white-space: nowrap; }
+    .card-title { font-size: 16px; font-weight: 800; margin: 0; line-height: 1.3; }
+    .card-time {
+      font-size: 12px; font-weight: 700; color: var(--primary);
+      margin-bottom: 3px; display: inline-block;
+    }
+    .card-desc { font-size: 13.5px; color: var(--text-muted); margin: 6px 0 0; }
+    .card-addr {
+      font-size: 12px; color: var(--text-muted); margin-top: 6px;
+      background: var(--bg-soft); padding: 6px 9px; border-radius: 10px;
+      word-break: break-word;
+    }
+    .price-box {
+      font-size: 12.5px; margin-top: 7px; padding: 7px 10px; border-radius: 10px;
+      background: var(--accent-soft); color: var(--text); line-height: 1.45;
+      border-left: 3px solid var(--accent);
+    }
+    .price-box strong { color: var(--accent); }
+
+    /* Multi-Option Sub-Links */
+    .opt-links-wrap { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .opt-link-item {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 10px;
+    }
+    .opt-link-name {
+      font-size: 13px; font-weight: 800; margin-bottom: 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .opt-link-item .btn-row { margin-top: 0; }
+    .opt-link-item .act-btn { padding: 7px 8px; font-size: 12px; min-width: 76px; }
+
+    /* Badges */
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: var(--bg-soft); color: var(--text-muted);
+    }
+    .badge.p0 { background: var(--danger-soft); color: var(--danger); }
+    .badge.saved { background: var(--primary-soft); color: var(--primary); }
+    .badge.fest { background: var(--accent-soft); color: var(--accent); }
+    .badge.ok { background: var(--ok-soft); color: var(--ok); }
+    .badge.warn { background: var(--danger-soft); color: var(--danger); }
+
+    /* Action Buttons Row */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+    .act-btn {
+      flex: 1 1 auto;
+      min-width: 92px;
+      text-decoration: none;
+      text-align: center;
+      padding: 9px 10px;
+      border-radius: 11px;
+      font-size: 13px; font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: transform 0.1s ease;
+    }
+    .act-btn:active { transform: scale(0.97); }
+    .act-btn.map { background: var(--primary); color: #FFF; border-color: transparent; }
+    .act-btn.book { background: var(--accent); color: #FFF; border-color: transparent; }
+    .act-btn.booked-on { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+
+    /* Search Input */
+    .search-box {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 15px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); }
+
+    /* Segmented Control */
+    .seg-control {
+      display: flex; background: var(--bg-soft); padding: 4px;
+      border-radius: 12px; margin-bottom: 12px; gap: 4px;
+    }
+    .seg-btn {
+      flex: 1; padding: 8px 6px; border: none; border-radius: 9px;
+      background: transparent; color: var(--text-muted);
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--bg-elevated); color: var(--text);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    /* Section Header */
+    .sec-h {
+      font-size: 14px; font-weight: 800; color: var(--text-muted);
+      letter-spacing: 0.3px;
+      margin: 18px 2px 8px; display: flex; align-items: center; gap: 6px;
+    }
+
+    /* Currency Converter */
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .calc-input {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg-soft);
+      color: var(--text); font-size: 18px; font-weight: 800; outline: none;
+    }
+    .quick-amts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .quick-amt {
+      padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text); font-size: 12px; font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid var(--border); cursor: pointer;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-box {
+      width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0;
+      border: 2px solid var(--primary); display: flex; align-items: center;
+      justify-content: center; font-size: 13px; font-weight: 800; margin-top: 1px;
+    }
+    .check-item.done .check-box { background: var(--primary); color: #FFF; }
+    .check-item.done .check-text { text-decoration: line-through; opacity: 0.55; }
+
+    /* Pronunciation Table */
+    .pron-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .pron-row {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 11px;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .pron-top {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pron-zh { font-size: 13px; font-weight: 800; color: var(--text); }
+    .pron-local { font-size: 13px; font-weight: 700; color: var(--primary); }
+    .pron-ph { font-size: 14px; font-weight: 800; color: var(--accent); letter-spacing: 0.2px; }
+    .pron-tip { font-size: 12px; color: var(--text-muted); }
+
+    /* Phrase Card */
+    .phrase-card {
+      padding: 12px; border-radius: 13px; background: var(--bg-soft);
+      margin-bottom: 8px; cursor: pointer; border: 1px solid var(--border);
+    }
+    .phrase-zh { font-size: 13px; color: var(--text-muted); font-weight: 700; }
+    .phrase-local { font-size: 16px; font-weight: 800; margin-top: 3px; }
+    .phrase-en { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      display: grid;
+    }
+    .nav-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 5px 2px; cursor: pointer; font-size: 11px; font-weight: 700;
+    }
+    .nav-btn .ico { font-size: 20px; line-height: 1.1; }
+    .nav-btn.active { color: var(--primary); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(0, 0, 0, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 460px;
+      background: var(--bg-elevated); color: var(--text);
+      border-radius: 22px; padding: 22px 18px;
+      border: 1px solid var(--border); text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .big-local {
+      font-size: 25px; font-weight: 900; line-height: 1.3; margin: 12px 0;
+      word-break: break-word;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: calc(82px + env(safe-area-inset-bottom));
+      left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #18181B; color: #FFF; padding: 10px 16px;
+      border-radius: 999px; font-size: 13px; font-weight: 700;
+      opacity: 0; pointer-events: none; z-index: 99;
+      transition: all 0.22s ease; white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .safety-box {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 12px 13px; border-radius: 12px; margin-bottom: 12px;
+      font-size: 13.5px;
+    }
+    .safety-box ul { margin: 6px 0 0; padding-left: 18px; }
+    .safety-box li { margin-bottom: 5px; }
+
+    /* Weather Freshness Reminder Banner */
+    .weather-banner {
+      border: 1px solid #F59E0B;
+      border-left: 4px solid #D97706;
+      background: #FEF3C7;
+      color: #78350F;
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    body.dark-mode .weather-banner {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      border-left-color: #F59E0B;
+      color: #FEF3C7;
+    }
+    .weather-banner-head {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 6px; margin-bottom: 6px;
+    }
+    .weather-banner-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px;
+      background: rgba(217, 119, 6, 0.16); color: #92400E;
+    }
+    body.dark-mode .weather-banner-badge {
+      background: rgba(245, 158, 11, 0.25); color: #FDE68A;
+    }
+    .weather-banner-meta {
+      font-size: 11px; font-weight: 600; opacity: 0.82;
+    }
+    .weather-banner-text {
+      font-size: 13px; font-weight: 700; line-height: 1.48;
+      margin: 0; word-break: break-word; overflow-wrap: anywhere;
+    }
+    .weather-banner-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      margin-top: 9px; width: 100%;
+      padding: 9px 12px; border-radius: 11px;
+      background: #D97706; color: #FFFFFF;
+      text-decoration: none; font-size: 13px; font-weight: 800;
+      border: none; cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .weather-banner-btn:active { transform: scale(0.98); background: #B45309; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="app-title">🇹🇭 曼谷極致 CP 4天快閃</h1>
+      <div class="sub" id="mode-subtitle"></div>
+    </div>
+    <div class="top-actions" id="top-actions"></div>
+  </header>
+
+  <main id="app-main">
+    <!-- TAB 1: ITINERARY -->
+    <section id="tab-itinerary" class="section-view active">
+      <div class="h-scroll" id="day-selector"></div>
+      <div id="day-content"></div>
+    </section>
+
+    <!-- TAB 2: PLACES & BOOKING -->
+    <section id="tab-places" class="section-view">
+      <input type="search" id="place-search" class="search-box" placeholder="🔍 搜尋餐廳、景點、必點、地址..." />
+      <div class="h-scroll" id="place-filters"></div>
+      <div id="places-count" style="font-size:12px;color:var(--text-muted);margin:0 2px 8px;"></div>
+      <div id="places-list"></div>
+    </section>
+
+    <!-- DYNAMIC CUSTOM TABS (0-2 injected by JS) -->
+    <div id="custom-tabs-host"></div>
+
+    <!-- LAST TAB: TOOLS -->
+    <section id="tab-tools" class="section-view">
+      <div id="tools-root"></div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation (dynamically built for 3-5 tabs) -->
+  <nav class="bottom-nav" id="bottom-nav"></nav>
+
+  <!-- Fullscreen Phrase / Driver Card Modal -->
+  <div class="modal-backdrop" id="phrase-modal">
+    <div class="modal-sheet" id="modal-sheet">
+      <div id="modal-tag" class="badge fest" style="display:inline-block;"></div>
+      <div id="modal-local" class="big-local"></div>
+      <div id="modal-zh" style="font-size:15px;font-weight:700;margin-bottom:4px;"></div>
+      <div id="modal-en" style="font-size:13px;color:var(--text-muted);margin-bottom:16px;"></div>
+      <div class="btn-row">
+        <button class="act-btn map" id="modal-copy-btn" type="button">📋 複製文字</button>
+        <button class="act-btn" id="modal-close-btn" type="button">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    window.__TRIP_DATA__ = {"meta":{"slug":"bangkok-cp-3tab","title":"🇹🇭 曼谷極致 CP 4天快閃","shortTitle":"曼谷CP快閃","subtitle":"⚡ 極簡 3 分頁 · 精算美食與交通","darkSubtitle":"🌙 夜間模式 · 曼谷極致 CP","destination":"Bangkok, Thailand","badgeCode":"TH","themeColor":"#1D4ED8","accentColor":"#D97706","partyLabel":"👥 4人好友・主揪方案","persona":"budget_cp_hacker","dietaryAvoid":["不吃牛"],"copySuccessMsg":"✅ 已複製泰文地址，直接貼到 Grab / Bolt！"},"hotel":{"name":"Eastin Grand Hotel Phayathai","localAddress":"18 Phaya Thai Rd, Thung Phaya Thai, Ratchathewi, Bangkok","englishAddress":"Direct link to BTS Phaya Thai & Airport Rail Link","driverPromptLocal":"ไปโรงแรม Eastin Grand Hotel Phayathai (ติด BTS พญาไท)","driverPromptZh":"請載我回 Eastin Grand Phayathai 飯店（BTS Phaya Thai 站共構）","driverPromptEn":"Please take me to Eastin Grand Hotel Phayathai (BTS Phaya Thai).","mapQuery":"Eastin Grand Hotel Phayathai Bangkok","flightsSummary":["✈️ 推薦連假：2027/04/03–04/06（清明兒童節免請假直休 4 天！）","🏨 選址邏輯：機場快線直達免塞車，省下 60 分鐘曼谷市區車陣"]},"currency":{"localCode":"THB","localLabel":"🇹🇭 泰銖 (THB)","homeCode":"TWD","homeLabel":"🇹🇼 台幣 (TWD)","localPerHome":1.08,"hint":"參考匯率 1 TWD ≈ 1.08 THB（實務幾乎 1:1，去 SuperRich 綠標換最優！）","quickAmounts":[{"label":"100฿","value":100},{"label":"300฿","value":300},{"label":"500฿","value":500},{"label":"1,000฿","value":1000},{"label":"3,000฿","value":3000}]},"categories":[{"id":"street","label":"🍜 必比登小吃"},{"id":"seafood","label":"🦞 活蝦海鮮"},{"id":"sight","label":"🏛️ 景點市集"}],"places":[{"id":"jeh-o","name":"Jeh O Chula (米其林必比登酸辣媽媽麵)","cat":"street","p0":true,"saved":true,"rating":"4.3 (14,000+)","tag":"🍜 必先買快通｜省排隊 90 分鐘","hours":"16:30–00:00","mustTry":"海鮮脆皮豬冬蔭功媽媽麵、脆皮燒肉、生醃鮭魚","price":"人均約 300–450 THB（約 NT$280–420）","note":"現場排隊 1.5 小時起跳，先用 Klook 買預約快通券最省時間！","addr":"113 Khwaeng Rong Muang, Pathum Wan, Bangkok","mapQ":"Jeh O Chula Bangkok","bookUrl":"https://www.klook.com/zh-TW/search/result/?query=Jeh+O+Chula","bookLabel":"🎟️ Klook 免排隊券"},{"id":"here-hai","name":"Here Hai (米其林必比登爆量蟹肉炒飯)","cat":"seafood","p0":false,"saved":true,"rating":"4.5 (4,500+)","tag":"🦀 必吃爆量蟹肉","hours":"10:00–17:30","warn":"⚠️ 週一公休","mustTry":"招牌巨無霸蟹肉炒飯、炭烤大頭蝦、椒鹽皮皮蝦","price":"人均約 500–750 THB（約 NT$460–700）","note":"10:00 開門前半小時到最穩，蟹肉塊大到像不用錢！","addr":"112/1 Ekkamai Rd, Khlong Tan Nuea, Watthana, Bangkok","mapQ":"Here Hai Restaurant Bangkok"},{"id":"chatuchak","name":"恰圖恰週末市集 (Chatuchak)","cat":"sight","p0":false,"saved":true,"rating":"4.5 (80,000+)","tag":"🛍️ 週末限定挖寶","hours":"週六日 09:00–18:00","mustTry":"椰子冰淇淋、泰奶、平價設計師棉麻服飾","price":"免費入場｜小吃 50–100 THB","note":"搭 BTS Mo Chit 直達，中午後很熱建議早上 10:00 先逛！","addr":"587, 10 Kamphaeng Phet 2 Rd, Chatuchak, Bangkok","mapQ":"Chatuchak Weekend Market Bangkok"}],"days":[{"date":"04/03","wk":"週六","ico":"☀️","temp":"29–35°C","weather":"晴朗炎熱","title":"機場快線直進市區 ➔ 恰圖恰挖寶 ➔ 免排隊媽媽麵","tip":"機場搭 Airport Rail Link 直達 Phaya Thai 只要 45 THB（30 分鐘不塞車）！","items":[{"time":"10:30–14:00","title":"恰圖恰週末市集（主揪分組：挖寶派 vs 冷氣咖啡派）","badge":"🛍️ 經典","groupTag":"🔀 彈性分組","desc":"想逛街的殺進去挖寶，怕熱的直接進旁邊 Mixt Chatuchak 吹冷氣喝泰奶！","placeId":"chatuchak"},{"time":"18:30","title":"全員集合晚餐：Jeh O Chula 酸辣媽媽麵（快通免排隊）","badge":"🎟️ 必先訂","groupTag":"👥 全員集合","desc":"刷 Klook 快通直接入座，4 個人點一鍋大份海鮮脆皮豬媽媽麵最爽！","placeId":"jeh-o"}]},{"date":"04/04","wk":"週日","ico":"🌦️","temp":"28–34°C","weather":"午後雷陣雨","title":"爆量蟹肉炒飯 ➔ 午後避雨 A/B 彈性分組","tip":"下午遇雷陣雨或高溫直接切換冷氣室內行程，絕不硬曬！","options":[{"label":"🛍️ A 組：百貨冷氣＆伴手禮掃貨派","items":[{"time":"10:30","title":"早午餐：Here Hai 爆量蟹肉炒飯","badge":"🦀 必吃","groupTag":"👥 全員集合","desc":"趁早去免排長隊，4 人分食蟹肉炒飯＋烤大頭蝦 CP 值炸裂！","placeId":"here-hai"},{"time":"14:00","title":"ICONSIAM 室內水上市場吹冷氣逛爆","badge":"☔ 雨備室內","groupTag":"🔀 彈性分組","desc":"B1 室內水上市場有冷氣又不怕午後雷陣雨，伴手禮一次補齊。","addr":"299 Charoen Nakhon Rd, Khlong San, Bangkok","mapQ":"ICONSIAM Bangkok"}]},{"label":"💆 B 組：高 CP 泰式按摩放空派","items":[{"time":"10:30","title":"早午餐：Here Hai 爆量蟹肉炒飯","badge":"🦀 必吃","groupTag":"👥 全員集合","desc":"大家先一起吃爆蟹肉炒飯再分組！","placeId":"here-hai"},{"time":"14:00","title":"Health Land / Let's Relax 2 小時泰式按摩避雨","badge":"💆 放鬆室內","groupTag":"🔀 彈性分組","desc":"2 小時正統泰式古法按摩只要約 650 THB，吹冷氣按到睡著最爽！","addr":"Health Land Asoke, Bangkok","mapQ":"Health Land Asoke Bangkok"}]}]}],"customTabs":[],"toolSections":[{"title":"✈️ 行前直達結帳連結（不代刷・一鍵比價）","desc":"全部預填好 2027 清明連假直飛條件與 8 分+免費取消飯店，點開比完直接刷卡！","links":[{"label":"✈️ Google Flights（桃園直飛曼谷 04/03–04/06）","mapQ":"Suvarnabhumi Airport Bangkok","bookUrl":"https://www.google.com/travel/flights?q=Flights+to+BKK+from+TPE+on+2027-04-03+through+2027-04-06+nonstop&curr=TWD&hl=zh-TW","bookLabel":"✈️ 查直飛最低價"},{"label":"🏨 Booking.com（8.0⭐+ 免費取消飯店篩選）","mapQ":"Eastin Grand Hotel Phayathai Bangkok","bookUrl":"https://www.booking.com/searchresults.zh-tw.html?ss=Bangkok&checkin=2027-04-03&checkout=2027-04-06&group_adults=2&no_rooms=1&selected_currency=TWD&nflt=review_score%3D80%3Bfc%3D2","bookLabel":"🏨 看空房"},{"label":"📶 Klook 泰國高速 eSIM 方案比價","mapQ":"Bangkok","bookUrl":"https://www.klook.com/zh-TW/search/result/?query=%E6%B3%B0%E5%9C%8B+eSIM","bookLabel":"📶 挑 eSIM"},{"label":"🛡️ 富邦旅平險＋不便險官網直達","mapQ":"Bangkok","bookUrl":"https://www.fubon.com/insurance/b2c/content/prod_travel/index.html","bookLabel":"🛡️ 線上投保"}]},{"title":"💵 曼谷最優匯率換匯（SuperRich 綠標）","desc":"機場 B1 機場快線旁就有 SuperRich 綠標（匯率幾乎跟市區一樣好，千萬別在入境大廳銀行櫃檯換！）。","links":[{"label":"🥇 SuperRich Thailand (BKK 機場 B1 快線站旁)","addr":"Basement Level, Suvarnabhumi Airport Rail Link, Bangkok","mapQ":"SuperRich Suvarnabhumi Airport Basement"}]}],"checklist":[{"id":"b1","text":"✈️ 點工具頁直達連結訂好直飛來回機票＋免費取消飯店"},{"id":"b2","text":"📱 下載 Bolt（曼谷比 Grab 便宜 20–30%！）與 Grab 備用"},{"id":"b3","text":"💵 帶台幣現鈔直衝機場 B1 SuperRich 換泰銖最划算"}],"phrases":[{"tag":"不吃牛（必秀給店員看！）","zh":"我不吃牛肉，請幫我換成豬肉或雞肉，謝謝！","local":"ไม่ทานเนื้อวัวครับ ขอเปลี่ยนเป็นหมูหรือไก่ ขอบคุณครับ","en":"No beef please. Pork or chicken only, thank you!"}]};
+
+    (function () {
+      const DATA = window.__TRIP_DATA__ || {};
+      const META = DATA.meta || {};
+      const HOTEL = DATA.hotel || null;
+      const CURRENCY = DATA.currency || null;
+      const CATEGORIES = DATA.categories || [];
+      const PLACES = DATA.places || [];
+      const DAYS = DATA.days || [];
+      const CUSTOM_TABS = (DATA.customTabs || []).slice(0, 2);
+      const TOOL_SECTIONS = DATA.toolSections || [];
+      const CHECKLIST = DATA.checklist || [];
+      const PRONUNCIATION = DATA.pronunciation || null;
+      const PHRASES = DATA.phrases || [];
+      const NOTES = DATA.notes || null;
+
+      const PLACE_MAP = Object.create(null);
+      PLACES.forEach(p => { PLACE_MAP[p.id] = p; });
+
+      // Action payload registry (avoids inline quote escaping bugs for any language)
+      const COPY_STORE = [];
+      const MODAL_STORE = [];
+      function regCopy(text) {
+        const idx = COPY_STORE.length;
+        COPY_STORE.push(text || '');
+        return idx;
+      }
+      function regModal(obj) {
+        const idx = MODAL_STORE.length;
+        MODAL_STORE.push(obj);
+        return idx;
+      }
+
+      const STORE_KEY = 'trip_app_' + (META.slug || 'default') + '_v1';
+      let state = {
+        dark: false,
+        activeTab: 'itinerary',
+        dayIdx: 0,
+        dayOpt: {},
+        placeCat: 'all',
+        customSub: {},
+        booked: {},
+        checks: {}
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+        if (saved && typeof saved === 'object') {
+          state = Object.assign(state, saved);
+          state.dayOpt = Object.assign({}, state.dayOpt);
+          state.customSub = Object.assign({}, state.customSub);
+          state.booked = Object.assign({}, state.booked);
+          state.checks = Object.assign({}, state.checks);
+        }
+      } catch (e) {}
+
+      if (state.dayIdx < 0 || state.dayIdx >= DAYS.length) state.dayIdx = 0;
+
+      function saveState() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function mapsUrl(query) {
+        return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query || META.destination || '');
+      }
+
+      function liveForecastUrl() {
+        if (META.liveForecastUrl && typeof META.liveForecastUrl === 'string' && META.liveForecastUrl.trim()) {
+          return META.liveForecastUrl.trim();
+        }
+        const dest = (META.destination || META.title || '').trim();
+        return 'https://www.google.com/search?q=' + encodeURIComponent((dest ? dest + ' ' : '') + 'weather forecast');
+      }
+
+      function renderWeatherBanner() {
+        const disclaimer = (META.weatherDisclaimer || '').trim();
+        if (!disclaimer) return '';
+        const isLive = META.weatherMode === 'live';
+        const badgeText = isLive ? '🌤️ 即時天氣預報' : '📅 歷年同期氣候參考';
+        const genAt = (META.generatedAt || '').trim();
+        return `
+          <div class="weather-banner" role="note" aria-label="天氣預報提醒">
+            <div class="weather-banner-head">
+              <span class="weather-banner-badge">${esc(badgeText)}</span>
+              ${genAt ? `<span class="weather-banner-meta">更新：${esc(genAt)}</span>` : ''}
+            </div>
+            <p class="weather-banner-text">${esc(disclaimer)}</p>
+            <a class="weather-banner-btn" href="${esc(liveForecastUrl())}" target="_blank" rel="noopener">🌤️ 查看最新即時預報</a>
+          </div>
+        `;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+      }
+
+      function copyText(text, customMsg) {
+        const msg = customMsg || META.copySuccessMsg || '✅ 已複製！';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+        } else {
+          fallbackCopy(text, msg);
+        }
+      }
+
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(msg);
+        } catch (e) {
+          showToast('請長按地址手動複製');
+        }
+        document.body.removeChild(ta);
+      }
+
+      let modalCopyVal = '';
+      function openModal(obj) {
+        document.getElementById('modal-tag').textContent = obj.tag || '💬 溝通卡';
+        document.getElementById('modal-local').textContent = obj.local || '';
+        document.getElementById('modal-zh').textContent = obj.zh || '';
+        document.getElementById('modal-en').textContent = obj.en || '';
+        modalCopyVal = obj.local || obj.zh || '';
+        document.getElementById('phrase-modal').classList.add('open');
+      }
+
+      function closeModal() {
+        document.getElementById('phrase-modal').classList.remove('open');
+      }
+
+      function openHomeCard() {
+        if (!HOTEL) return;
+        openModal({
+          tag: '🚕 給司機看 · ' + (HOTEL.name || '回飯店'),
+          local: HOTEL.driverPromptLocal || HOTEL.localAddress || HOTEL.name || '',
+          zh: HOTEL.driverPromptZh || ('請載我回 ' + (HOTEL.name || '飯店')),
+          en: HOTEL.driverPromptEn || HOTEL.englishAddress || ''
+        });
+      }
+
+      // ========= NAVIGATION & CHROME =========
+      const TABS = [
+        { id: 'itinerary', icon: '📅', label: '行程', sectionId: 'tab-itinerary' },
+        { id: 'places', icon: '📍', label: '探索訂位', sectionId: 'tab-places' }
+      ];
+      CUSTOM_TABS.forEach(ct => {
+        TABS.push({ id: ct.id, icon: ct.icon || '✨', label: ct.label || ct.id, sectionId: 'tab-custom-' + ct.id, isCustom: true });
+      });
+      TABS.push({ id: 'tools', icon: '🧰', label: '工具', sectionId: 'tab-tools' });
+
+      function buildChrome() {
+        document.getElementById('app-title').textContent = META.title || 'Trip Companion';
+
+        // Top actions
+        const actions = document.getElementById('top-actions');
+        let actHtml = '<button class="pill-btn" id="mode-toggle-btn" type="button" data-action="toggle-mode">🌙 深色</button>';
+        if (HOTEL && HOTEL.name) {
+          actHtml += '<button class="pill-btn home-btn" type="button" data-action="home-card">🏠 回飯店</button>';
+        }
+        actions.innerHTML = actHtml;
+
+        // Custom tab sections host
+        const host = document.getElementById('custom-tabs-host');
+        host.innerHTML = CUSTOM_TABS.map(ct => `<section id="tab-custom-${esc(ct.id)}" class="section-view"></section>`).join('');
+
+        // Bottom nav
+        const nav = document.getElementById('bottom-nav');
+        nav.style.gridTemplateColumns = `repeat(${TABS.length}, 1fr)`;
+        nav.innerHTML = TABS.map(t => `
+          <button class="nav-btn" id="nav-${esc(t.id)}" type="button" data-action="switch-tab" data-tab="${esc(t.id)}">
+            <span class="ico">${esc(t.icon)}</span><span>${esc(t.label)}</span>
+          </button>
+        `).join('');
+      }
+
+      function applyModeUI() {
+        document.body.classList.toggle('dark-mode', !!state.dark);
+        const btn = document.getElementById('mode-toggle-btn');
+        const sub = document.getElementById('mode-subtitle');
+        const metaTheme = document.getElementById('theme-color-meta');
+        const hasDarkTab = !!(META.darkTabId && CUSTOM_TABS.some(ct => ct.id === META.darkTabId));
+
+        if (state.dark) {
+          if (btn) {
+            btn.classList.add('mode-dark');
+            btn.textContent = hasDarkTab ? '☀️ 切回陽光' : '☀️ 淺色';
+          }
+          sub.textContent = META.darkSubtitle || META.subtitle || '';
+          if (metaTheme) metaTheme.setAttribute('content', '#0B0E17');
+        } else {
+          if (btn) {
+            btn.classList.remove('mode-dark');
+            btn.textContent = hasDarkTab ? '🌙 深夜' : '🌙 深色';
+          }
+          sub.textContent = META.subtitle || '';
+          if (metaTheme) metaTheme.setAttribute('content', META.themeColor || '#0F766E');
+        }
+      }
+
+      function switchTab(tabId) {
+        const valid = TABS.find(t => t.id === tabId) || TABS[0];
+        state.activeTab = valid.id;
+        saveState();
+        document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+        const sec = document.getElementById(valid.sectionId);
+        const navBtn = document.getElementById('nav-' + valid.id);
+        if (sec) sec.classList.add('active');
+        if (navBtn) navBtn.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function toggleMode() {
+        state.dark = !state.dark;
+        saveState();
+        applyModeUI();
+        if (META.darkTabId && CUSTOM_TABS.some(ct => ct.id === META.darkTabId)) {
+          if (state.dark) {
+            switchTab(META.darkTabId);
+            showToast('🌙 已切換至深夜模式');
+          } else {
+            switchTab('itinerary');
+            showToast('☀️ 已切換回陽光模式');
+          }
+        }
+      }
+
+      // ========= SHARED OPTION-LINK RENDERER =========
+      function renderOptionLinks(links) {
+        if (!links || !links.length) return '';
+        return '<div class="opt-links-wrap">' + links.map(opt => {
+          const p = opt.placeId ? PLACE_MAP[opt.placeId] : null;
+          const label = opt.label || (p ? p.name : '選項');
+          const addr = opt.addr || (p ? p.addr : '');
+          const mapQ = opt.mapQ || (p ? (p.mapQ || p.name) : label);
+          const bookUrl = opt.bookUrl || (p ? p.bookUrl : '');
+          const bookLabel = opt.bookLabel || (p ? p.bookLabel : '📅 訂位/詳情');
+          const copyIdx = addr ? regCopy(addr) : -1;
+          return `
+            <div class="opt-link-item">
+              <div class="opt-link-name"><span>📍 ${esc(label)}</span></div>
+              <div class="btn-row">
+                <a class="act-btn map" href="${esc(mapsUrl(mapQ))}" target="_blank" rel="noopener">🗺️ 地圖</a>
+                ${bookUrl ? `<a class="act-btn book" href="${esc(bookUrl)}" target="_blank" rel="noopener">${esc(bookLabel)}</a>` : ''}
+                ${copyIdx >= 0 ? `<button class="act-btn" type="button" data-action="copy" data-idx="${copyIdx}">📋 複製</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('') + '</div>';
+      }
+
+      // ========= TAB 1: ITINERARY =========
+      function renderDaySelector() {
+        const el = document.getElementById('day-selector');
+        if (!DAYS.length) {
+          el.innerHTML = '';
+          return;
+        }
+        el.innerHTML = DAYS.map((d, i) => `
+          <button class="day-chip ${i === state.dayIdx ? 'active' : ''}" type="button" data-action="select-day" data-idx="${i}">
+            ${d.fest ? `<span class="fest-dot">${esc(d.fest)}</span>` : ''}
+            <div class="d-date">${esc(d.date || ('Day ' + (i + 1)))}</div>
+            <div class="d-wk">${esc(d.wk || '')}</div>
+            <div class="d-ico">${esc(d.ico || '📅')}</div>
+          </button>
+        `).join('');
+        const activeChip = el.querySelector('.day-chip.active');
+        if (activeChip && typeof activeChip.scrollIntoView === 'function') {
+          try { activeChip.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch (e) {}
+        }
+      }
+
+      function renderDayContent() {
+        const host = document.getElementById('day-content');
+        if (!DAYS.length) {
+          host.innerHTML = renderWeatherBanner() + '<div class="card">尚未設定每日行程。</div>';
+          return;
+        }
+        const d = DAYS[state.dayIdx] || DAYS[0];
+        const dayDateLabel = esc(d.date || ('第 ' + (state.dayIdx + 1) + ' 天')) + (d.wk ? `（${esc(d.wk)}）` : '');
+        const dayTitle = (d.title || '').trim() || `Day ${state.dayIdx + 1} 精選行程`;
+        let html = `
+          <div class="card hero-card">
+            <div class="muted">${dayDateLabel}</div>
+            <div class="hero-title">${esc(dayTitle)}</div>
+            <div class="weather-row">
+              ${d.temp ? `<span class="w-badge">${esc(d.ico || '🌤️')} ${esc(d.temp)}</span>` : ''}
+              ${d.weather ? `<span class="w-badge">${esc(d.weather)}</span>` : ''}
+            </div>
+            ${d.tip ? `<div class="muted" style="margin-top:9px;line-height:1.45;">💡 ${esc(d.tip)}</div>` : ''}
+          </div>
+          ${renderWeatherBanner()}
+        `;
+
+        let items = Array.isArray(d.items) ? d.items : [];
+        if (Array.isArray(d.options) && d.options.length) {
+          const optIdx = Math.min(state.dayOpt[state.dayIdx] || 0, d.options.length - 1);
+          html += `<div class="seg-control">` + d.options.map((o, idx) => `
+            <button class="seg-btn ${idx === optIdx ? 'active' : ''}" type="button" data-action="select-day-opt" data-opt="${idx}">${esc(o.label || o.title || o.name || ('版本 ' + (idx + 1)))}</button>
+          `).join('') + `</div>`;
+          const optItems = (d.options[optIdx] || d.options[0]).items;
+          items = Array.isArray(optItems) && optItems.length ? optItems : items;
+        }
+
+        const renderedItems = items.map(it => {
+          if (!it || typeof it !== 'object') return '';
+          const p = it.placeId ? PLACE_MAP[it.placeId] : null;
+          const rawTitle = (it.title || it.name || (p ? p.name : '') || '').trim();
+          const rawDesc = (it.desc || it.note || it.description || (p ? (p.note || p.mustTry || '') : '') || '').trim();
+          const addr = (it.addr || (p ? p.addr : '') || '').trim();
+          const mapQ = (it.mapQ || (p ? (p.mapQ || p.name) : '') || '').trim();
+          const bookUrl = (it.bookUrl || (p ? p.bookUrl : '') || '').trim();
+          const bookLabel = (it.bookLabel || (p ? p.bookLabel : '') || '📅 訂位/訂票').trim();
+          const hasMulti = Array.isArray(it.optionsLinks) && it.optionsLinks.length > 0;
+          if (!rawTitle && !rawDesc && !addr && !hasMulti) return '';
+          const title = rawTitle || (it.badge ? it.badge.trim() : '行程亮點');
+          const copyIdx = addr ? regCopy(addr) : -1;
+
+          return `
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  ${it.time ? `<span class="card-time">🕒 ${esc(it.time)}</span>` : ''}
+                  <h3 class="card-title">${esc(title)}</h3>
+                </div>
+                ${it.badge ? `<span class="badge fest">${esc(it.badge)}</span>` : ''}
+              </div>
+              ${it.groupTag ? `<div class="badges" style="margin-top:5px;"><span class="badge saved">${esc(it.groupTag)}</span></div>` : ''}
+              ${rawDesc ? `<p class="card-desc">${esc(rawDesc)}</p>` : ''}
+              ${addr && !hasMulti ? `<div class="card-addr">📍 ${esc(addr)}</div>` : ''}
+              ${hasMulti ? renderOptionLinks(it.optionsLinks) : (mapQ || bookUrl || copyIdx >= 0 ? `
+                <div class="btn-row">
+                  ${mapQ ? `<a class="act-btn map" href="${esc(mapsUrl(mapQ))}" target="_blank" rel="noopener">🗺️ Google Maps</a>` : ''}
+                  ${bookUrl ? `<a class="act-btn book" href="${esc(bookUrl)}" target="_blank" rel="noopener">${esc(bookLabel)}</a>` : ''}
+                  ${copyIdx >= 0 ? `<button class="act-btn" type="button" data-action="copy" data-idx="${copyIdx}">📋 複製地址</button>` : ''}
+                </div>
+              ` : '')}
+            </div>
+          `;
+        }).filter(Boolean).join('');
+
+        html += renderedItems || '<div class="card"><h3 class="card-title">彈性自由探索時段</h3><p class="card-desc">今天保留彈性步調，可切換至「探索訂位」挑選想吃的在地美食或景點。</p></div>';
+
+        host.innerHTML = html;
+      }
+
+      // ========= TAB 2: PLACES =========
+      function buildPlaceFilters() {
+        const filters = [{ id: 'all', label: '全部' }];
+        if (PLACES.some(p => p.p0)) filters.push({ id: 'p0', label: '🚨 必先訂位' });
+        if (PLACES.some(p => p.saved)) filters.push({ id: 'saved', label: '⭐ 已存清單' });
+        CATEGORIES.forEach(c => filters.push({ id: c.id, label: c.label }));
+        return filters;
+      }
+
+      function renderPlaceFilters() {
+        const filters = buildPlaceFilters();
+        document.getElementById('place-filters').innerHTML = filters.map(c => `
+          <button class="filter-chip ${state.placeCat === c.id ? 'active' : ''}" type="button" data-action="select-cat" data-cat="${esc(c.id)}">${esc(c.label)}</button>
+        `).join('');
+      }
+
+      function renderPlaces() {
+        const q = (document.getElementById('place-search').value || '').trim().toLowerCase();
+        const validPlaces = PLACES.filter(p => p && typeof p === 'object' && ((p.name || '').trim() || (p.id || '').trim()));
+        const filtered = validPlaces.filter(p => {
+          if (state.placeCat === 'p0' && !p.p0) return false;
+          if (state.placeCat === 'saved' && !p.saved) return false;
+          if (state.placeCat !== 'all' && state.placeCat !== 'p0' && state.placeCat !== 'saved' && p.cat !== state.placeCat) return false;
+          if (q) {
+            const hay = [p.name, p.tag, p.note, p.addr, p.mustTry, p.price].filter(Boolean).join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('places-count').textContent = `顯示 ${filtered.length} / ${validPlaces.length} 個地點`;
+        if (!filtered.length) {
+          document.getElementById('places-list').innerHTML = '<div class="card">找不到符合條件的地點，換個關鍵字試試！</div>';
+          return;
+        }
+
+        document.getElementById('places-list').innerHTML = filtered.map(p => {
+          const isBooked = !!state.booked[p.id];
+          const placeName = (p.name || p.id || '精選地點').trim();
+          const copyIdx = regCopy(p.addr || placeName);
+          const mapQ = p.mapQ || placeName;
+          return `
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">${esc(placeName)}</h3>
+                ${p.rating ? `<span class="badge">${esc(p.rating)}</span>` : ''}
+              </div>
+              <div class="badges">
+                ${p.p0 ? '<span class="badge p0">🚨 必先訂位</span>' : ''}
+                ${p.saved ? '<span class="badge saved">⭐ 已存清單</span>' : ''}
+                ${p.tag ? `<span class="badge">${esc(p.tag)}</span>` : ''}
+                ${p.hours ? `<span class="badge">🕒 ${esc(p.hours)}</span>` : ''}
+                ${p.warn ? `<span class="badge warn">${esc(p.warn)}</span>` : ''}
+              </div>
+              ${(p.mustTry || p.price) ? `
+                <div class="price-box">
+                  ${p.mustTry ? `<div><strong>🍴 必點推薦：</strong>${esc(p.mustTry)}</div>` : ''}
+                  ${p.price ? `<div><strong>💰 方案價位：</strong>${esc(p.price)}</div>` : ''}
+                </div>
+              ` : ''}
+              ${p.note ? `<p class="card-desc">${esc(p.note)}</p>` : ''}
+              ${p.addr ? `<div class="card-addr">📍 ${esc(p.addr)}</div>` : ''}
+              <div class="btn-row">
+                <a class="act-btn map" href="${esc(mapsUrl(mapQ))}" target="_blank" rel="noopener">🗺️ Google Maps</a>
+                ${p.bookUrl ? `<a class="act-btn book" href="${esc(p.bookUrl)}" target="_blank" rel="noopener">${esc(p.bookLabel || '📅 訂位')}</a>` : ''}
+                ${p.bookUrl ? `<button class="act-btn ${isBooked ? 'booked-on' : ''}" type="button" data-action="toggle-booked" data-id="${esc(p.id)}">${isBooked ? '✓ 已訂' : '☐ 標記已訂'}</button>` : ''}
+                <button class="act-btn" type="button" data-action="copy" data-idx="${copyIdx}">📋 複製</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ========= DYNAMIC CUSTOM TABS (0-2) =========
+      function renderGenericCard(item) {
+        if (!item || typeof item !== 'object') return '';
+        const name = (item.name || item.title || '').trim();
+        const desc = (item.desc || item.note || item.description || '').trim();
+        if (!name && !desc && !item.addr) return '';
+        const copyIdx = item.addr ? regCopy(item.addr) : -1;
+        const mapQ = item.mapQ || name || item.addr || META.destination || '';
+        return `
+          <div class="card">
+            <h3 class="card-title">${esc(name || '精選推薦')}</h3>
+            <div class="badges">
+              ${item.tag ? `<span class="badge fest">${esc(item.tag)}</span>` : ''}
+              ${item.hours ? `<span class="badge">🕒 ${esc(item.hours)}</span>` : ''}
+            </div>
+            ${item.price ? `<div class="price-box">${esc(item.price)}</div>` : ''}
+            ${desc ? `<p class="card-desc">${esc(desc)}</p>` : ''}
+            ${item.addr ? `<div class="card-addr">📍 ${esc(item.addr)}</div>` : ''}
+            <div class="btn-row">
+              ${mapQ ? `<a class="act-btn map" href="${esc(mapsUrl(mapQ))}" target="_blank" rel="noopener">🗺️ Google Maps</a>` : ''}
+              ${item.bookUrl ? `<a class="act-btn book" href="${esc(item.bookUrl)}" target="_blank" rel="noopener">${esc(item.bookLabel || '🌐 官網/預約')}</a>` : ''}
+              ${copyIdx >= 0 ? `<button class="act-btn" type="button" data-action="copy" data-idx="${copyIdx}">📋 複製</button>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPhraseList(phrases) {
+        return phrases.map(p => {
+          const mIdx = regModal({ tag: p.tag, local: p.local, zh: p.zh, en: p.en });
+          return `
+            <div class="phrase-card" data-action="open-modal" data-idx="${mIdx}">
+              <div class="phrase-zh">${esc(p.tag)} · ${esc(p.zh)}</div>
+              <div class="phrase-local">${esc(p.local)}</div>
+              ${p.en ? `<div class="phrase-en">${esc(p.en)}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderCustomTab(ct) {
+        const el = document.getElementById('tab-custom-' + ct.id);
+        if (!el) return;
+        const hero = ct.hero || {};
+        let html = `
+          <div class="card hero-card">
+            ${hero.badge ? `<div class="w-badge" style="display:inline-block;margin-bottom:6px;">${esc(hero.badge)}</div>` : ''}
+            <div class="hero-title">${esc(hero.title || ct.label)}</div>
+            ${hero.subtitle ? `<div class="muted">${esc(hero.subtitle)}</div>` : ''}
+          </div>
+        `;
+
+        if (Array.isArray(ct.subTabs) && ct.subTabs.length) {
+          const curSubId = state.customSub[ct.id] || ct.subTabs[0].id;
+          const activeSub = ct.subTabs.find(s => s.id === curSubId) || ct.subTabs[0];
+          html += `<div class="seg-control">` + ct.subTabs.map(s => `
+            <button class="seg-btn ${s.id === activeSub.id ? 'active' : ''}" type="button" data-action="select-custom-sub" data-tab="${esc(ct.id)}" data-sub="${esc(s.id)}">${esc(s.label)}</button>
+          `).join('') + `</div>`;
+
+          if (Array.isArray(activeSub.callouts)) {
+            html += activeSub.callouts.map(c => `
+              <div class="safety-box">
+                <strong>${esc(c.title)}</strong>
+                <ul>${(c.bullets || []).map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+              </div>
+            `).join('');
+          }
+          if (Array.isArray(activeSub.cards)) {
+            html += activeSub.cards.map(renderGenericCard).join('');
+          }
+          if (activeSub.showHomeCard && HOTEL) {
+            html += `
+              <div class="card">
+                <h3 class="card-title">🏠 一鍵安全回飯店</h3>
+                <p class="card-desc">隨時點擊即可打開全螢幕大字卡給司機看，直接安全返回 ${esc(HOTEL.name)}。</p>
+                <div class="btn-row">
+                  <button class="act-btn map" type="button" data-action="home-card">🚕 給司機看回飯店卡</button>
+                  <a class="act-btn" href="${esc(mapsUrl(HOTEL.mapQuery || HOTEL.name))}" target="_blank" rel="noopener">🗺️ 開地圖回飯店</a>
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        if (Array.isArray(ct.sections) && ct.sections.length) {
+          html += ct.sections.map(sec => `
+            <div class="sec-h">${esc(sec.heading)}</div>
+            ${(sec.cards || []).map(renderGenericCard).join('')}
+          `).join('');
+        }
+
+        if (Array.isArray(ct.phrases) && ct.phrases.length) {
+          html += `
+            <div class="sec-h">${esc(ct.phrasesHeading || '💬 實用地圖＆溝通卡（點擊放大）')}</div>
+            ${renderPhraseList(ct.phrases)}
+          `;
+        }
+
+        el.innerHTML = html;
+      }
+
+      // ========= LAST TAB: TOOLS =========
+      function renderTools() {
+        const root = document.getElementById('tools-root');
+        let html = '';
+
+        // 0. Weather Freshness Reminder Banner (when present)
+        html += renderWeatherBanner();
+
+        // 1. Hotel & Flights card
+        if (HOTEL && HOTEL.name) {
+          const hotelCopyIdx = regCopy((HOTEL.name || '') + (HOTEL.localAddress ? ', ' + HOTEL.localAddress : ''));
+          html += `
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <span class="card-time">🏠 住宿大本營</span>
+                  <h3 class="card-title">${esc(HOTEL.name)}</h3>
+                </div>
+              </div>
+              ${HOTEL.localAddress ? `<div class="card-addr">📍 ${esc(HOTEL.localAddress)}${HOTEL.englishAddress ? '<br/>' + esc(HOTEL.englishAddress) : ''}</div>` : ''}
+              ${Array.isArray(HOTEL.flightsSummary) && HOTEL.flightsSummary.length ? `
+                <div class="card-desc">${HOTEL.flightsSummary.map(f => esc(f)).join('<br/>')}</div>
+              ` : ''}
+              <div class="btn-row">
+                <a class="act-btn map" href="${esc(mapsUrl(HOTEL.mapQuery || HOTEL.name))}" target="_blank" rel="noopener">🗺️ 導航回飯店</a>
+                <button class="act-btn book" type="button" data-action="home-card">🚕 司機大字卡</button>
+                <button class="act-btn" type="button" data-action="copy" data-idx="${hotelCopyIdx}">📋 複製地址</button>
+              </div>
+            </div>
+          `;
+        }
+
+        // 2. Dynamic Currency Converter
+        if (CURRENCY && CURRENCY.localPerHome) {
+          html += `
+            <div class="card">
+              <h3 class="card-title">💱 離線即時匯率換算（${esc(CURRENCY.localCode)} ↔ ${esc(CURRENCY.homeCode || 'TWD')}）</h3>
+              ${CURRENCY.hint ? `<div class="card-desc">${esc(CURRENCY.hint)}</div>` : ''}
+              <div class="calc-grid">
+                <div>
+                  <label for="calc-local" style="font-size:12px;font-weight:700;color:var(--text-muted);">${esc(CURRENCY.localLabel || CURRENCY.localCode)}</label>
+                  <input type="number" id="calc-local" class="calc-input" placeholder="1000" inputmode="decimal" />
+                </div>
+                <div>
+                  <label for="calc-home" style="font-size:12px;font-weight:700;color:var(--text-muted);">${esc(CURRENCY.homeLabel || CURRENCY.homeCode || 'TWD')}</label>
+                  <input type="number" id="calc-home" class="calc-input" placeholder="100" inputmode="decimal" />
+                </div>
+              </div>
+              ${Array.isArray(CURRENCY.quickAmounts) && CURRENCY.quickAmounts.length ? `
+                <div class="quick-amts">
+                  ${CURRENCY.quickAmounts.map(qa => `
+                    <button class="quick-amt" type="button" data-action="quick-amt" data-val="${esc(qa.value)}">${esc(qa.label)}</button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        // 3. Dynamic Tool Sections (Exchange, Laundry, Transit, etc.)
+        TOOL_SECTIONS.forEach(sec => {
+          if (!sec || typeof sec !== 'object') return;
+          const title = (sec.title || '').trim();
+          const desc = (sec.desc || '').trim();
+          const links = Array.isArray(sec.links) ? sec.links : [];
+          if (!title && !desc && !links.length) return;
+          html += `
+            <div class="card">
+              <h3 class="card-title">${esc(title || '實用工具')}</h3>
+              ${desc ? `<div class="card-desc" style="margin-bottom:8px;">${esc(desc)}</div>` : ''}
+              ${renderOptionLinks(links)}
+            </div>
+          `;
+        });
+
+        // 4. Interactive Checklist
+        if (CHECKLIST.length) {
+          html += `
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">✅ 行前＆必備確認清單</h3>
+                <span class="badge ok" id="check-progress">0/${CHECKLIST.length}</span>
+              </div>
+              <div id="checklist-box" style="margin-top:6px;"></div>
+            </div>
+          `;
+        }
+
+        // 5. Pronunciation Cheat Sheet
+        if (PRONUNCIATION && Array.isArray(PRONUNCIATION.items) && PRONUNCIATION.items.length) {
+          html += `
+            <div class="card">
+              <h3 class="card-title">${esc(PRONUNCIATION.title || '🗣️ 實用當地話拼音速查')}</h3>
+              ${PRONUNCIATION.subtitle ? `<div class="card-desc">${esc(PRONUNCIATION.subtitle)}</div>` : ''}
+              <div class="pron-list">
+                ${PRONUNCIATION.items.map(it => `
+                  <div class="pron-row">
+                    <div class="pron-top">
+                      <span class="pron-zh">${esc(it.zh)}</span>
+                      <span class="pron-local">${esc(it.local)}</span>
+                    </div>
+                    <div class="pron-ph">🗣️ ${esc(it.phonetic)}</div>
+                    ${it.tip ? `<div class="pron-tip">${esc(it.tip)}</div>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        // 6. Bilingual Fullscreen Phrase Cards
+        if (PHRASES.length) {
+          html += `
+            <div class="card">
+              <h3 class="card-title">🗣️ 實用大字溝通卡（點擊放大給對方看）</h3>
+              <div style="margin-top:10px;">${renderPhraseList(PHRASES)}</div>
+            </div>
+          `;
+        }
+
+        // 7. Key Notes
+        if (NOTES && Array.isArray(NOTES.bullets) && NOTES.bullets.length) {
+          html += `
+            <div class="card">
+              <h3 class="card-title">${esc(NOTES.title || '⚠️ 重要提醒')}</h3>
+              <ul style="margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--text-muted);">
+                ${NOTES.bullets.map(b => `<li>${esc(b)}</li>`).join('')}
+              </ul>
+            </div>
+          `;
+        }
+
+        root.innerHTML = html;
+
+        // Wire currency inputs
+        if (CURRENCY && CURRENCY.localPerHome) {
+          const localEl = document.getElementById('calc-local');
+          const homeEl = document.getElementById('calc-home');
+          const rate = Number(CURRENCY.localPerHome);
+          localEl.addEventListener('input', () => {
+            const v = parseFloat(localEl.value);
+            homeEl.value = isNaN(v) ? '' : Math.round(v / rate);
+          });
+          homeEl.addEventListener('input', () => {
+            const v = parseFloat(homeEl.value);
+            localEl.value = isNaN(v) ? '' : Math.round(v * rate);
+          });
+        }
+
+        renderChecklist();
+      }
+
+      function renderChecklist() {
+        const box = document.getElementById('checklist-box');
+        if (!box) return;
+        let done = 0;
+        box.innerHTML = CHECKLIST.map(it => {
+          const isDone = !!state.checks[it.id];
+          if (isDone) done++;
+          return `
+            <div class="check-item ${isDone ? 'done' : ''}" data-action="toggle-check" data-id="${esc(it.id)}">
+              <div class="check-box">${isDone ? '✓' : ''}</div>
+              <div class="check-text">${esc(it.text)}</div>
+            </div>
+          `;
+        }).join('');
+        const prog = document.getElementById('check-progress');
+        if (prog) prog.textContent = `${done}/${CHECKLIST.length}`;
+      }
+
+      // ========= GLOBAL EVENT DELEGATION =========
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+        const action = target.getAttribute('data-action');
+        if (action === 'toggle-mode') {
+          toggleMode();
+        } else if (action === 'home-card') {
+          openHomeCard();
+        } else if (action === 'switch-tab') {
+          switchTab(target.getAttribute('data-tab'));
+        } else if (action === 'select-day') {
+          state.dayIdx = Number(target.getAttribute('data-idx')) || 0;
+          saveState();
+          renderDaySelector();
+          renderDayContent();
+        } else if (action === 'select-day-opt') {
+          state.dayOpt[state.dayIdx] = Number(target.getAttribute('data-opt')) || 0;
+          saveState();
+          renderDayContent();
+        } else if (action === 'select-cat') {
+          state.placeCat = target.getAttribute('data-cat') || 'all';
+          renderPlaceFilters();
+          renderPlaces();
+        } else if (action === 'toggle-booked') {
+          const id = target.getAttribute('data-id');
+          state.booked[id] = !state.booked[id];
+          saveState();
+          renderPlaces();
+          showToast(state.booked[id] ? '✅ 已標記為「已完成訂位」！' : '已取消訂位標記');
+        } else if (action === 'toggle-check') {
+          const id = target.getAttribute('data-id');
+          state.checks[id] = !state.checks[id];
+          saveState();
+          renderChecklist();
+        } else if (action === 'select-custom-sub') {
+          const tabId = target.getAttribute('data-tab');
+          const subId = target.getAttribute('data-sub');
+          state.customSub[tabId] = subId;
+          saveState();
+          const ct = CUSTOM_TABS.find(x => x.id === tabId);
+          if (ct) renderCustomTab(ct);
+        } else if (action === 'copy') {
+          const idx = Number(target.getAttribute('data-idx'));
+          if (!isNaN(idx) && idx >= 0 && idx < COPY_STORE.length) {
+            copyText(COPY_STORE[idx]);
+          }
+        } else if (action === 'open-modal') {
+          const idx = Number(target.getAttribute('data-idx'));
+          if (!isNaN(idx) && idx >= 0 && idx < MODAL_STORE.length) {
+            openModal(MODAL_STORE[idx]);
+          }
+        } else if (action === 'quick-amt') {
+          const val = Number(target.getAttribute('data-val'));
+          const localEl = document.getElementById('calc-local');
+          const homeEl = document.getElementById('calc-home');
+          if (localEl && homeEl && CURRENCY && CURRENCY.localPerHome) {
+            localEl.value = val;
+            homeEl.value = Math.round(val / Number(CURRENCY.localPerHome));
+          }
+        }
+      });
+
+      document.getElementById('place-search').addEventListener('input', renderPlaces);
+      document.getElementById('phrase-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'phrase-modal') closeModal();
+      });
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('modal-copy-btn').addEventListener('click', () => {
+        copyText(modalCopyVal, '✅ 已複製文字！');
+      });
+
+      // ========= INIT =========
+      buildChrome();
+      applyModeUI();
+      renderDaySelector();
+      renderDayContent();
+      renderPlaceFilters();
+      renderPlaces();
+      CUSTOM_TABS.forEach(renderCustomTab);
+      renderTools();
+      switchTab(state.activeTab);
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>

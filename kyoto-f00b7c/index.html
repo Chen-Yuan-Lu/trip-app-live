@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="關西鐵道遊" />
+  <meta name="theme-color" content="#9F1239" id="theme-color-meta" />
+  <title>京都關西・鐵道秘境與海港美食 10 日</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg: #FBF8F3;
+      --bg-elevated: #FFFFFF;
+      --bg-soft: #F2ECE1;
+      --text: #1B1917;
+      --text-muted: #676058;
+      --border: #E7DFD2;
+      --primary: #9F1239;
+      --primary-dark: #7C0E2C;
+      --primary-soft: rgba(15, 118, 110, 0.14);
+      --primary-text: #FFFFFF;
+      --accent: #D97706;
+      --accent-soft: rgba(217, 119, 6, 0.14);
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --shadow: 0 2px 10px rgba(27, 25, 23, 0.06);
+      --radius: 16px;
+      --nav-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    body.dark-mode {
+      --bg: #0B0E17;
+      --bg-elevated: #141928;
+      --bg-soft: #1E2538;
+      --text: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --border: #283149;
+      --primary: #8B5CF6;
+      --primary-dark: #5B21B6;
+      --primary-soft: rgba(139, 92, 246, 0.22);
+      --primary-text: #FFFFFF;
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.18);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.18);
+      --ok: #4ADE80;
+      --ok-soft: rgba(74, 222, 128, 0.16);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      --nav-bg: rgba(15, 19, 32, 0.94);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand { min-width: 0; }
+    .brand h1 {
+      margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand .sub {
+      font-size: 11px; color: var(--text-muted); font-weight: 500;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px; font-weight: 700;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+      transition: transform 0.1s ease, background 0.2s ease;
+    }
+    .pill-btn:active { transform: scale(0.95); }
+    .pill-btn.mode-dark {
+      background: linear-gradient(135deg, #4C1D95, #7C3AED);
+      color: #FFF; border-color: transparent;
+    }
+    .pill-btn.home-btn {
+      background: var(--primary); color: var(--primary-text); border-color: transparent;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 14px calc(86px + env(safe-area-inset-bottom));
+    }
+
+    .section-view { display: none; animation: fadeIn 0.2s ease; }
+    .section-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Horizontal Scrollers */
+    .h-scroll {
+      display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .h-scroll::-webkit-scrollbar { display: none; }
+
+    .day-chip {
+      flex: 0 0 auto;
+      min-width: 68px;
+      padding: 10px 10px 8px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .day-chip .d-date { font-size: 13px; font-weight: 800; }
+    .day-chip .d-wk { font-size: 11px; color: var(--text-muted); }
+    .day-chip .d-ico { font-size: 14px; margin-top: 2px; }
+    .day-chip.active {
+      background: var(--primary); color: #FFF; border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+    .day-chip.active .d-wk { color: rgba(255,255,255,0.85); }
+    .day-chip .fest-dot {
+      position: absolute; top: 2px; right: 4px; font-size: 9px; line-height: 1;
+    }
+
+    /* Filter Chips */
+    .filter-chip {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 13px; font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: var(--primary); color: #FFF; border-color: var(--primary);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #FFF; border: none;
+    }
+    body.dark-mode .hero-card {
+      background: linear-gradient(135deg, #2E1065, #5B21B6);
+    }
+    .hero-card .muted { color: rgba(255,255,255,0.88); font-size: 13px; }
+    .hero-title { font-size: 18px; font-weight: 800; margin: 2px 0 6px; line-height: 1.3; }
+    .weather-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .w-badge {
+      background: rgba(255,255,255,0.18);
+      padding: 4px 9px; border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+    }
+
+    .card-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    }
+    .card-head > .badge { flex-shrink: 0; white-space: nowrap; }
+    .card-title { font-size: 16px; font-weight: 800; margin: 0; line-height: 1.3; }
+    .card-time {
+      font-size: 12px; font-weight: 700; color: var(--primary);
+      margin-bottom: 3px; display: inline-block;
+    }
+    .card-desc { font-size: 13.5px; color: var(--text-muted); margin: 6px 0 0; }
+    .card-addr {
+      font-size: 12px; color: var(--text-muted); margin-top: 6px;
+      background: var(--bg-soft); padding: 6px 9px; border-radius: 10px;
+      word-break: break-word;
+    }
+    .price-box {
+      font-size: 12.5px; margin-top: 7px; padding: 7px 10px; border-radius: 10px;
+      background: var(--accent-soft); color: var(--text); line-height: 1.45;
+      border-left: 3px solid var(--accent);
+    }
+    .price-box strong { color: var(--accent); }
+
+    /* Multi-Option Sub-Links */
+    .opt-links-wrap { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .opt-link-item {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 10px;
+    }
+    .opt-link-name {
+      font-size: 13px; font-weight: 800; margin-bottom: 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .opt-link-item .btn-row { margin-top: 0; }
+    .opt-link-item .act-btn { padding: 7px 8px; font-size: 12px; min-width: 76px; }
+
+    /* Badges */
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: var(--bg-soft); color: var(--text-muted);
+    }
+    .badge.p0 { background: var(--danger-soft); color: var(--danger); }
+    .badge.saved { background: var(--primary-soft); color: var(--primary); }
+    .badge.fest { background: var(--accent-soft); color: var(--accent); }
+    .badge.ok { background: var(--ok-soft); color: var(--ok); }
+    .badge.warn { background: var(--danger-soft); color: var(--danger); }
+
+    /* Action Buttons Row */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+    .act-btn {
+      flex: 1 1 auto;
+      min-width: 92px;
+      text-decoration: none;
+      text-align: center;
+      padding: 9px 10px;
+      border-radius: 11px;
+      font-size: 13px; font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: transform 0.1s ease;
+    }
+    .act-btn:active { transform: scale(0.97); }
+    .act-btn.map { background: var(--primary); color: #FFF; border-color: transparent; }
+    .act-btn.book { background: var(--accent); color: #FFF; border-color: transparent; }
+    .act-btn.booked-on { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+
+    /* Search Input */
+    .search-box {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 15px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); }
+
+    /* Segmented Control */
+    .seg-control {
+      display: flex; background: var(--bg-soft); padding: 4px;
+      border-radius: 12px; margin-bottom: 12px; gap: 4px;
+    }
+    .seg-btn {
+      flex: 1; padding: 8px 6px; border: none; border-radius: 9px;
+      background: transparent; color: var(--text-muted);
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--bg-elevated); color: var(--text);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    /* Section Header */
+    .sec-h {
+      font-size: 14px; font-weight: 800; color: var(--text-muted);
+      letter-spacing: 0.3px;
+      margin: 18px 2px 8px; display: flex; align-items: center; gap: 6px;
+    }
+
+    /* Currency Converter */
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .calc-input {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg-soft);
+      color: var(--text); font-size: 18px; font-weight: 800; outline: none;
+    }
+    .quick-amts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .quick-amt {
+      padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text); font-size: 12px; font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid var(--border); cursor: pointer;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-box {
+      width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0;
+      border: 2px solid var(--primary); display: flex; align-items: center;
+      justify-content: center; font-size: 13px; font-weight: 800; margin-top: 1px;
+    }
+    .check-item.done .check-box { background: var(--primary); color: #FFF; }
+    .check-item.done .check-text { text-decoration: line-through; opacity: 0.55; }
+
+    /* Pronunciation Table */
+    .pron-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .pron-row {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 11px;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .pron-top {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pron-zh { font-size: 13px; font-weight: 800; color: var(--text); }
+    .pron-local { font-size: 13px; font-weight: 700; color: var(--primary); }
+    .pron-ph { font-size: 14px; font-weight: 800; color: var(--accent); letter-spacing: 0.2px; }
+    .pron-tip { font-size: 12px; color: var(--text-muted); }
+
+    /* Phrase Card */
+    .phrase-card {
+      padding: 12px; border-radius: 13px; background: var(--bg-soft);
+      margin-bottom: 8px; cursor: pointer; border: 1px solid var(--border);
+    }
+    .phrase-zh { font-size: 13px; color: var(--text-muted); font-weight: 700; }
+    .phrase-local { font-size: 16px; font-weight: 800; margin-top: 3px; }
+    .phrase-en { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      display: grid;
+    }
+    .nav-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 5px 2px; cursor: pointer; font-size: 11px; font-weight: 700;
+    }
+    .nav-btn .ico { font-size: 20px; line-height: 1.1; }
+    .nav-btn.active { color: var(--primary); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(0, 0, 0, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 460px;
+      background: var(--bg-elevated); color: var(--text);
+      border-radius: 22px; padding: 22px 18px;
+      border: 1px solid var(--border); text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .big-local {
+      font-size: 25px; font-weight: 900; line-height: 1.3; margin: 12px 0;
+      word-break: break-word;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: calc(82px + env(safe-area-inset-bottom));
+      left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #18181B; color: #FFF; padding: 10px 16px;
+      border-radius: 999px; font-size: 13px; font-weight: 700;
+      opacity: 0; pointer-events: none; z-index: 99;
+      transition: all 0.22s ease; white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .safety-box {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 12px 13px; border-radius: 12px; margin-bottom: 12px;
+      font-size: 13.5px;
+    }
+    .safety-box ul { margin: 6px 0 0; padding-left: 18px; }
+    .safety-box li { margin-bottom: 5px; }
+
+    /* Weather Freshness Reminder Banner */
+    .weather-banner {
+      border: 1px solid #F59E0B;
+      border-left: 4px solid #D97706;
+      background: #FEF3C7;
+      color: #78350F;
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    body.dark-mode .weather-banner {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      border-left-color: #F59E0B;
+      color: #FEF3C7;
+    }
+    .weather-banner-head {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 6px; margin-bottom: 6px;
+    }
+    .weather-banner-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px;
+      background: rgba(217, 119, 6, 0.16); color: #92400E;
+    }
+    body.dark-mode .weather-banner-badge {
+      background: rgba(245, 158, 11, 0.25); color: #FDE68A;
+    }
+    .weather-banner-meta {
+      font-size: 11px; font-weight: 600; opacity: 0.82;
+    }
+    .weather-banner-text {
+      font-size: 13px; font-weight: 700; line-height: 1.48;
+      margin: 0; word-break: break-word; overflow-wrap: anywhere;
+    }
+    .weather-banner-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      margin-top: 9px; width: 100%;
+      padding: 9px 12px; border-radius: 11px;
+      background: #D97706; color: #FFFFFF;
+      text-decoration: none; font-size: 13px; font-weight: 800;
+      border: none; cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .weather-banner-btn:active { transform: scale(0.98); background: #B45309; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="app-title">京都關西・鐵道秘境與海港美食 10 日</h1>
+      <div class="sub" id="mode-subtitle"></div>
+    </div>
+    <div class="top-actions" id="top-actions"></div>
+  </header>
+
+  <main id="app-main">
+    <!-- TAB 1: ITINERARY -->
+    <section id="tab-itinerary" class="section-view active">
+      <div class="h-scroll" id="day-selector"></div>
+      <div id="day-content"></div>
+    </section>
+
+    <!-- TAB 2: PLACES & BOOKING -->
+    <section id="tab-places" class="section-view">
+      <input type="search" id="place-search" class="search-box" placeholder="🔍 搜尋餐廳、景點、必點、地址..." />
+      <div class="h-scroll" id="place-filters"></div>
+      <div id="places-count" style="font-size:12px;color:var(--text-muted);margin:0 2px 8px;"></div>
+      <div id="places-list"></div>
+    </section>
+
+    <!-- DYNAMIC CUSTOM TABS (0-2 injected by JS) -->
+    <div id="custom-tabs-host"></div>
+
+    <!-- LAST TAB: TOOLS -->
+    <section id="tab-tools" class="section-view">
+      <div id="tools-root"></div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation (dynamically built for 3-5 tabs) -->
+  <nav class="bottom-nav" id="bottom-nav"></nav>
+
+  <!-- Fullscreen Phrase / Driver Card Modal -->
+  <div class="modal-backdrop" id="phrase-modal">
+    <div class="modal-sheet" id="modal-sheet">
+      <div id="modal-tag" class="badge fest" style="display:inline-block;"></div>
+      <div id="modal-local" class="big-local"></div>
+      <div id="modal-zh" style="font-size:15px;font-weight:700;margin-bottom:4px;"></div>
+      <div id="modal-en" style="font-size:13px;color:var(--text-muted);margin-bottom:16px;"></div>
+      <div class="btn-row">
+        <button class="act-btn map" id="modal-copy-btn" type="button">📋 複製文字</button>
+        <button class="act-btn" id="modal-close-btn" type="button">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    window.__TRIP_DATA__ = {"meta":{"slug":"kyoto-f00b7c","title":"京都關西・鐵道秘境與海港美食 10 日","shortTitle":"關西鐵道遊","subtitle":"2027 春節跨區探索｜京都站基地・海之京都・宇治嵐山・大阪美食（無紅肉海鮮豬雞限定）","darkSubtitle":"10 Days Kansai Rail & Local Feast","destination":"Kyoto, 日本","badgeCode":"JP","themeColor":"#9F1239","accentColor":"#D97706","partyLabel":"主揪＋3位好友（4人同行）","persona":"solo_pragmatic_feast","dietaryAvoid":["不吃牛"],"weatherMode":"seasonal","weatherDisclaimer":"⚠️ 距離出發還有 42 天，目前氣溫與降雨為歷年同期氣候參考，出發前 3–5 天請務必點此確認最新預報！","liveForecastUrl":"https://www.google.com/search?q=%E4%BA%AC%E9%83%BD%E3%83%BB%E9%97%9C%E8%A5%BF+Kyoto+weather+forecast","generatedAt":"2026-12-25 18:49","varietySeed":"showcase-2027-kyoto-10d","varietyAngle":"鐵道小鎮與近郊秘境跨區探索線"},"hotel":{"name":"京都八條都飯店 (Miyako Hotel Kyoto Hachijo)","localAddress":"京都府京都市南区西九条院町17","englishAddress":"17 Nishikujoin-cho, Minami-ku, Kyoto 601-8412, Japan","driverPromptLocal":"京都駅八条口の「都ホテル 京都八条」までお願いします。","driverPromptZh":"請載我到京都車站八條口的「京都八條都飯店」。","driverPromptEn":"Please take me to Miyako Hotel Kyoto Hachijo at Kyoto Station Hachijo Exit.","mapQuery":"Miyako Hotel Kyoto Hachijo","flightsSummary":["去程建議 02/05：桃園(TPE) → 關西機場(KIX)，搭乘 JR HARUKA 特急列車約 75 分直達京都站，步行 2 分即抵飯店","回程建議 02/14：關西機場(KIX) → 桃園(TPE)，從飯店對面八條口搭機場利木津巴士或進站搭 HARUKA 直奔航廈"]},"currency":{"localCode":"JPY","localLabel":"🇯🇵 日圓 (JPY)","homeCode":"TWD","homeLabel":"🇹🇼 台幣 (TWD)","localPerHome":4.908,"hint":"即時參考匯率 1 TWD ≈ 4.908 JPY（日圓價格除以 4.91 約等於台幣）。錦市場與老舖多收現金，建議每人帶足日圓現金並綁定手機 ICOCA/Suica。","quickAmounts":[{"label":"¥1,000","value":1000},{"label":"¥3,000","value":3000},{"label":"¥5,000","value":5000},{"label":"¥10,000","value":10000}]},"categories":[{"id":"sight","label":"⛩️ 鐵道秘境"},{"id":"seafood","label":"🦞 海鮮市場"},{"id":"local","label":"🍜 在地神店"},{"id":"matcha","label":"🍵 抹茶咖啡"},{"id":"relax","label":"♨️ 湯屋採買"}],"places":[{"id":"p1","name":"本家 第一旭 たかばし本店","cat":"local","p0":true,"rating":"4.3","tag":"京都站旁百年豚骨醬油拉麵","hours":"06:00–01:00（週四公休）","mustTry":"特製叉燒拉麵（純豚骨清湯底）＋煎餃（豬肉餡）","price":"¥1,050–¥1,350（約 NT$214–275）","note":"距離京都站步行 5 分鐘，全豚骨湯頭不加牛骨，大量九條蔥配國產豬叉燒，建議避開正午尖峰排隊。","addr":"京都府京都市下京区東塩小路向畑町845","mapQ":"Honke Daiichi Asahi Kyoto","bookUrl":"https://www.klook.com/zh-TW/search/result/?query=%E6%9C%AC%E5%AE%B6+%E7%AC%AC%E4%B8%80%E6%97%AD+%E3%81%9F%E3%81%8B%E3%81%B0%E3%81%97%E6%9C%AC%E5%BA%97+Kyoto","bookLabel":"🔎 查訂位/票券"},{"id":"p2","name":"天橋立View Land（飛龍觀）","cat":"sight","p0":true,"rating":"4.4","tag":"日本三景・鐵道直達海灣絕景","hours":"09:00–17:00（冬季視天候調整）","mustTry":"單人纜車登頂俯瞰天橋立沙洲＋股のぞき跨下倒看奇景","price":"纜車來回 ¥1,000（約 NT$204）","note":"從京都站搭 JR 特急橋立號約 2 小時直達天橋立站，出站步行 5 分即達纜車站，2 月有機會看到雪妝松林奇景。","addr":"京都府宮津市文珠437","mapQ":"Amanohashidate View Land","bookUrl":"https://www.klook.com/zh-TW/search/result/?query=%E5%A4%A9%E6%A9%8B%E7%AB%8BView+Land%EF%BC%88%E9%A3%9B%E9%BE%8D%E8%A7%80%EF%BC%89+Kyoto","bookLabel":"🔎 查訂位/票券"},{"id":"p3","name":"海鮮食事處 富田屋 (Tondaya)","cat":"seafood","p0":true,"rating":"4.2","tag":"宮津站旁漁港直送高CP食堂","hours":"11:00–22:00（週日或不定休）","mustTry":"宮津港綜合生魚片定食、炸竹莢魚、烤海螺","price":"¥1,200–¥1,800（約 NT$244–367）","note":"宮津站正對面的昭和老食堂，漁貨現撈平價大份量，4 人可多點幾道現烤季節魚貝分食。","addr":"京都府宮津市鶴賀2066-56","mapQ":"Tondaya Miyazu","bookUrl":"https://www.klook.com/zh-TW/search/result/?query=%E6%B5%B7%E9%AE%AE%E9%A3%9F%E4%BA%8B%E8%99%95+%E5%AF%8C%E7%94%B0%E5%B1%8B+%28Tondaya%29+Kyoto","bookLabel":"🔎 查訂位/票券"},{"id":"p4","name":"伊根舟屋＆舟屋日和 INE CAFE","cat":"matcha","p0":true,"rating":"4.5","tag":"海上木造舟屋聚落・海景第一排","hours":"11:00–17:00（週三公休）","mustTry":"手沖海灣咖啡＋伊根特產黑豆起司蛋糕","price":"¥900–¥1,400（約 NT$183–285）","note":"230 棟臨海木造舟屋宛如水上威尼斯，2 樓窗景座位正對伊根灣；請勿擅闖民宅私人船庫。","addr":"京都府与謝郡伊根町平田593-1","mapQ":"INE CAFE Kyoto","bookUrl":"https://www.klook.com/zh-TW/search/result/?query=%E4%BC%8A%E6%A0%B9%E8%88%9F%E5%B1%8B%EF%BC%86%E8%88%9F%E5%B1%8B%E6%97%A5%E5%92%8C+INE+CAFE+Kyoto","bookLabel":"🔎 查訂位/票券"},{"id":"p5","name":"嵐電（京福電鐵）＆嵐山竹林小徑","cat":"sight","p0":true,"rating":"4.5","tag":"復古路面電車＋經典竹林絕景","hours":"全天開放（電車約 05:30–23:30）","mustTry":"嵐電單程均一價體驗＋天龍寺北門竹林散策＋渡月橋","price":"嵐電單程 ¥250（約 NT$51）","note":"重要避雷：嵐山嵯峨野小火車每年 1–2 月冬季停駛保養！2 月改搭嵐電復古單節路面電車從四條大宮直抵嵐山站最道地。","addr":"京都府京都市右京区嵯峨天龍寺芒ノ馬場町","mapQ":"Arashiyama Bamboo Forest","bookUrl":"https://www.klook.com/zh-TW/search/result/?query=%E5%B5%90%E9%9B%BB%EF%BC%88%E4%BA%AC%E7%A6%8F%E9%9B%BB%E9%90%B5%EF%BC%89%EF%BC%86%E5%B5%90%E5%B1%B1%E7%AB%B9%E6%9E%97%E5%B0%8F%E5%BE%91+Kyoto","bookLabel":"🔎 查訂位/票券"},{"id":"p6","name":"嵯峨豆腐 稲 本店","cat":"local","p0":false,"rating":"4.2","tag":"嵐山手工湯豆腐與腐皮料理","hours":"11:00–19:00","mustTry":"野宮御膳（現撈生湯葉腐皮蓋飯＋胡麻豆腐＋天婦羅）","price":"¥2,200–¥2,700（約 NT$448–550）","note":"全套採用京都豆乳與時蔬製作，完全無紅肉成分，冷冷的 2 月吃熱騰騰湯豆腐極為暖胃。","addr":"京都府京都市右京区嵯峨天龍寺造路町19","mapQ":"Saga Tofu Ine Honten"},{"id":"p7","name":"嵐山 よしむら（手打蕎麥麵）","cat":"local","p0":false,"rating":"4.3","tag":"渡月橋景觀石臼手打蕎麥","hours":"11:00–17:00","mustTry":"渡月套餐（十割蕎麥麵＋鮮蝦時蔬天婦羅＋吻仔魚飯）","price":"¥1,950–¥2,600（約 NT$397–530）","note":"位於渡月橋畔百年町家內，2 樓榻榻米席可邊看保津川邊吃熱湯蕎麥，建議 11 點開門前先登記。","addr":"京都府京都市右京区嵯峨天龍寺芒ノ馬場町3","mapQ":"Arashiyama Yoshimura"},{"id":"p8","name":"% Arabica 京都嵐山店","cat":"matcha","p0":false,"rating":"4.4","tag":"桂川畔極簡精品咖啡地標","hours":"09:00–18:00","mustTry":"熱拿鐵 Kyoto Latte（可選燕麥奶或全脂乳）","price":"¥550–¥700（約 NT$112–143）","note":"嵐山必拍黑白極簡外帶吧，冬天拿著熱咖啡沿桂川散步至渡月橋最愜意。","addr":"京都府京都市右京区嵯峨天龍寺芒ノ馬場町3-47","mapQ":"% Arabica Kyoto Arashiyama"},{"id":"p9","name":"伏見稻荷大社（千本鳥居）","cat":"sight","p0":true,"rating":"4.6","tag":"JR 奈良線 5 分鐘直達朱紅鳥居","hours":"24 小時開放","mustTry":"清晨 8 點前走訪千本鳥居至四辻觀景台","price":"免費參觀","note":"JR 稻荷站出站即是鳥居入口，爬至四辻折返約 1 小時即可拍到無人大景並保留體力去宇治。","addr":"京都府京都市伏見区深草薮之内町68","mapQ":"Fushimi Inari Taisha","bookUrl":"https://www.klook.com/zh-TW/search/result/?query=%E4%BC%8F%E8%A6%8B%E7%A8%BB%E8%8D%B7%E5%A4%A7%E7%A4%BE%EF%BC%88%E5%8D%83%E6%9C%AC%E9%B3%A5%E5%B1%85%EF%BC%89+Kyoto","bookLabel":"🔎 查訂位/票券"},{"id":"p10","name":"宇治平等院（鳳凰堂）","cat":"sight","p0":true,"rating":"4.6","tag":"10圓硬幣世界遺產＋宇治茶鄉","hours":"08:30–17:30（鳳凰堂內部參觀 09:30 起）","mustTry":"淨土庭園倒影攝影＋鳳翔館國寶展覽","price":"庭園門票 ¥700（約 NT$143）","note":"從京都搭 JR 奈良線快速約 20 分抵宇治，冬天湖面清澈平靜，鳳凰堂倒影極美。","addr":"京都府宇治市宇治蓮華116","mapQ":"Byodoin Temple Uji","bookUrl":"https://www.klook.com/zh-TW/search/result/?query=%E5%AE%87%E6%B2%BB%E5%B9%B3%E7%AD%89%E9%99%A2%EF%BC%88%E9%B3%B3%E5%87%B0%E5%A0%82%EF%BC%89+Kyoto","bookLabel":"🔎 查訂位/票券"},{"id":"p11","name":"中村藤吉本店（宇治本店）","cat":"matcha","p0":true,"rating":"4.4","tag":"1854年創業宇治抹茶殿堂","hours":"10:00–17:00（茶室 16:30 最後點餐）","mustTry":"生茶ゼリイ（竹筒裝抹茶凍）＋宇治抹茶湯蕎麥麵","price":"¥1,400–¥1,950（約 NT$285–397）","note":"JR 宇治站正對面，建議一到宇治就先掃 QR 碼抽號碼牌，再去逛平等院。","addr":"京都府宇治市宇治壱番10","mapQ":"Nakamura Tokichi Honten Uji","bookUrl":"https://www.klook.com/zh-TW/search/result/?query=%E4%B8%AD%E6%9D%91%E8%97%A4%E5%90%89%E6%9C%AC%E5%BA%97%EF%BC%88%E5%AE%87%E6%B2%BB%E6%9C%AC%E5%BA%97%EF%BC%89+Kyoto","bookLabel":"🔎 查訂位/票券"},{"id":"p12","name":"鳥せい 本店（伏見酒藏雞料理）","cat":"local","p0":false,"rating":"4.2","tag":"神聖清酒酒造改建炭火燒鳥","hours":"11:00–21:30（週一公休）","mustTry":"炭火烤雞串拼盤、雞肉釜飯、現榨原酒生清酒","price":"¥2,000–¥3,200（約 NT$407–652）","note":"專賣地雞料理與伏見名水清酒，菜單完全無紅肉煩惱，木造酒藏氛圍滿分。","addr":"京都府京都市伏見区上油掛町186","mapQ":"Torisei Honten Fushimi"},{"id":"p13","name":"La Collina 近江八幡","cat":"matcha","p0":true,"rating":"4.4","tag":"草皮童話屋頂＋現烤年輪蛋糕","hours":"09:00–18:00","mustTry":"現烤熱呼呼年輪蛋糕 (Baked Baum)＋生蜂蜜蛋糕","price":"¥800–¥1,500（約 NT$163–306）","note":"建築大師藤森照信設計的草根童話建築，從 JR 近江八幡站搭巴士約 10 分鐘即達，伴手禮超好買。","addr":"滋賀県近江八幡市北之庄町615-1","mapQ":"La Collina Omihachiman","bookUrl":"https://www.klook.com/zh-TW/search/result/?query=La+Collina+%E8%BF%91%E6%B1%9F%E5%85%AB%E5%B9%A1+Kyoto","bookLabel":"🔎 查訂位/票券"},{"id":"p14","name":"ちゃんぽん亭 總本家（彥根駅前本店）","cat":"local","p0":false,"rating":"4.0","tag":"近江名物黃金蔬菜豚肉強棒麵","hours":"11:00–22:00","mustTry":"近江強棒麵（大量高麗菜＋豚肉＋魚介黃金高湯）＋加醋吃法","price":"¥950–¥1,300（約 NT$194–265）","note":"避開彥根當地的紅肉陷阱，改吃超人氣滋賀縣民靈魂美食「近江強棒麵」，湯頭清爽不油膩。","addr":"滋賀県彦根市旭町9-6","mapQ":"Chanpontei Hikone Ekimae"},{"id":"p15","name":"彥根城（現存十二天守與玄宮園）","cat":"sight","p0":false,"rating":"4.5","tag":"國寶天守閣＋彥根貓本尊","hours":"08:30–17:00","mustTry":"天守閣遠眺琵琶湖＋捕捉超萌彥根貓每日見面會","price":"聯票 ¥1,000（約 NT$204）","note":"JR 琵琶湖線從京都出發僅 48 分鐘，2 月雪景與國寶木造天守超上相。","addr":"滋賀県彦根市金亀町1-1","mapQ":"Hikone Castle"},{"id":"p16","name":"京都鐵道博物館","cat":"sight","p0":false,"rating":"4.5","tag":"雨天首選・扇形車庫蒸汽火車","hours":"10:00–17:00（週三公休）","mustTry":"0 系新幹線實車登車＋梅小路蒸汽火車頭轉車盤","price":"門票 ¥1,500（約 NT$306）","note":"全室內為主的超高規格鐵道迷聖地，從京都站搭 JR 山陰線一站（梅小路京都西站）即到。","addr":"京都府京都市下京区観喜寺町","mapQ":"Kyoto Railway Museum"},{"id":"p17","name":"大阪城公園（梅林賞早梅）","cat":"sight","p0":false,"rating":"4.4","tag":"2月限定百種紅白梅花盛開","hours":"公園全天開放（天守閣 09:00–17:00）","mustTry":"大阪城梅林拍攝梅花襯托天守閣","price":"梅林免費（天守閣門票 ¥600／約 NT$122）","note":"2 月雖未到櫻花季，但大阪城梅林約 1,270 株梅樹正值花期，是關西早春最美打卡點。","addr":"大阪府大阪市中央区大阪城1-1","mapQ":"Osaka Castle Plum Grove"},{"id":"p18","name":"黑門三平（黑門市場現撈海鮮）","cat":"seafood","p0":true,"rating":"4.2","tag":"黑門市場鮮切鮪魚生魚片與烤蟹腳","hours":"09:00–18:00","mustTry":"特選本鮪腹肉壽司、現烤奶油帆立貝、松葉蟹腳","price":"¥1,800–¥3,500（約 NT$367–713）","note":"老字號水產直營店內設有用餐區，標價透明不怕被坑，純海鮮控的天堂。","addr":"大阪府大阪市中央区日本橋1-22-25","mapQ":"Kuromon Sanpei Osaka","bookUrl":"https://www.klook.com/zh-TW/search/result/?query=%E9%BB%91%E9%96%80%E4%B8%89%E5%B9%B3%EF%BC%88%E9%BB%91%E9%96%80%E5%B8%82%E5%A0%B4%E7%8F%BE%E6%92%88%E6%B5%B7%E9%AE%AE%EF%BC%89+Kyoto","bookLabel":"🔎 查訂位/票券"},{"id":"p19","name":"たこ家道頓堀くくる 本店","cat":"local","p0":true,"rating":"4.1","tag":"道頓堀巨無霸章魚招牌章魚燒","hours":"11:00–22:00","mustTry":"大顆章魚燒 (8入)＋白葡萄酒淋醬章魚燒","price":"¥850–¥1,100（約 NT$173–224）","note":"內餡章魚腳極大塊且外皮滑嫩，就在固力果跑跑人旁商圈，4 人買兩盒分食剛剛好。","addr":"大阪府大阪市中央区道頓堀1-10-5","mapQ":"Kukuru Dotonbori Honten","bookUrl":"https://www.klook.com/zh-TW/search/result/?query=%E3%81%9F%E3%81%93%E5%AE%B6%E9%81%93%E9%A0%93%E5%A0%80%E3%81%8F%E3%81%8F%E3%82%8B+%E6%9C%AC%E5%BA%97+Kyoto","bookLabel":"🔎 查訂位/票券"},{"id":"p20","name":"美津の（大阪燒米其林必比登名店）","cat":"local","p0":true,"rating":"4.3","tag":"道頓堀排隊神店・100%山藥燒","hours":"11:00–22:00（週四公休）","mustTry":"山芋燒（山藥泥＋干貝＋厚切豚肉）＋海鮮摩登燒","price":"¥1,700–¥2,400（約 NT$346–489）","note":"不加麵粉的招牌山芋燒蓬鬆綿密，點餐時可確認選「豚肉＋干貝/蝦子」，完全避開紅肉。","addr":"大阪府大阪市中央区道頓堀1-4-15","mapQ":"Mizuno Okonomiyaki Osaka","bookUrl":"https://www.klook.com/zh-TW/search/result/?query=%E7%BE%8E%E6%B4%A5%E3%81%AE%EF%BC%88%E5%A4%A7%E9%98%AA%E7%87%92%E7%B1%B3%E5%85%B6%E6%9E%97%E5%BF%85%E6%AF%94%E7%99%BB%E5%90%8D%E5%BA%97%EF%BC%89+Kyoto","bookLabel":"🔎 查訂位/票券"},{"id":"p21","name":"北野天滿宮（早春賞梅聖地）","cat":"sight","p0":false,"rating":"4.5","tag":"京都最大梅苑・1,500株紅白梅","hours":"07:00–17:00（梅苑依季節 09:00–16:00）","mustTry":"史跡御土居梅苑散步＋每月25日市集（若遇假日）","price":"境內免費（梅苑茶點入園 ¥1,200／約 NT$244）","note":"2 月中旬北野天滿宮梅苑已陸續綻放，入園票還附贈老舖抹茶與梅乾點心。","addr":"京都府京都市上京区馬喰町","mapQ":"Kitano Tenmangu Shrine"},{"id":"p22","name":"出町ふたば（出町柳名代豆餅）","cat":"matcha","p0":false,"rating":"4.4","tag":"京都第一排隊現搗紅豆大福","hours":"08:30–17:30（週二與每月第四個週三公休）","mustTry":"名代豆餅（鹹赤豌豆＋微甜紅豆餡）＋栗子大福","price":"¥240/顆（約 NT$49）","note":"外皮軟糯帶著微微鹽味赤豌豆，排隊約 15 分鐘很快，買完可帶到鴨川跳烏龜石邊野餐。","addr":"京都府京都市上京区出町通今出川上ル青龍町236","mapQ":"Demachi Futaba Kyoto"},{"id":"p23","name":"清水寺＆二寧坂・產寧坂","cat":"sight","p0":true,"rating":"4.6","tag":"京都必訪木造舞台與古街坡道","hours":"06:00–18:00","mustTry":"清晨清水舞台全景＋音羽之滝祈福＋星巴克百年町家店","price":"參拜券 ¥500（約 NT$102）","note":"強烈建議早上 07:30 前抵達避開 9 點後的團客潮，沿二寧坂下坡至祇園最順腳。","addr":"京都府京都市東山区清水1-294","mapQ":"Kiyomizu-dera Kyoto","bookUrl":"https://www.klook.com/zh-TW/search/result/?query=%E6%B8%85%E6%B0%B4%E5%AF%BA%EF%BC%86%E4%BA%8C%E5%AF%A7%E5%9D%82%E3%83%BB%E7%94%A2%E5%AF%A7%E5%9D%82+Kyoto","bookLabel":"🔎 查訂位/票券"},{"id":"p24","name":"錦市場（京都廚房美食掃街）","cat":"seafood","p0":true,"rating":"4.2","tag":"400年有頂棚市場・海味玉子燒","hours":"09:30–17:30（依各店鋪而異）","mustTry":"三木雞卵高湯玉子燒、だいやす現烤廣島生蠔、櫂KAI章魚小丸子蛋","price":"每攤 ¥400–¥1,200（約 NT$82–244）","note":"注意禮儀：錦市場禁止邊走邊吃！購買後請站在該攤位旁指定立食區或內用區吃完再移動。","addr":"京都府京都市中京区西大文字町609","mapQ":"Nishiki Market Kyoto","bookUrl":"https://www.klook.com/zh-TW/search/result/?query=%E9%8C%A6%E5%B8%82%E5%A0%B4%EF%BC%88%E4%BA%AC%E9%83%BD%E5%BB%9A%E6%88%BF%E7%BE%8E%E9%A3%9F%E6%8E%83%E8%A1%97%EF%BC%89+Kyoto","bookLabel":"🔎 查訂位/票券"},{"id":"p25","name":"天ぷら まきの（京都寺町店）","cat":"local","p0":true,"rating":"4.4","tag":"師傅吧台現炸平價脆皮天婦羅","hours":"11:00–21:00","mustTry":"海味豪華天婦羅定食（蝦、穴子星鰻、花枝、雞胸、半熟玉子天）","price":"¥1,500–¥2,100（約 NT$306–428）","note":"吧台現炸逐道送上熱燙酥脆，桌上柚子醋花枝鹽辛與醃菜無限免費夾取配白飯，CP 值炸裂。","addr":"京都府京都市中京区中筋町481-3","mapQ":"Tempura Makino Kyoto Teramachi","bookUrl":"https://www.klook.com/zh-TW/search/result/?query=%E5%A4%A9%E3%81%B7%E3%82%89+%E3%81%BE%E3%81%8D%E3%81%AE%EF%BC%88%E4%BA%AC%E9%83%BD%E5%AF%BA%E7%94%BA%E5%BA%97%EF%BC%89+Kyoto","bookLabel":"🔎 查訂位/票券"},{"id":"p26","name":"イノダコーヒ 本店（Inoda Coffee）","cat":"matcha","p0":false,"rating":"4.3","tag":"京都人昭和復古早午餐沙龍","hours":"07:00–18:00","mustTry":"京之朝食（可頌＋火腿沙拉＋炒蛋＋柳橙汁）＋阿拉伯珍珠黑咖啡","price":"¥1,600–¥1,980（約 NT$326–403）","note":"1940 年創業的老派紳士咖啡館，冬季在挑高紅磚庭園旁吃熱呼呼的「京之朝食」超療癒。","addr":"京都府京都市中京区道祐町140","mapQ":"Inoda Coffee Honten Kyoto"},{"id":"p27","name":"名代 かつくら（京都駅ビル The Cube/Porta）","cat":"local","p0":true,"rating":"4.4","tag":"京都第一炸豬排・高麗菜白飯續碗","hours":"11:00–22:00","mustTry":"特選熟成鹿兒島腰內豬排定食（ヒレかつ）＋大蝦炸排","price":"¥1,980–¥2,680（約 NT$403–546）","note":"全店純炸豬排與海鮮天婦羅，現磨黑白芝麻沾豬排醬超香，就在京都車站內免吹風。","addr":"京都府京都市下京区烏丸通塩小路下ル東塩小路町901 京都駅ビル11F","mapQ":"Katsukura Kyoto Station","bookUrl":"https://www.klook.com/zh-TW/search/result/?query=%E5%90%8D%E4%BB%A3+%E3%81%8B%E3%81%A4%E3%81%8F%E3%82%89%EF%BC%88%E4%BA%AC%E9%83%BD%E9%A7%85%E3%83%93%E3%83%AB+The+Cube%2FPorta%EF%BC%89+Kyoto","bookLabel":"🔎 查訂位/票券"},{"id":"p28","name":"白山湯 六条店（京都百年在地錢湯）","cat":"relax","p0":false,"rating":"4.4","tag":"天然地下水名水澡堂＋桑拿","hours":"15:00–23:30（週三公休）","mustTry":"露天岩石池＋天然水風呂＋桑拿放鬆雙腿","price":"入浴料 ¥490（約 NT$100，租毛巾另計）","note":"離京都站僅一站地鐵或步行 15 分鐘，水質柔滑且無需刺青限制也能舒適泡湯，走完九天路程必泡！","addr":"京都府京都市下京区住吉町50","mapQ":"Hakusan Yu Rokujo Kyoto"}],"days":[{"date":"02/05","wk":"週五","ico":"☀️","temp":"歷年均溫 2–9°C","weather":"同期多晴乾冷（氣候參考）","title":"抵達關西空港・京都鐵道基地安頓與豚骨拉麵首秀","tip":"抵達機場先領取實體 ICOCA 或直接用 Apple Pay 錢包加值西瓜卡，搭 JR HARUKA 特急 75 分鐘直達京都站。","items":[{"time":"14:30","title":"JR HARUKA 關空特急直達京都八條都飯店","badge":"🚄 交通報到","groupTag":"👥 全員集合","desc":"從關西機場直搭可愛 Hello Kitty 塗裝的 HARUKA 列車抵達京都站，出八條口過馬路即辦理入住並放下厚重行李。","placeId":null},{"time":"17:00","title":"京都站空中徑路夜景＆AEON Mall 採買補給","badge":"🌃 樞紐暖身","groupTag":"🔀 彈性分組","desc":"先上京都車站 10 樓空中走廊看京都塔夜景，再步行 5 分鐘至八條口 AEON Mall 超市採買水、保暖貼與宵夜草莓。","placeId":null},{"time":"19:30","title":"本家第一旭 百年豚骨醬油拉麵＋豚肉煎餃","badge":"🍜 必吃神店","groupTag":"👥 全員集合","desc":"第一晚直衝京都站旁名店！純豬骨熬煮的清澈醬油湯頭搭配滿滿九條蔥與國產豬叉燒，再一人一盤現煎豬肉餃子暖身。","placeId":"p1"}]},{"date":"02/06","wk":"週六","ico":"⛅","temp":"歷年均溫 1–8°C","weather":"海灣偶晴多雲偏涼（氣候參考）","title":"【遠征秘境 1】海之京都鐵道線：天橋立沙洲與伊根舟屋","tip":"海邊體感溫度比京都市區低 3–4°C，請務必戴毛帽與圍巾；回程特急列車班次較少請先記好時刻表。","items":[{"time":"08:30","title":"搭 JR 特急「橋立號」跨區北上天橋立","badge":"🚂 跨區鐵道","groupTag":"👥 全員集合","desc":"趁第一天體力最好！從京都站直搭 JR 橋立號約 2 小時穿越丹波山地抵達天橋立站，沿途欣賞冬日田野風光。","placeId":"p2"},{"time":"11:00","title":"天橋立View Land 纜車登頂・日本三景飛龍觀","badge":"⛰️ 絕景打卡","groupTag":"👥 全員集合","desc":"搭單人吊椅纜車登頂，四人排開玩「股のぞき」從胯下倒看綿延 3.6 公里的海上松林沙洲奇景。","placeId":"p2"},{"time":"13:15","title":"京都丹後鐵道轉巴士前往伊根舟屋＆海景咖啡","badge":"☕ 海上聚落","groupTag":"👥 全員集合","desc":"沿伊根灣欣賞 230 棟水上木造船屋，在舟屋日和 INE CAFE 臨海露台喝熱咖啡配黑豆起司蛋糕，聽海浪聲放空。","placeId":"p4"},{"time":"17:30","title":"宮津站「富田屋」漁港直送海鮮盛宴","badge":"🦞 海鮮大餐","groupTag":"👥 全員集合","desc":"搭車返程前於宮津站對面老字號漁港食堂用餐，狂點宮津港生魚片拼盤、酥炸竹莢魚與烤貝類，再搭鐵道回京都。","placeId":"p3"}]},{"date":"02/07","wk":"週日","ico":"☀️","temp":"歷年均溫 2–9°C","weather":"同期多晴微風（氣候參考）","title":"嵐山復古嵐電之旅：竹林散策、湯豆腐與手打蕎麥","tip":"提醒：嵐山嵯峨野小火車 1–2 月冬休停駛，改搭綠色單節復古「嵐電」路面電車直入嵐山心臟地帶最有韻味。","items":[{"time":"08:30","title":"搭復古路面電車「嵐電」直抵嵐山竹林小徑","badge":"🚋 路面電車","groupTag":"👥 全員集合","desc":"趁早避開人潮，穿越京都民宅巷弄抵達嵐山站「友禪光林」，接著散步至天龍寺北門與高聳翠綠的竹林小徑。","placeId":"p5"},{"time":"11:30","title":"嵐山午膳雙選：嵯峨豆腐稻 or 渡月橋手打蕎麥","badge":"🍲 暖胃午宴","groupTag":"🔀 彈性分組","desc":"嗜豆腐豆皮者選「嵯峨豆腐 稻」吃熱湯豆腐御膳；喜歡景觀與炸蝦麵食者可選渡月橋畔「嵐山よしむら」手打十割蕎麥。","placeId":"p6"},{"time":"14:00","title":"% Arabica 嵐山熱拿鐵＆桂川渡月橋漫步","badge":"☕ 河畔咖啡","groupTag":"👥 全員集合","desc":"人手一杯精品熱拿鐵沿桂川堤岸散步，看遠方山嵐與渡月橋倒影，順道逛嵐山商店街採買竹編工藝與和風小物。","placeId":"p8"},{"time":"18:30","title":"返抵京都・天ぷら まきの現炸海鮮蔬菜天婦羅","badge":"🍤 高CP神店","groupTag":"👥 全員集合","desc":"回到京都市區寺町通，坐在吧台看師傅現炸穴子星鰻、大蝦、花枝與半熟玉子，配免費柚子醃花枝大口扒飯。","placeId":"p25"}]},{"date":"02/08","wk":"週一","ico":"☀️","temp":"歷年均溫 2–9°C","weather":"同期多晴乾燥（氣候參考）","title":"【遠征秘境 2】JR 奈良線茶酒鐵道：千本鳥居與宇治抹茶","tip":"到達宇治後請先派一人去中村藤吉掃碼抽號碼牌，再慢慢散步去平等院，時間銜接最完美。","items":[{"time":"08:00","title":"JR 稻荷站直出：伏見稻荷大社清晨千本鳥居","badge":"⛩️ 經典紅門","groupTag":"👥 全員集合","desc":"從京都站搭 JR 奈良線僅 5 分鐘！趁團客未到走入綿延不絕的朱紅色千本鳥居，登至四辻鳥瞰京都市景即折返。","placeId":"p9"},{"time":"10:30","title":"JR 續往宇治：中村藤吉本店抹茶蕎麥與竹筒茶凍","badge":"🍵 抹茶殿堂","groupTag":"👥 全員集合","desc":"在百年茶商老宅庭院品嚐熱騰騰的抹茶湯蕎麥麵與招牌竹筒裝「生茶ゼリイ」，濃郁回甘的宇治抹香瞬間充電。","placeId":"p11"},{"time":"13:30","title":"平等院鳳凰堂倒影＆宇治川表參道買好茶","badge":"🏛️ 世界遺產","groupTag":"👥 全員集合","desc":"手持 10 圓日幣對照真實國寶鳳凰堂在水池中的倒影，之後逛平等院表參道試飲現磨宇治玉露與煎茶。","placeId":"p10"},{"time":"18:00","title":"伏見桃山酒藏「鳥せい 本店」炭火燒鳥清酒宴","badge":"🍢 酒藏微醺","groupTag":"👥 全員集合","desc":"轉赴日本清酒鄉伏見，在百年酒藏改建的木屋大啖現烤雞肉串拼盤、雞肉釜飯與當日現榨原酒生清酒。","placeId":"p12"}]},{"date":"02/09","wk":"週二","ico":"🌧️","temp":"歷年均溫 2–8°C","weather":"陰偶雨備案切換日（氣候參考）","title":"【晴雨 A/B 切換日】琵琶湖近江水鄉鐵道 vs 京都室內鐵道購物","tip":"今日特別設計晴天/雨天雙版本：天氣好就搭 JR 琵琶湖線探索滋賀水鄉與國寶城；若遇冬雨則切換室內鐵道館與有頂棚美食線。","options":[{"label":"☀️ 版本 A：近江八幡童話屋與國寶彥根城","items":[{"time":"09:00","title":"La Collina 近江八幡・草皮童話屋與現烤年輪蛋糕","badge":"🍰 建築美學","groupTag":"👥 全員集合","desc":"搭 JR 琵琶湖線 35 分抵近江八幡轉公車，參觀建築大師藤森照信的草頂奇幻園區，現吃熱呼呼剛出爐年輪蛋糕。","placeId":"p13"},{"time":"12:30","title":"彥根站前「ちゃんぽん亭總本家」近江強棒麵","badge":"🍜 縣民美食","groupTag":"👥 全員集合","desc":"避開當地紅肉陷阱，改吃清爽甘甜、鋪滿高麗菜與國產豚肉片的近江黃金湯頭強棒麵，加一點醋更提鮮。","placeId":"p14"},{"time":"14:00","title":"國寶彥根城天守閣與玄宮園・巧遇彥根貓","badge":"🏯 國寶天守","groupTag":"👥 全員集合","desc":"登上日本現存十二天守之一的木造城堡遠眺琵琶湖雪山，看超人氣吉祥物彥根貓耍萌表演後搭車回京都。","placeId":"p15"}]},{"label":"☔ 版本 B：雨天全室內京都鐵道館＋商店街血拚","items":[{"time":"10:00","title":"京都鐵道博物館（0系新幹線與蒸汽火車頭）","badge":"🚆 室內首選","groupTag":"👥 全員集合","desc":"搭 JR 一站直達梅小路京都西站，在寬敞溫暖的展館內參觀 50 多輛歷史名車並體驗駕駛模擬器，完全不淋雨。","placeId":"p16"},{"time":"13:30","title":"京都站名代かつくら炸豬排午餐","badge":"🐷 酥脆豬排","groupTag":"👥 全員集合","desc":"回京都車站大樓直上 11 樓吃鹿兒島腰內豬排與炸大蝦，高麗菜絲與麥飯免費續加，吃飽直接開逛車站百貨。","placeId":"p27"},{"time":"15:30","title":"新京極・寺町通有頂棚商店街分組挖寶","badge":"🛍️ 無雨血拚","groupTag":"🔀 彈性分組","desc":"全程走在玻璃頂棚商店街內，4 位好友依喜好分頭逛古著店、藥妝免稅店、文具雜貨與夾娃娃機。","placeId":null}]}]},{"date":"02/10","wk":"週三","ico":"☀️","temp":"歷年均溫 3–10°C","weather":"同期多晴微涼（氣候參考）","title":"大阪跨區一日美食爆走：大阪城早梅、黑門海鮮與道頓堀","tip":"從京都站搭 JR 新快速僅 29 分鐘直達大阪站（比搭新幹線更省錢！），再轉御堂筋線即可玩遍大阪。","items":[{"time":"09:30","title":"大阪城公園梅林（2月限定千株紅白早梅）","badge":"🌸 早春賞梅","groupTag":"👥 全員集合","desc":"2 月雖未見櫻花，但大阪城東側梅林正值百花綻放期！白梅紅梅映襯雄偉大阪城天守閣，拍照質感完全不輸櫻花。","placeId":"p17"},{"time":"12:00","title":"黑門市場「黑門三平」現撈海鮮午宴","badge":"🦀 生猛海鮮","groupTag":"👥 全員集合","desc":"直攻市場老字號水產店內用區，豪邁點選本鮪腹肉壽司、現烤奶油扇貝、海膽軍艦與熟松葉蟹腳。","placeId":"p18"},{"time":"15:00","title":"道頓堀心齋橋掃街＆くくる巨無霸章魚燒","badge":"🐙 必吃名物","groupTag":"🔀 彈性分組","desc":"固力果跑跑人橋上拍團體照後，買道頓堀くくる現煎爆汁大章魚燒分食，接著分組逛心齋橋與美國村潮牌店。","placeId":"p19"},{"time":"18:30","title":"米其林必比登名店「美津の」山藥大阪燒","badge":"🥞 排隊神店","groupTag":"👥 全員集合","desc":"點選不加麵粉的招牌「山芋燒（豚肉＋干貝＋花枝）」與海鮮摩登燒，在鐵板前大口享用熱騰騰的大阪靈魂美味。","placeId":"p20"}]},{"date":"02/11","wk":"週四","ico":"⛅","temp":"歷年均溫 2–9°C","weather":"同期晴時多雲（氣候參考）","title":"京都北野早梅祈福、出町柳豆餅與鴨川野餐","tip":"本日為日本建國紀念日國定假日，公車可能較擁擠，善用京都市營地下鐵搭配雙腳慢行更順暢。","items":[{"time":"09:30","title":"北野天滿宮史跡梅苑早春賞梅","badge":"🌺 梅花茶席","groupTag":"👥 全員集合","desc":"京都賞梅第一名所！1,500 株梅樹迎風吐蕊，入園券隨附老舖梅乾小點與熱茶，氛圍清幽優雅。","placeId":"p21"},{"time":"13:00","title":"出町ふたば排隊現搗豆餅＆鴨川三角洲跳烏龜","badge":"🍡 排隊和菓子","groupTag":"👥 全員集合","desc":"買完京都市第一名紅豆豆大福與栗子大福後，走過馬路到鴨川與高野川交會處的石烏龜跳石邊曬太陽野餐。","placeId":"p22"},{"time":"16:30","title":"鴨川木屋町漫步＆先斗町晚餐自由探險","badge":"🏮 夜遊巷弄","groupTag":"🔀 彈性分組","desc":"沿高瀨川柳樹小徑走到熱鬧的先斗町與木屋町，挑選喜歡的京都豚肉涮涮鍋、生魚片居酒屋或創意餃子館聚餐。","placeId":null}]},{"date":"02/12","wk":"週五","ico":"☀️","temp":"歷年均溫 2–9°C","weather":"同期晴朗舒適（氣候參考）","title":"東山古剎晨光與錦市場 400 年美食大掃蕩","tip":"提醒：錦市場嚴格禁止邊走邊吃！購買玉子燒、生蠔或海鮮串後，請在店家指定立食區吃完再往下家移動。","items":[{"time":"07:30","title":"清晨清水寺舞台與二寧坂・產寧坂町家漫步","badge":"⛩️ 無人晨景","groupTag":"👥 全員集合","desc":"早起搭計程車直衝清水寺山門（4 人平分車資約每人 ¥400 超划算），享受無喧囂的古寺晨光與二年坂石板街。","placeId":"p23"},{"time":"11:30","title":"錦市場「京都廚房」掃街：玉子燒、生蠔與章魚蛋","badge":"🦪 市場掃街","groupTag":"👥 全員集合","desc":"進入 400 年歷史有頂棚市場，一次收服三木雞卵鬆軟玉子燒、だいやす現烤肥美廣島生蠔與海鮮烤串。","placeId":"p24"},{"time":"15:00","title":"祇園花見小路與河原町精品咖啡甜點時光","badge":"🍵 町家午後","groupTag":"🔀 彈性分組","desc":"走過八坂神社與花見小路感受古都茶屋風情，午後可至河原町巷弄自選烘焙咖啡館或抹茶甜點店小歇。","placeId":null}]},{"date":"02/13","wk":"週六","ico":"☀️","temp":"歷年均溫 3–10°C","weather":"同期晴朗（氣候參考）","title":"市區慢生活收尾：昭和早午餐、採買補貨與百年錢湯","tip":"最後完整採買日！若在藥妝或百貨免稅超過 ¥5,000，記得隨身攜帶護照正本並留意免稅封袋不可在境內拆封。","items":[{"time":"09:00","title":"イノダコーヒ 本店昭和復古沙龍「京之朝食」","badge":"🥐 晨間沙龍","groupTag":"👥 全員集合","desc":"行程尾聲放慢腳步，在經典紅磚庭園沙龍裡由打領結的資深侍者送上現烤可頌、火腿歐姆蛋早餐與經典黑咖啡。","placeId":"p26"},{"time":"12:00","title":"京都站周邊、Yodobashi 與伊勢丹最後大採買","badge":"🛒 戰利品日","groupTag":"🔀 彈性分組","desc":"回到京都車站基地展開最後掃貨，先將戰利品放回對面飯店房間，空出雙手最輕鬆！","placeId":null},{"time":"16:30","title":"白山湯六条店：百年天然名水錢湯徹底桑拿放鬆","badge":"♨️ 在地澡堂","groupTag":"🔀 彈性分組","desc":"走完 9 天鐵道行軍，來京都最受好評的社區錢湯泡露天池與天然地下冷水浴，洗去雙腿所有疲勞。","placeId":"p28"},{"time":"19:30","title":"慶功宴：名代 かつくら現磨芝麻熟成炸豬排","badge":"🐷 壓軸慶功","groupTag":"👥 全員集合","desc":"4 位好友在京都站樓上舉行慶功晚餐，豪邁點選鹿兒島厚切腰內豬排與炸明蝦定食，乾杯慶祝零踩雷完美之旅。","placeId":"p27"}]},{"date":"02/14","wk":"週日","ico":"☀️","temp":"歷年均溫 3–10°C","weather":"同期多晴乾冷（氣候參考）","title":"從容收心：京都站伴手禮最後巡禮與 HARUKA 返程","tip":"今日為情人節兼返程日，請預留至少起飛前 2.5 小時抵達關西機場辦理退稅行李托運與安檢。","items":[{"time":"09:30","title":"飯店退房寄放行李＋京都站最後咖啡巡禮","badge":"☕ 悠閒退房","groupTag":"👥 全員集合","desc":"從容整理完行李寄放京都八條都飯店櫃台，到附近精品咖啡外帶店喝最後一杯京都手沖咖啡。","placeId":null},{"time":"11:00","title":"京都站伴手禮街：宇治抹茶點心＆豪華海鮮鐵路便當","badge":"🍱 鐵道收尾","groupTag":"👥 全員集合","desc":"於車站內免稅伴手禮區買齊生八橋、中村藤吉與伊藤久右衛門茶點，再一人挑一款精緻海鮮或散壽司鐵路便當。","placeId":null},{"time":"13:30","title":"JR HARUKA 特急列車直達關西機場搭機返台","badge":"✈️ 滿載返家","groupTag":"👥 全員集合","desc":"在車上一邊享用京都鐵路便當，一邊回味 10 天山海鐵道風景，準時抵達關西機場免稅店最後補貨返台。","placeId":null}]}],"customTabs":[],"toolSections":[{"title":"✈️ 行前直達結帳連結（2027-02-05 ~ 2027-02-14・精選 10 天行程）","desc":"不代刷，但所有機票、飯店、eSIM 與旅平險都已預填日期與直飛/免費取消篩選，點開直接比價刷卡！","links":[{"label":"✈️ Google Flights（桃園直飛 京都・關西 2027-02-05–2027-02-14）","mapQ":"Kyoto Airport","bookUrl":"https://www.google.com/travel/flights?q=Flights+to+KIX+from+TPE+on+2027-02-05+through+2027-02-14&curr=TWD&hl=zh-TW","bookLabel":"✈️ 查直飛最低價"},{"label":"✈️ Skyscanner TW（比對廉航＆傳統航空含稅價）","mapQ":"Kyoto Airport","bookUrl":"https://www.skyscanner.com.tw/transport/flights/tpe/kix/270205/270214/?adults=1&adultsv2=1&cabinclass=economy&preferdirects=false&rtn=1","bookLabel":"✈️ Skyscanner 比價"},{"label":"🏨 Booking.com（京都・關西 8.0⭐+ 免費取消飯店篩選）","mapQ":"Kyoto","bookUrl":"https://www.booking.com/searchresults.zh-tw.html?ss=Kyoto&checkin=2027-02-05&checkout=2027-02-14&group_adults=1&no_rooms=1&selected_currency=TWD&nflt=review_score%3D80%3Bfc%3D2","bookLabel":"🏨 看免費取消空房"},{"label":"📶 Klook 日本 高速 eSIM 方案比價","mapQ":"Kyoto","bookUrl":"https://www.klook.com/zh-TW/search/result/?query=%E6%97%A5%E6%9C%AC+eSIM","bookLabel":"📶 挑 eSIM"},{"label":"🛡️ 富邦旅平險＋不便險官網（線上直達投保）","mapQ":"Kyoto","bookUrl":"https://www.fubon.com/insurance/b2c/content/prod_travel/index.html","bookLabel":"🛡️ 富邦投保"},{"label":"🌤️ 京都・關西 最新即時氣象預報（出發前 3–5 天必查）","mapQ":"Kyoto","bookUrl":"https://www.google.com/search?q=%E4%BA%AC%E9%83%BD%E3%83%BB%E9%97%9C%E8%A5%BF+Kyoto+weather+forecast","bookLabel":"🌤️ 查即時預報"}]},{"title":"關西鐵道省錢與換匯最優攻略","items":[{"badge":"🚆 跨區鐵道券","title":"JR 關西廣域鐵路周遊券（5日券）精算建議","desc":"若 Day 2（天橋立往復特急就約 ¥9,500）＋ Day 4（宇治）＋ Day 5（彥根）＋ Day 6（大阪）集中於連續 5 天使用，購買一張 5 日券（¥12,000）可比單買車票現省超過 ¥5,000（約 NT$1,019）！"},{"badge":"📱 交通神卡","title":"手機 Apple Wallet 綁定 ICOCA / Suica","desc":"iPhone 用戶直接於錢包新增交通卡選擇 ICOCA，用台灣信用卡海外回饋刷卡加值（¥2,000 起跳），搭嵐電、公車、地鐵與超商結帳秒刷不用排售票機。"},{"badge":"💴 換匯與刷卡","title":"現金與雙幣信用卡黃金比例","desc":"錦市場、神社參拜、拉麵投幣機與白山湯錢湯僅收現金，建議每人準備 ¥40,000–¥50,000 現金；百貨公司、藥妝店與飯店餐廳一律刷高回饋海外信用卡最划算。"},{"badge":"🚕 四人共乘術","title":"善用計程車短程平分車資","desc":"京都市區公車常客滿，你們剛好 4 人一台車！從京都站搭計程車到清水寺或錦市場僅約 ¥1,400–¥1,600，每人平分才 NT$75 左右，比搭公車省力又省時。"}]}],"checklist":[{"id":"c1","text":"護照正本（效期半年以上，退稅與入住必備）"},{"id":"c2","text":"Visit Japan Web 事先填報完成並截圖 QR Code"},{"id":"c3","text":"2 月防寒洋蔥式穿搭（發熱衣、防風羽絨、圍巾、暖暖包）"},{"id":"c4","text":"行動電源（冷天氣手機掉電快）＋日圓零錢小包"},{"id":"c5","text":"手機綁定 ICOCA/Suica（並開啟免稅退稅信用卡海外交易）"},{"id":"c6","text":"折疊環保購物袋（日本超商與藥妝塑膠袋皆需另外付費）"}],"pronunciation":{"title":"關西鐵道美食・必備救命日語發音","subtitle":"照著拼音唸就能在餐廳、車站與商店無障礙溝通","items":[{"zh":"不好意思，我們有四位","local":"すみません、四人（よにん）です。","phonetic":"Su-mi-ma-sen, yo-nin de-su","tip":"進餐廳候位直接比出 4 根手指並唸這句"},{"zh":"請問有豬肉、雞肉或海鮮料理嗎？","local":"豚肉（ぶたにく）か海鮮（かいせん）のメニューはありますか？","phonetic":"Bu-ta-ni-ku ka kai-sen no me-nyu wa a-ri-ma-su ka","tip":"點餐前主動確認海鮮、豬肉或雞肉品項超安全"},{"zh":"請給我這份（指菜單圖片）","local":"これをお願いします。","phonetic":"Ko-re o o-ne-gai shi-ma-su","tip":"萬用點餐神句，手指菜單加這句零失誤"},{"zh":"請問這班車有到天橋立嗎？","local":"この電車は天橋立（あまのはしだて）に行きますか？","phonetic":"Ko-no den-sha wa A-ma-no-ha-shi-da-te ni i-ki-ma-su ka","tip":"搭跨區特急或轉乘地方鐵道時向站務員確認"},{"zh":"請問可以免稅嗎？","local":"免税（めんぜい）できますか？","phonetic":"Men-zei de-ki-ma-su ka","tip":"單筆消費滿 ¥5,000 未稅即可詢問辦理免稅"},{"zh":"不好意思，麻煩結帳（分開或一起）","local":"すみません、お会計（かいけい）お願いします。","phonetic":"Su-mi-ma-sen, o-kai-kei o-ne-gai shi-ma-su","tip":"日本許多餐廳需拿帳單到櫃台結帳，建議由主揪統一付再回飯店分帳"},{"zh":"非常好吃，謝謝款待！","local":"すごく美味しかったです、ごちそうさまでした！","phonetic":"Su-go-ku o-i-shi-kat-ta de-su, go-chi-so-sa-ma de-shi-ta","tip":"離開小店或吧台料理時說這句，日本老闆會超開心"}]},"phrases":[{"tag":"🚫 飲食禁忌（點餐必出示）","zh":"我們不吃牛肉（包含牛骨湯頭、牛油、和牛與牛絞肉，豬肉雞肉海鮮皆可）","local":"すみません、私たちは牛肉（ぎゅうにく）が食べられません。牛だし・牛脂・牛ひき肉もNGです。（豚肉・鶏肉・魚介類は大丈夫です！）","en":"Excuse me, we cannot eat beef (including beef broth, tallow, or minced beef). Pork, chicken, and seafood are totally fine!"},{"tag":"🍜 確認湯頭成分","zh":"請問這道拉麵或料理的湯頭不含牛骨嗎？","local":"すみません、このスープに牛（うし）エキスは入っていますか？","en":"Excuse me, does this broth contain any beef extract?"},{"tag":"🍽️ 四人用餐與分食","zh":"我們四位想要一起分食，可以多給我們小盤子嗎？","local":"四人でシェアしたいので、取り皿（とりざら）をいただけますか？","en":"We would like to share among 4 people. Could we have some small sharing plates?"},{"tag":"🧳 飯店寄放行李","zh":"我們今天入住／退房，請問可以先寄放行李嗎？","local":"本日チェックイン（チェックアウト）ですが、荷物を預かってもらえますか？","en":"We are checking in/out today. Could we leave our luggage here for a while?"},{"tag":"🚕 搭計程車溝通","zh":"請載我們去這個地址（出示螢幕地址）","local":"すみません、こちらの住所までお願いします。","en":"Excuse me, please take us to this address."},{"tag":"🛍️ 購物退稅詢問","zh":"請問這些商品可以辦理退稅嗎？這裡是護照。","local":"免税手続きをお願いできますか？こちらがパスポートです。","en":"Could we process a tax-free refund? Here is my passport."}],"notes":{"title":"主揪必看・2 月關西 10 日零踩雷行前備忘","bullets":["季節提醒：2 月上旬關西尚未進入櫻花季（約 3 月底），但正是京都北野天滿宮與大阪城梅林「紅白早梅」盛開及冬季海產最肥美的季節，體驗絕佳！","鐵道冬休避雷：嵐山著名的「嵯峨野小火車」每年 1 月至 2 月底全面停駛歲修，切勿白跑一趟；改搭綠色單節復古「嵐電」穿梭街區一樣充滿鐵道風情。","飲食過敏與禁忌保護：日本部分咖哩、漢堡排、高湯或大阪燒高湯偶會混用紅肉萃取，點餐前出示手機第一張大字卡「飲食禁忌提示卡」給店員確認最萬無一失。","4 人分帳技巧：日本居酒屋與小店多半不接受桌邊分開刷卡拆帳，建議先由主揪統一使用交通卡或現金支付，每晚再用記帳 App 一鍵均攤。"]}};
+
+    (function () {
+      const DATA = window.__TRIP_DATA__ || {};
+      const META = DATA.meta || {};
+      const HOTEL = DATA.hotel || null;
+      const CURRENCY = DATA.currency || null;
+      const CATEGORIES = DATA.categories || [];
+      const PLACES = DATA.places || [];
+      const DAYS = DATA.days || [];
+      const CUSTOM_TABS = (DATA.customTabs || []).slice(0, 2);
+      const TOOL_SECTIONS = DATA.toolSections || [];
+      const CHECKLIST = DATA.checklist || [];
+      const PRONUNCIATION = DATA.pronunciation || null;
+      const PHRASES = DATA.phrases || [];
+      const NOTES = DATA.notes || null;
+
+      const PLACE_MAP = Object.create(null);
+      PLACES.forEach(p => { PLACE_MAP[p.id] = p; });
+
+      // Action payload registry (avoids inline quote escaping bugs for any language)
+      const COPY_STORE = [];
+      const MODAL_STORE = [];
+      function regCopy(text) {
+        const idx = COPY_STORE.length;
+        COPY_STORE.push(text || '');
+        return idx;
+      }
+      function regModal(obj) {
+        const idx = MODAL_STORE.length;
+        MODAL_STORE.push(obj);
+        return idx;
+      }
+
+      const STORE_KEY = 'trip_app_' + (META.slug || 'default') + '_v1';
+      let state = {
+        dark: false,
+        activeTab: 'itinerary',
+        dayIdx: 0,
+        dayOpt: {},
+        placeCat: 'all',
+        customSub: {},
+        booked: {},
+        checks: {}
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+        if (saved && typeof saved === 'object') {
+          state = Object.assign(state, saved);
+          state.dayOpt = Object.assign({}, state.dayOpt);
+          state.customSub = Object.assign({}, state.customSub);
+          state.booked = Object.assign({}, state.booked);
+          state.checks = Object.assign({}, state.checks);
+        }
+      } catch (e) {}
+
+      if (state.dayIdx < 0 || state.dayIdx >= DAYS.length) state.dayIdx = 0;
+
+      function saveState() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function mapsUrl(query) {
+        return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query || META.destination || '');
+      }
+
+      function liveForecastUrl() {
+        if (META.liveForecastUrl && typeof META.liveForecastUrl === 'string' && META.liveForecastUrl.trim()) {
+          return META.liveForecastUrl.trim();
+        }
+        const dest = (META.destination || META.title || '').trim();
+        return 'https://www.google.com/search?q=' + encodeURIComponent((dest ? dest + ' ' : '') + 'weather forecast');
+      }
+
+      function renderWeatherBanner() {
+        const disclaimer = (META.weatherDisclaimer || '').trim();
+        if (!disclaimer) return '';
+        const isLive = META.weatherMode === 'live';
+        const badgeText = isLive ? '🌤️ 即時天氣預報' : '📅 歷年同期氣候參考';
+        const genAt = (META.generatedAt || '').trim();
+        return `
+          <div class="weather-banner" role="note" aria-label="天氣預報提醒">
+            <div class="weather-banner-head">
+              <span class="weather-banner-badge">${esc(badgeText)}</span>
+              ${genAt ? `<span class="weather-banner-meta">更新：${esc(genAt)}</span>` : ''}
+            </div>
+            <p class="weather-banner-text">${esc(disclaimer)}</p>
+            <a class="weather-banner-btn" href="${esc(liveForecastUrl())}" target="_blank" rel="noopener">🌤️ 查看最新即時預報</a>
+          </div>
+        `;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+      }
+
+      function copyText(text, customMsg) {
+        const msg = customMsg || META.copySuccessMsg || '✅ 已複製！';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+        } else {
+          fallbackCopy(text, msg);
+        }
+      }
+
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(msg);
+        } catch (e) {
+          showToast('請長按地址手動複製');
+        }
+        document.body.removeChild(ta);
+      }
+
+      let modalCopyVal = '';
+      function openModal(obj) {
+        document.getElementById('modal-tag').textContent = obj.tag || '💬 溝通卡';
+        document.getElementById('modal-local').textContent = obj.local || '';
+        document.getElementById('modal-zh').textContent = obj.zh || '';
+        document.getElementById('modal-en').textContent = obj.en || '';
+        modalCopyVal = obj.local || obj.zh || '';
+        document.getElementById('phrase-modal').classList.add('open');
+      }
+
+      function closeModal() {
+        document.getElementById('phrase-modal').classList.remove('open');
+      }
+
+      function openHomeCard() {
+        if (!HOTEL) return;
+        openModal({
+          tag: '🚕 給司機看 · ' + (HOTEL.name || '回飯店'),
+          local: HOTEL.driverPromptLocal || HOTEL.localAddress || HOTEL.name || '',
+          zh: HOTEL.driverPromptZh || ('請載我回 ' + (HOTEL.name || '飯店')),
+          en: HOTEL.driverPromptEn || HOTEL.englishAddress || ''
+        });
+      }
+
+      // ========= NAVIGATION & CHROME =========
+      const TABS = [
+        { id: 'itinerary', icon: '📅', label: '行程', sectionId: 'tab-itinerary' },
+        { id: 'places', icon: '📍', label: '探索訂位', sectionId: 'tab-places' }
+      ];
+      CUSTOM_TABS.forEach(ct => {
+        TABS.push({ id: ct.id, icon: ct.icon || '✨', label: ct.label || ct.id, sectionId: 'tab-custom-' + ct.id, isCustom: true });
+      });
+      TABS.push({ id: 'tools', icon: '🧰', label: '工具', sectionId: 'tab-tools' });
+
+      function buildChrome() {
+        document.getElementById('app-title').textContent = META.title || 'Trip Companion';
+
+        // Top actions
+        const actions = document.getElementById('top-actions');
+        let actHtml = '<button class="pill-btn" id="mode-toggle-btn" type="button" data-action="toggle-mode">🌙 深色</button>';
+        if (HOTEL && HOTEL.name) {
+          actHtml += '<button class="pill-btn home-btn" type="button" data-action="home-card">🏠 回飯店</button>';
+        }
+        actions.innerHTML = actHtml;
+
+        // Custom tab sections host
+        const host = document.getElementById('custom-tabs-host');
+        host.innerHTML = CUSTOM_TABS.map(ct => `<section id="tab-custom-${esc(ct.id)}" class="section-view"></section>`).join('');
+
+        // Bottom nav
+        const nav = document.getElementById('bottom-nav');
+        nav.style.gridTemplateColumns = `repeat(${TABS.length}, 1fr)`;
+        nav.innerHTML = TABS.map(t => `
+          <button class="nav-btn" id="nav-${esc(t.id)}" type="button" data-action="switch-tab" data-tab="${esc(t.id)}">
+            <span class="ico">${esc(t.icon)}</span><span>${esc(t.label)}</span>
+          </button>
+        `).join('');
+      }
+
+      function applyModeUI() {
+        document.body.classList.toggle('dark-mode', !!state.dark);
+        const btn = document.getElementById('mode-toggle-btn');
+        const sub = document.getElementById('mode-subtitle');
+        const metaTheme = document.getElementById('theme-color-meta');
+        const hasDarkTab = !!(META.darkTabId && CUSTOM_TABS.some(ct => ct.id === META.darkTabId));
+
+        if (state.dark) {
+          if (btn) {
+            btn.classList.add('mode-dark');
+            btn.textContent = hasDarkTab ? '☀️ 切回陽光' : '☀️ 淺色';
+          }
+          sub.textContent = META.darkSubtitle || META.subtitle || '';
+          if (metaTheme) metaTheme.setAttribute('content', '#0B0E17');
+        } else {
+          if (btn) {
+            btn.classList.remove('mode-dark');
+            btn.textContent = hasDarkTab ? '🌙 深夜' : '🌙 深色';
+          }
+          sub.textContent = META.subtitle || '';
+          if (metaTheme) metaTheme.setAttribute('content', META.themeColor || '#0F766E');
+        }
+      }
+
+      function switchTab(tabId) {
+        const valid = TABS.find(t => t.id === tabId) || TABS[0];
+        state.activeTab = valid.id;
+        saveState();
+        document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+        const sec = document.getElementById(valid.sectionId);
+        const navBtn = document.getElementById('nav-' + valid.id);
+        if (sec) sec.classList.add('active');
+        if (navBtn) navBtn.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function toggleMode() {
+        state.dark = !state.dark;
+        saveState();
+        applyModeUI();
+        if (META.darkTabId && CUSTOM_TABS.some(ct => ct.id === META.darkTabId)) {
+          if (state.dark) {
+            switchTab(META.darkTabId);
+            showToast('🌙 已切換至深夜模式');
+          } else {
+            switchTab('itinerary');
+            showToast('☀️ 已切換回陽光模式');
+          }
+        }
+      }
+
+      // ========= SHARED OPTION-LINK RENDERER =========
+      function renderOptionLinks(links) {
+        if (!links || !links.length) return '';
+        return '<div class="opt-links-wrap">' + links.map(opt => {
+          const p = opt.placeId ? PLACE_MAP[opt.placeId] : null;
+          const label = opt.label || (p ? p.name : '選項');
+          const addr = opt.addr || (p ? p.addr : '');
+          const mapQ = opt.mapQ || (p ? (p.mapQ || p.name) : label);
+          const bookUrl = opt.bookUrl || (p ? p.bookUrl : '');
+          const bookLabel = opt.bookLabel || (p ? p.bookLabel : '📅 訂位/詳情');
+          const copyIdx = addr ? regCopy(addr) : -1;
+          return `
+            <div class="opt-link-item">
+              <div class="opt-link-name"><span>📍 ${esc(label)}</span></div>
+              <div class="btn-row">
+                <a class="act-btn map" href="${esc(mapsUrl(mapQ))}" target="_blank" rel="noopener">🗺️ 地圖</a>
+                ${bookUrl ? `<a class="act-btn book" href="${esc(bookUrl)}" target="_blank" rel="noopener">${esc(bookLabel)}</a>` : ''}
+                ${copyIdx >= 0 ? `<button class="act-btn" type="button" data-action="copy" data-idx="${copyIdx}">📋 複製</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('') + '</div>';
+      }
+
+      // ========= TAB 1: ITINERARY =========
+      function renderDaySelector() {
+        const el = document.getElementById('day-selector');
+        if (!DAYS.length) {
+          el.innerHTML = '';
+          return;
+        }
+        el.innerHTML = DAYS.map((d, i) => `
+          <button class="day-chip ${i === state.dayIdx ? 'active' : ''}" type="button" data-action="select-day" data-idx="${i}">
+            ${d.fest ? `<span class="fest-dot">${esc(d.fest)}</span>` : ''}
+            <div class="d-date">${esc(d.date || ('Day ' + (i + 1)))}</div>
+            <div class="d-wk">${esc(d.wk || '')}</div>
+            <div class="d-ico">${esc(d.ico || '📅')}</div>
+          </button>
+        `).join('');
+        const activeChip = el.querySelector('.day-chip.active');
+        if (activeChip && typeof activeChip.scrollIntoView === 'function') {
+          try { activeChip.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch (e) {}
+        }
+      }
+
+      function renderDayContent() {
+        const host = document.getElementById('day-content');
+        if (!DAYS.length) {
+          host.innerHTML = renderWeatherBanner() + '<div class="card">尚未設定每日行程。</div>';
+          return;
+        }
+        const d = DAYS[state.dayIdx] || DAYS[0];
+        const dayDateLabel = esc(d.date || ('第 ' + (state.dayIdx + 1) + ' 天')) + (d.wk ? `（${esc(d.wk)}）` : '');
+        const dayTitle = (d.title || '').trim() || `Day ${state.dayIdx + 1} 精選行程`;
+        let html = `
+          <div class="card hero-card">
+            <div class="muted">${dayDateLabel}</div>
+            <div class="hero-title">${esc(dayTitle)}</div>
+            <div class="weather-row">
+              ${d.temp ? `<span class="w-badge">${esc(d.ico || '🌤️')} ${esc(d.temp)}</span>` : ''}
+              ${d.weather ? `<span class="w-badge">${esc(d.weather)}</span>` : ''}
+            </div>
+            ${d.tip ? `<div class="muted" style="margin-top:9px;line-height:1.45;">💡 ${esc(d.tip)}</div>` : ''}
+          </div>
+          ${renderWeatherBanner()}
+        `;
+
+        let items = Array.isArray(d.items) ? d.items : [];
+        if (Array.isArray(d.options) && d.options.length) {
+          const optIdx = Math.min(state.dayOpt[state.dayIdx] || 0, d.options.length - 1);
+          html += `<div class="seg-control">` + d.options.map((o, idx) => `
+            <button class="seg-btn ${idx === optIdx ? 'active' : ''}" type="button" data-action="select-day-opt" data-opt="${idx}">${esc(o.label || o.title || o.name || ('版本 ' + (idx + 1)))}</button>
+          `).join('') + `</div>`;
+          const optItems = (d.options[optIdx] || d.options[0]).items;
+          items = Array.isArray(optItems) && optItems.length ? optItems : items;
+        }
+
+        const renderedItems = items.map(it => {
+          if (!it || typeof it !== 'object') return '';
+          const p = it.placeId ? PLACE_MAP[it.placeId] : null;
+          const rawTitle = (it.title || it.name || (p ? p.name : '') || '').trim();
+          const rawDesc = (it.desc || it.note || it.description || (p ? (p.note || p.mustTry || '') : '') || '').trim();
+          const addr = (it.addr || (p ? p.addr : '') || '').trim();
+          const mapQ = (it.mapQ || (p ? (p.mapQ || p.name) : '') || '').trim();
+          const bookUrl = (it.bookUrl || (p ? p.bookUrl : '') || '').trim();
+          const bookLabel = (it.bookLabel || (p ? p.bookLabel : '') || '📅 訂位/訂票').trim();
+          const hasMulti = Array.isArray(it.optionsLinks) && it.optionsLinks.length > 0;
+          if (!rawTitle && !rawDesc && !addr && !hasMulti) return '';
+          const title = rawTitle || (it.badge ? it.badge.trim() : '行程亮點');
+          const copyIdx = addr ? regCopy(addr) : -1;
+
+          return `
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  ${it.time ? `<span class="card-time">🕒 ${esc(it.time)}</span>` : ''}
+                  <h3 class="card-title">${esc(title)}</h3>
+                </div>
+                ${it.badge ? `<span class="badge fest">${esc(it.badge)}</span>` : ''}
+              </div>
+              ${it.groupTag ? `<div class="badges" style="margin-top:5px;"><span class="badge saved">${esc(it.groupTag)}</span></div>` : ''}
+              ${rawDesc ? `<p class="card-desc">${esc(rawDesc)}</p>` : ''}
+              ${addr && !hasMulti ? `<div class="card-addr">📍 ${esc(addr)}</div>` : ''}
+              ${hasMulti ? renderOptionLinks(it.optionsLinks) : (mapQ || bookUrl || copyIdx >= 0 ? `
+                <div class="btn-row">
+                  ${mapQ ? `<a class="act-btn map" href="${esc(mapsUrl(mapQ))}" target="_blank" rel="noopener">🗺️ Google Maps</a>` : ''}
+                  ${bookUrl ? `<a class="act-btn book" href="${esc(bookUrl)}" target="_blank" rel="noopener">${esc(bookLabel)}</a>` : ''}
+                  ${copyIdx >= 0 ? `<button class="act-btn" type="button" data-action="copy" data-idx="${copyIdx}">📋 複製地址</button>` : ''}
+                </div>
+              ` : '')}
+            </div>
+          `;
+        }).filter(Boolean).join('');
+
+        html += renderedItems || '<div class="card"><h3 class="card-title">彈性自由探索時段</h3><p class="card-desc">今天保留彈性步調，可切換至「探索訂位」挑選想吃的在地美食或景點。</p></div>';
+
+        host.innerHTML = html;
+      }
+
+      // ========= TAB 2: PLACES =========
+      function buildPlaceFilters() {
+        const filters = [{ id: 'all', label: '全部' }];
+        if (PLACES.some(p => p.p0)) filters.push({ id: 'p0', label: '🚨 必先訂位' });
+        if (PLACES.some(p => p.saved)) filters.push({ id: 'saved', label: '⭐ 已存清單' });
+        CATEGORIES.forEach(c => filters.push({ id: c.id, label: c.label }));
+        return filters;
+      }
+
+      function renderPlaceFilters() {
+        const filters = buildPlaceFilters();
+        document.getElementById('place-filters').innerHTML = filters.map(c => `
+          <button class="filter-chip ${state.placeCat === c.id ? 'active' : ''}" type="button" data-action="select-cat" data-cat="${esc(c.id)}">${esc(c.label)}</button>
+        `).join('');
+      }
+
+      function renderPlaces() {
+        const q = (document.getElementById('place-search').value || '').trim().toLowerCase();
+        const validPlaces = PLACES.filter(p => p && typeof p === 'object' && ((p.name || '').trim() || (p.id || '').trim()));
+        const filtered = validPlaces.filter(p => {
+          if (state.placeCat === 'p0' && !p.p0) return false;
+          if (state.placeCat === 'saved' && !p.saved) return false;
+          if (state.placeCat !== 'all' && state.placeCat !== 'p0' && state.placeCat !== 'saved' && p.cat !== state.placeCat) return false;
+          if (q) {
+            const hay = [p.name, p.tag, p.note, p.addr, p.mustTry, p.price].filter(Boolean).join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('places-count').textContent = `顯示 ${filtered.length} / ${validPlaces.length} 個地點`;
+        if (!filtered.length) {
+          document.getElementById('places-list').innerHTML = '<div class="card">找不到符合條件的地點，換個關鍵字試試！</div>';
+          return;
+        }
+
+        document.getElementById('places-list').innerHTML = filtered.map(p => {
+          const isBooked = !!state.booked[p.id];
+          const placeName = (p.name || p.id || '精選地點').trim();
+          const copyIdx = regCopy(p.addr || placeName);
+          const mapQ = p.mapQ || placeName;
+          return `
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">${esc(placeName)}</h3>
+                ${p.rating ? `<span class="badge">${esc(p.rating)}</span>` : ''}
+              </div>
+              <div class="badges">
+                ${p.p0 ? '<span class="badge p0">🚨 必先訂位</span>' : ''}
+                ${p.saved ? '<span class="badge saved">⭐ 已存清單</span>' : ''}
+                ${p.tag ? `<span class="badge">${esc(p.tag)}</span>` : ''}
+                ${p.hours ? `<span class="badge">🕒 ${esc(p.hours)}</span>` : ''}
+                ${p.warn ? `<span class="badge warn">${esc(p.warn)}</span>` : ''}
+              </div>
+              ${(p.mustTry || p.price) ? `
+                <div class="price-box">
+                  ${p.mustTry ? `<div><strong>🍴 必點推薦：</strong>${esc(p.mustTry)}</div>` : ''}
+                  ${p.price ? `<div><strong>💰 方案價位：</strong>${esc(p.price)}</div>` : ''}
+                </div>
+              ` : ''}
+              ${p.note ? `<p class="card-desc">${esc(p.note)}</p>` : ''}
+              ${p.addr ? `<div class="card-addr">📍 ${esc(p.addr)}</div>` : ''}
+              <div class="btn-row">
+                <a class="act-btn map" href="${esc(mapsUrl(mapQ))}" target="_blank" rel="noopener">🗺️ Google Maps</a>
+                ${p.bookUrl ? `<a class="act-btn book" href="${esc(p.bookUrl)}" target="_blank" rel="noopener">${esc(p.bookLabel || '📅 訂位')}</a>` : ''}
+                ${p.bookUrl ? `<button class="act-btn ${isBooked ? 'booked-on' : ''}" type="button" data-action="toggle-booked" data-id="${esc(p.id)}">${isBooked ? '✓ 已訂' : '☐ 標記已訂'}</button>` : ''}
+                <button class="act-btn" type="button" data-action="copy" data-idx="${copyIdx}">📋 複製</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ========= DYNAMIC CUSTOM TABS (0-2) =========
+      function renderGenericCard(item) {
+        if (!item || typeof item !== 'object') return '';
+        const name = (item.name || item.title || '').trim();
+        const desc = (item.desc || item.note || item.description || '').trim();
+        if (!name && !desc && !item.addr) return '';
+        const copyIdx = item.addr ? regCopy(item.addr) : -1;
+        const mapQ = item.mapQ || name || item.addr || META.destination || '';
+        return `
+          <div class="card">
+            <h3 class="card-title">${esc(name || '精選推薦')}</h3>
+            <div class="badges">
+              ${item.tag ? `<span class="badge fest">${esc(item.tag)}</span>` : ''}
+              ${item.hours ? `<span class="badge">🕒 ${esc(item.hours)}</span>` : ''}
+            </div>
+            ${item.price ? `<div class="price-box">${esc(item.price)}</div>` : ''}
+            ${desc ? `<p class="card-desc">${esc(desc)}</p>` : ''}
+            ${item.addr ? `<div class="card-addr">📍 ${esc(item.addr)}</div>` : ''}
+            <div class="btn-row">
+              ${mapQ ? `<a class="act-btn map" href="${esc(mapsUrl(mapQ))}" target="_blank" rel="noopener">🗺️ Google Maps</a>` : ''}
+              ${item.bookUrl ? `<a class="act-btn book" href="${esc(item.bookUrl)}" target="_blank" rel="noopener">${esc(item.bookLabel || '🌐 官網/預約')}</a>` : ''}
+              ${copyIdx >= 0 ? `<button class="act-btn" type="button" data-action="copy" data-idx="${copyIdx}">📋 複製</button>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPhraseList(phrases) {
+        return phrases.map(p => {
+          const mIdx = regModal({ tag: p.tag, local: p.local, zh: p.zh, en: p.en });
+          return `
+            <div class="phrase-card" data-action="open-modal" data-idx="${mIdx}">
+              <div class="phrase-zh">${esc(p.tag)} · ${esc(p.zh)}</div>
+              <div class="phrase-local">${esc(p.local)}</div>
+              ${p.en ? `<div class="phrase-en">${esc(p.en)}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderCustomTab(ct) {
+        const el = document.getElementById('tab-custom-' + ct.id);
+        if (!el) return;
+        const hero = ct.hero || {};
+        let html = `
+          <div class="card hero-card">
+            ${hero.badge ? `<div class="w-badge" style="display:inline-block;margin-bottom:6px;">${esc(hero.badge)}</div>` : ''}
+            <div class="hero-title">${esc(hero.title || ct.label)}</div>
+            ${hero.subtitle ? `<div class="muted">${esc(hero.subtitle)}</div>` : ''}
+          </div>
+        `;
+
+        if (Array.isArray(ct.subTabs) && ct.subTabs.length) {
+          const curSubId = state.customSub[ct.id] || ct.subTabs[0].id;
+          const activeSub = ct.subTabs.find(s => s.id === curSubId) || ct.subTabs[0];
+          html += `<div class="seg-control">` + ct.subTabs.map(s => `
+            <button class="seg-btn ${s.id === activeSub.id ? 'active' : ''}" type="button" data-action="select-custom-sub" data-tab="${esc(ct.id)}" data-sub="${esc(s.id)}">${esc(s.label)}</button>
+          `).join('') + `</div>`;
+
+          if (Array.isArray(activeSub.callouts)) {
+            html += activeSub.callouts.map(c => `
+              <div class="safety-box">
+                <strong>${esc(c.title)}</strong>
+                <ul>${(c.bullets || []).map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+              </div>
+            `).join('');
+          }
+          if (Array.isArray(activeSub.cards)) {
+            html += activeSub.cards.map(renderGenericCard).join('');
+          }
+          if (activeSub.showHomeCard && HOTEL) {
+            html += `
+              <div class="card">
+                <h3 class="card-title">🏠 一鍵安全回飯店</h3>
+                <p class="card-desc">隨時點擊即可打開全螢幕大字卡給司機看，直接安全返回 ${esc(HOTEL.name)}。</p>
+                <div class="btn-row">
+                  <button class="act-btn map" type="button" data-action="home-card">🚕 給司機看回飯店卡</button>
+                  <a class="act-btn" href="${esc(mapsUrl(HOTEL.mapQuery || HOTEL.name))}" target="_blank" rel="noopener">🗺️ 開地圖回飯店</a>
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        if (Array.isArray(ct.sections) && ct.sections.length) {
+          html += ct.sections.map(sec => `
+            <div class="sec-h">${esc(sec.heading)}</div>
+            ${(sec.cards || []).map(renderGenericCard).join('')}
+          `).join('');
+        }
+
+        if (Array.isArray(ct.phrases) && ct.phrases.length) {
+          html += `
+            <div class="sec-h">${esc(ct.phrasesHeading || '💬 實用地圖＆溝通卡（點擊放大）')}</div>
+            ${renderPhraseList(ct.phrases)}
+          `;
+        }
+
+        el.innerHTML = html;
+      }
+
+      // ========= LAST TAB: TOOLS =========
+      function renderTools() {
+        const root = document.getElementById('tools-root');
+        let html = '';
+
+        // 0. Weather Freshness Reminder Banner (when present)
+        html += renderWeatherBanner();
+
+        // 1. Hotel & Flights card
+        if (HOTEL && HOTEL.name) {
+          const hotelCopyIdx = regCopy((HOTEL.name || '') + (HOTEL.localAddress ? ', ' + HOTEL.localAddress : ''));
+          html += `
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <span class="card-time">🏠 住宿大本營</span>
+                  <h3 class="card-title">${esc(HOTEL.name)}</h3>
+                </div>
+              </div>
+              ${HOTEL.localAddress ? `<div class="card-addr">📍 ${esc(HOTEL.localAddress)}${HOTEL.englishAddress ? '<br/>' + esc(HOTEL.englishAddress) : ''}</div>` : ''}
+              ${Array.isArray(HOTEL.flightsSummary) && HOTEL.flightsSummary.length ? `
+                <div class="card-desc">${HOTEL.flightsSummary.map(f => esc(f)).join('<br/>')}</div>
+              ` : ''}
+              <div class="btn-row">
+                <a class="act-btn map" href="${esc(mapsUrl(HOTEL.mapQuery || HOTEL.name))}" target="_blank" rel="noopener">🗺️ 導航回飯店</a>
+                <button class="act-btn book" type="button" data-action="home-card">🚕 司機大字卡</button>
+                <button class="act-btn" type="button" data-action="copy" data-idx="${hotelCopyIdx}">📋 複製地址</button>
+              </div>
+            </div>
+          `;
+        }
+
+        // 2. Dynamic Currency Converter
+        if (CURRENCY && CURRENCY.localPerHome) {
+          html += `
+            <div class="card">
+              <h3 class="card-title">💱 離線即時匯率換算（${esc(CURRENCY.localCode)} ↔ ${esc(CURRENCY.homeCode || 'TWD')}）</h3>
+              ${CURRENCY.hint ? `<div class="card-desc">${esc(CURRENCY.hint)}</div>` : ''}
+              <div class="calc-grid">
+                <div>
+                  <label for="calc-local" style="font-size:12px;font-weight:700;color:var(--text-muted);">${esc(CURRENCY.localLabel || CURRENCY.localCode)}</label>
+                  <input type="number" id="calc-local" class="calc-input" placeholder="1000" inputmode="decimal" />
+                </div>
+                <div>
+                  <label for="calc-home" style="font-size:12px;font-weight:700;color:var(--text-muted);">${esc(CURRENCY.homeLabel || CURRENCY.homeCode || 'TWD')}</label>
+                  <input type="number" id="calc-home" class="calc-input" placeholder="100" inputmode="decimal" />
+                </div>
+              </div>
+              ${Array.isArray(CURRENCY.quickAmounts) && CURRENCY.quickAmounts.length ? `
+                <div class="quick-amts">
+                  ${CURRENCY.quickAmounts.map(qa => `
+                    <button class="quick-amt" type="button" data-action="quick-amt" data-val="${esc(qa.value)}">${esc(qa.label)}</button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        // 3. Dynamic Tool Sections (Exchange, Laundry, Transit, etc.)
+        TOOL_SECTIONS.forEach(sec => {
+          if (!sec || typeof sec !== 'object') return;
+          const title = (sec.title || '').trim();
+          const desc = (sec.desc || '').trim();
+          const links = Array.isArray(sec.links) ? sec.links : [];
+          if (!title && !desc && !links.length) return;
+          html += `
+            <div class="card">
+              <h3 class="card-title">${esc(title || '實用工具')}</h3>
+              ${desc ? `<div class="card-desc" style="margin-bottom:8px;">${esc(desc)}</div>` : ''}
+              ${renderOptionLinks(links)}
+            </div>
+          `;
+        });
+
+        // 4. Interactive Checklist
+        if (CHECKLIST.length) {
+          html += `
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">✅ 行前＆必備確認清單</h3>
+                <span class="badge ok" id="check-progress">0/${CHECKLIST.length}</span>
+              </div>
+              <div id="checklist-box" style="margin-top:6px;"></div>
+            </div>
+          `;
+        }
+
+        // 5. Pronunciation Cheat Sheet
+        if (PRONUNCIATION && Array.isArray(PRONUNCIATION.items) && PRONUNCIATION.items.length) {
+          html += `
+            <div class="card">
+              <h3 class="card-title">${esc(PRONUNCIATION.title || '🗣️ 實用當地話拼音速查')}</h3>
+              ${PRONUNCIATION.subtitle ? `<div class="card-desc">${esc(PRONUNCIATION.subtitle)}</div>` : ''}
+              <div class="pron-list">
+                ${PRONUNCIATION.items.map(it => `
+                  <div class="pron-row">
+                    <div class="pron-top">
+                      <span class="pron-zh">${esc(it.zh)}</span>
+                      <span class="pron-local">${esc(it.local)}</span>
+                    </div>
+                    <div class="pron-ph">🗣️ ${esc(it.phonetic)}</div>
+                    ${it.tip ? `<div class="pron-tip">${esc(it.tip)}</div>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        // 6. Bilingual Fullscreen Phrase Cards
+        if (PHRASES.length) {
+          html += `
+            <div class="card">
+              <h3 class="card-title">🗣️ 實用大字溝通卡（點擊放大給對方看）</h3>
+              <div style="margin-top:10px;">${renderPhraseList(PHRASES)}</div>
+            </div>
+          `;
+        }
+
+        // 7. Key Notes
+        if (NOTES && Array.isArray(NOTES.bullets) && NOTES.bullets.length) {
+          html += `
+            <div class="card">
+              <h3 class="card-title">${esc(NOTES.title || '⚠️ 重要提醒')}</h3>
+              <ul style="margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--text-muted);">
+                ${NOTES.bullets.map(b => `<li>${esc(b)}</li>`).join('')}
+              </ul>
+            </div>
+          `;
+        }
+
+        root.innerHTML = html;
+
+        // Wire currency inputs
+        if (CURRENCY && CURRENCY.localPerHome) {
+          const localEl = document.getElementById('calc-local');
+          const homeEl = document.getElementById('calc-home');
+          const rate = Number(CURRENCY.localPerHome);
+          localEl.addEventListener('input', () => {
+            const v = parseFloat(localEl.value);
+            homeEl.value = isNaN(v) ? '' : Math.round(v / rate);
+          });
+          homeEl.addEventListener('input', () => {
+            const v = parseFloat(homeEl.value);
+            localEl.value = isNaN(v) ? '' : Math.round(v * rate);
+          });
+        }
+
+        renderChecklist();
+      }
+
+      function renderChecklist() {
+        const box = document.getElementById('checklist-box');
+        if (!box) return;
+        let done = 0;
+        box.innerHTML = CHECKLIST.map(it => {
+          const isDone = !!state.checks[it.id];
+          if (isDone) done++;
+          return `
+            <div class="check-item ${isDone ? 'done' : ''}" data-action="toggle-check" data-id="${esc(it.id)}">
+              <div class="check-box">${isDone ? '✓' : ''}</div>
+              <div class="check-text">${esc(it.text)}</div>
+            </div>
+          `;
+        }).join('');
+        const prog = document.getElementById('check-progress');
+        if (prog) prog.textContent = `${done}/${CHECKLIST.length}`;
+      }
+
+      // ========= GLOBAL EVENT DELEGATION =========
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+        const action = target.getAttribute('data-action');
+        if (action === 'toggle-mode') {
+          toggleMode();
+        } else if (action === 'home-card') {
+          openHomeCard();
+        } else if (action === 'switch-tab') {
+          switchTab(target.getAttribute('data-tab'));
+        } else if (action === 'select-day') {
+          state.dayIdx = Number(target.getAttribute('data-idx')) || 0;
+          saveState();
+          renderDaySelector();
+          renderDayContent();
+        } else if (action === 'select-day-opt') {
+          state.dayOpt[state.dayIdx] = Number(target.getAttribute('data-opt')) || 0;
+          saveState();
+          renderDayContent();
+        } else if (action === 'select-cat') {
+          state.placeCat = target.getAttribute('data-cat') || 'all';
+          renderPlaceFilters();
+          renderPlaces();
+        } else if (action === 'toggle-booked') {
+          const id = target.getAttribute('data-id');
+          state.booked[id] = !state.booked[id];
+          saveState();
+          renderPlaces();
+          showToast(state.booked[id] ? '✅ 已標記為「已完成訂位」！' : '已取消訂位標記');
+        } else if (action === 'toggle-check') {
+          const id = target.getAttribute('data-id');
+          state.checks[id] = !state.checks[id];
+          saveState();
+          renderChecklist();
+        } else if (action === 'select-custom-sub') {
+          const tabId = target.getAttribute('data-tab');
+          const subId = target.getAttribute('data-sub');
+          state.customSub[tabId] = subId;
+          saveState();
+          const ct = CUSTOM_TABS.find(x => x.id === tabId);
+          if (ct) renderCustomTab(ct);
+        } else if (action === 'copy') {
+          const idx = Number(target.getAttribute('data-idx'));
+          if (!isNaN(idx) && idx >= 0 && idx < COPY_STORE.length) {
+            copyText(COPY_STORE[idx]);
+          }
+        } else if (action === 'open-modal') {
+          const idx = Number(target.getAttribute('data-idx'));
+          if (!isNaN(idx) && idx >= 0 && idx < MODAL_STORE.length) {
+            openModal(MODAL_STORE[idx]);
+          }
+        } else if (action === 'quick-amt') {
+          const val = Number(target.getAttribute('data-val'));
+          const localEl = document.getElementById('calc-local');
+          const homeEl = document.getElementById('calc-home');
+          if (localEl && homeEl && CURRENCY && CURRENCY.localPerHome) {
+            localEl.value = val;
+            homeEl.value = Math.round(val / Number(CURRENCY.localPerHome));
+          }
+        }
+      });
+
+      document.getElementById('place-search').addEventListener('input', renderPlaces);
+      document.getElementById('phrase-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'phrase-modal') closeModal();
+      });
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('modal-copy-btn').addEventListener('click', () => {
+        copyText(modalCopyVal, '✅ 已複製文字！');
+      });
+
+      // ========= INIT =========
+      buildChrome();
+      applyModeUI();
+      renderDaySelector();
+      renderDayContent();
+      renderPlaceFilters();
+      renderPlaces();
+      CUSTOM_TABS.forEach(renderCustomTab);
+      renderTools();
+      switchTab(state.activeTab);
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>

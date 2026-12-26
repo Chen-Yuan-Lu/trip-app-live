@@ -1,0 +1,2808 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="巴黎10天漫遊" />
+  <meta name="theme-color" content="#1E3A8A" id="theme-color-meta" />
+  <title>巴黎 10 天極致精明享樂・城市生活感漫遊</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F766E'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #FBF8F3;
+      --bg-elevated: #FFFFFF;
+      --bg-soft: #F2ECE1;
+      --text: #1B1917;
+      --text-muted: #676058;
+      --border: #E7DFD2;
+      --primary: #1E3A8A;
+      --primary-dark: #172D6B;
+      --primary-soft: rgba(15, 118, 110, 0.14);
+      --primary-text: #FFFFFF;
+      --accent: #D97706;
+      --accent-soft: rgba(217, 119, 6, 0.14);
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --shadow: 0 2px 10px rgba(27, 25, 23, 0.06);
+      --radius: 16px;
+      --nav-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    body.dark-mode {
+      --bg: #0B0E17;
+      --bg-elevated: #141928;
+      --bg-soft: #1E2538;
+      --text: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --border: #283149;
+      --primary: #A78BFA;
+      --primary-dark: #7C3AED;
+      --primary-soft: rgba(167, 139, 250, 0.22);
+      --primary-text: #FFFFFF;
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.18);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.18);
+      --ok: #4ADE80;
+      --ok-soft: rgba(74, 222, 128, 0.16);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      --nav-bg: rgba(15, 19, 32, 0.94);
+    }
+    body.dark-mode .rec-price { color: #C4B5FD; }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 10px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .brand { flex: 1 1 auto; min-width: 0; }
+    .brand h1 {
+      margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand .sub {
+      font-size: 11px; color: var(--text-muted); font-weight: 500;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .top-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 7px;
+      font-size: 11px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 2px;
+      transition: transform 0.1s ease, background 0.2s ease;
+      font-family: inherit;
+    }
+    select.pill-btn {
+      padding: 5px 5px; outline: none; max-width: 62px;
+    }
+    .pill-btn:active { transform: scale(0.95); }
+    .pill-btn.mode-dark {
+      background: linear-gradient(135deg, #4C1D95, #7C3AED);
+      color: #FFF; border-color: transparent;
+    }
+    .pill-btn.home-btn {
+      background: var(--primary); color: var(--primary-text); border-color: transparent;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 14px calc(86px + env(safe-area-inset-bottom));
+    }
+
+    .section-view { display: none; animation: fadeIn 0.2s ease; }
+    .section-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Horizontal Scrollers */
+    .h-scroll {
+      display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .h-scroll::-webkit-scrollbar { display: none; }
+
+    .day-chip {
+      flex: 0 0 auto;
+      min-width: 68px;
+      padding: 10px 10px 8px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .day-chip .d-date { font-size: 13px; font-weight: 800; }
+    .day-chip .d-wk { font-size: 11px; color: var(--text-muted); }
+    .day-chip .d-ico { font-size: 14px; margin-top: 2px; }
+    .day-chip.active {
+      background: var(--primary); color: #FFF; border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+    .day-chip.active .d-wk { color: rgba(255,255,255,0.85); }
+    .day-chip .fest-dot {
+      position: absolute; top: 2px; right: 4px; font-size: 9px; line-height: 1;
+    }
+
+    /* Filter Chips */
+    .filter-chip {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 13px; font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: var(--primary); color: #FFF; border-color: var(--primary);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #FFF; border: none;
+    }
+    body.dark-mode .hero-card {
+      background: linear-gradient(135deg, #2E1065, #5B21B6);
+    }
+    .hero-card .muted { color: rgba(255,255,255,0.88); font-size: 13px; }
+    .hero-title { font-size: 18px; font-weight: 800; margin: 2px 0 6px; line-height: 1.3; }
+    .weather-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .w-badge {
+      background: rgba(255,255,255,0.18);
+      padding: 4px 9px; border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+    }
+
+    .card-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    }
+    .card-head.wrap-head { flex-wrap: wrap; }
+    .card-head > .badge { flex-shrink: 0; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .card-title { font-size: 16px; font-weight: 800; margin: 0; line-height: 1.3; }
+    .card-time {
+      font-size: 12px; font-weight: 700; color: var(--primary);
+      margin-bottom: 3px; display: inline-block;
+    }
+    .card-desc { font-size: 13.5px; color: var(--text-muted); margin: 6px 0 0; }
+    .card-addr {
+      font-size: 12px; color: var(--text-muted); margin-top: 6px;
+      background: var(--bg-soft); padding: 6px 9px; border-radius: 10px;
+      word-break: break-word;
+    }
+    .price-box {
+      font-size: 12.5px; margin-top: 7px; padding: 7px 10px; border-radius: 10px;
+      background: var(--accent-soft); color: var(--text); line-height: 1.45;
+      border-left: 3px solid var(--accent);
+    }
+    .price-box strong { color: var(--accent); }
+
+    /* Multi-Option Sub-Links */
+    .opt-links-wrap { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .opt-link-item {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 10px;
+    }
+    .opt-link-name {
+      font-size: 13px; font-weight: 800; margin-bottom: 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .opt-link-item .btn-row { margin-top: 0; }
+    .opt-link-item .act-btn { padding: 7px 8px; font-size: 12px; min-width: 76px; }
+
+    /* Badges */
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: var(--bg-soft); color: var(--text-muted);
+    }
+    .badge.p0 { background: var(--danger-soft); color: var(--danger); }
+    .badge.saved { background: var(--primary-soft); color: var(--primary); }
+    .badge.fest { background: var(--accent-soft); color: var(--accent); }
+    .badge.ok { background: var(--ok-soft); color: var(--ok); }
+    .badge.warn { background: var(--danger-soft); color: var(--danger); }
+
+    /* Action Buttons Row */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+    .act-btn {
+      flex: 1 1 auto;
+      min-width: 92px;
+      min-height: 40px;
+      text-decoration: none;
+      text-align: center;
+      padding: 9px 10px;
+      border-radius: 11px;
+      font-size: 13px; font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: transform 0.1s ease;
+    }
+    .act-btn:active { transform: scale(0.97); }
+    .act-btn.map { background: var(--primary); color: #FFF; border-color: transparent; }
+    .act-btn.book { background: var(--accent); color: #FFF; border-color: transparent; }
+    .act-btn.booked-on { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+
+    /* Search Input */
+    .search-box {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 15px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); }
+
+    /* Segmented Control */
+    .seg-control {
+      display: flex; background: var(--bg-soft); padding: 4px;
+      border-radius: 12px; margin-bottom: 12px; gap: 4px;
+    }
+    .seg-btn {
+      flex: 1; padding: 8px 6px; border: none; border-radius: 9px;
+      background: transparent; color: var(--text-muted);
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--bg-elevated); color: var(--text);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    /* Section Header */
+    .sec-h {
+      font-size: 14px; font-weight: 800; color: var(--text-muted);
+      letter-spacing: 0.3px;
+      margin: 18px 2px 8px; display: flex; align-items: center; gap: 6px;
+    }
+
+    /* Currency Converter */
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .calc-input {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg-soft);
+      color: var(--text); font-size: 18px; font-weight: 800; outline: none;
+    }
+    .quick-amts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .quick-amt {
+      padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text); font-size: 12px; font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid var(--border); cursor: pointer;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-box {
+      width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0;
+      border: 2px solid var(--primary); display: flex; align-items: center;
+      justify-content: center; font-size: 13px; font-weight: 800; margin-top: 1px;
+    }
+    .check-item.done .check-box { background: var(--primary); color: #FFF; }
+    .check-item.done .check-text { text-decoration: line-through; opacity: 0.55; }
+
+    /* Pronunciation Table (Clean Minimal IPA / Natural Phonics) */
+    .pron-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .pron-row {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .pron-top {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pron-zh { font-size: 13px; font-weight: 800; color: var(--text); }
+    .pron-local {
+      font-size: 15px; font-weight: 800; color: var(--primary);
+      line-height: 1.35; word-break: break-word;
+    }
+    .pron-ph {
+      font-size: 12.5px; font-weight: 600; color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "SF Pro Text", sans-serif;
+      letter-spacing: 0.2px; word-break: break-word;
+    }
+    .pron-tip { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+
+    /* Phrase Card */
+    .phrase-card {
+      padding: 12px; border-radius: 13px; background: var(--bg-soft);
+      margin-bottom: 8px; cursor: pointer; border: 1px solid var(--border);
+    }
+    .phrase-zh { font-size: 13px; color: var(--text-muted); font-weight: 700; }
+    .phrase-local { font-size: 16px; font-weight: 800; margin-top: 3px; }
+    .phrase-en { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      display: grid;
+    }
+    .nav-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 5px 2px; cursor: pointer; font-size: 11px; font-weight: 700;
+    }
+    .nav-btn .ico { font-size: 20px; line-height: 1.1; }
+    .nav-btn.active { color: var(--primary); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(0, 0, 0, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 460px;
+      background: var(--bg-elevated); color: var(--text);
+      border-radius: 22px; padding: 22px 18px;
+      border: 1px solid var(--border); text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .big-local {
+      font-size: 25px; font-weight: 900; line-height: 1.3; margin: 12px 0;
+      word-break: break-word;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: calc(82px + env(safe-area-inset-bottom));
+      left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #0F172A; color: #FFFFFF; padding: 10px 16px;
+      border-radius: 16px; font-size: 13px; font-weight: 700;
+      opacity: 0; pointer-events: none; z-index: 99;
+      transition: all 0.22s ease; max-width: 92vw;
+      white-space: normal; text-align: center; line-height: 1.4;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* V3 Travel OS Styles (Checkout Cockpit + In-Trip Command Hub + AI Concierge) */
+    .prog-bar-wrap {
+      height: 8px; border-radius: 999px; background: var(--bg-soft);
+      overflow: hidden; margin: 8px 0 12px;
+    }
+    .prog-bar-fill {
+      height: 100%; border-radius: 999px; background: var(--primary);
+      transition: width 0.22s ease;
+    }
+    .phase-h {
+      font-size: 12px; font-weight: 800; color: var(--primary);
+      background: var(--primary-soft); display: inline-block;
+      padding: 3px 10px; border-radius: 999px; margin: 10px 0 6px;
+    }
+    .co-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+    }
+    .co-item:last-child { border-bottom: none; }
+    .co-check-btn {
+      width: 40px; height: 40px; min-width: 40px; min-height: 40px;
+      border-radius: 11px; flex-shrink: 0;
+      border: 2px solid var(--primary); background: transparent; color: #FFF;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 900; cursor: pointer; margin-top: 0;
+    }
+    .co-item.done .co-check-btn { background: var(--primary); }
+    .co-item.done .co-title { text-decoration: line-through; opacity: 0.55; }
+    .co-body { flex: 1 1 auto; min-width: 0; }
+    .co-title { font-size: 14px; font-weight: 800; line-height: 1.35; }
+    .co-why { font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.45; }
+    .co-act {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      margin-top: 7px; padding: 8px 13px; min-height: 40px; border-radius: 10px;
+      background: var(--primary); color: #FFF; text-decoration: none;
+      font-size: 12.5px; font-weight: 800;
+    }
+    .co-act.skip { background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); }
+
+    .rescue-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px;
+      margin-top: 10px;
+    }
+    .rescue-btn {
+      text-decoration: none; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text);
+      border-radius: 13px; padding: 10px 4px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 800; cursor: pointer; min-width: 0;
+      line-height: 1.2;
+    }
+    .rescue-btn:active { transform: scale(0.96); }
+    .rescue-btn .r-ico { font-size: 20px; line-height: 1.1; }
+    .rescue-btn.sos { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+    .app-wall-item {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 13px; padding: 10px 11px; margin-top: 8px;
+    }
+    .app-wall-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .app-wall-warn {
+      margin-top: 6px; padding: 6px 8px; border-radius: 9px;
+      background: var(--danger-soft); color: var(--danger);
+      font-size: 12px; font-weight: 800; line-height: 1.4;
+    }
+
+    .basics-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;
+    }
+    .basic-cell {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 10px; font-size: 12px; min-width: 0;
+    }
+    .basic-lbl { font-size: 11px; font-weight: 800; color: var(--text-muted); margin-bottom: 2px; }
+    .basic-val { font-weight: 800; line-height: 1.35; word-break: break-word; }
+
+    .concierge-row {
+      display: flex; gap: 6px; margin-top: 8px;
+    }
+    .concierge-in {
+      flex: 1 1 auto; min-width: 0; padding: 10px 12px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--bg-soft); color: var(--text);
+      font-size: 14px; outline: none;
+    }
+    .concierge-in:focus { border-color: var(--primary); }
+    .concierge-send {
+      flex-shrink: 0; border: none; border-radius: 12px; padding: 0 14px;
+      background: var(--primary); color: #FFF; font-size: 13px; font-weight: 800;
+      cursor: pointer;
+    }
+    .concierge-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .concierge-chip {
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+      border-radius: 999px; padding: 5px 10px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer;
+    }
+    .concierge-ans {
+      margin-top: 10px; padding: 11px 12px; border-radius: 13px;
+      background: var(--primary-soft); border: 1px solid var(--primary);
+      font-size: 13px; line-height: 1.5;
+    }
+    .concierge-ans ol { margin: 6px 0 0; padding-left: 18px; }
+    .concierge-ans li { margin-bottom: 4px; }
+    .warn-callout {
+      margin-top: 8px; padding: 9px 11px; border-radius: 11px;
+      background: var(--danger-soft); border-left: 4px solid var(--danger);
+      color: var(--danger); font-size: 12.5px; font-weight: 700; line-height: 1.45;
+    }
+    .permit-callout {
+      margin-top: 8px; padding: 9px 11px; border-radius: 11px;
+      background: var(--accent-soft); border-left: 4px solid var(--accent);
+      color: #78350F; font-size: 12.5px; font-weight: 800; line-height: 1.45;
+    }
+    body.dark-mode .permit-callout { color: #FDE68A; }
+    .qmap-cn-note {
+      margin-top: 6px; font-size: 11.5px; color: var(--text-muted); line-height: 1.45; font-weight: 700;
+    }
+    .fin-sub-card {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 13px; padding: 11px; margin-top: 9px;
+    }
+    .fin-sub-title { font-size: 13.5px; font-weight: 900; margin: 0 0 5px; }
+    .fin-sub-line { font-size: 12.5px; color: var(--text-muted); margin: 3px 0; line-height: 1.45; }
+
+    .rec-item {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 13px; padding: 11px; margin-top: 9px;
+    }
+    .rec-top {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    }
+    .rec-title { font-size: 14px; font-weight: 900; line-height: 1.3; word-break: break-word; }
+    .rec-price { font-size: 15.5px; font-weight: 900; color: var(--primary); white-space: nowrap; }
+    .rec-meta { font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
+    .rec-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+    .rec-btn {
+      text-decoration: none; text-align: center; padding: 8px 6px; border-radius: 10px;
+      font-size: 12px; font-weight: 800; border: 1px solid var(--border);
+      background: var(--bg-elevated); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    }
+    .rec-btn.pri { background: var(--primary); color: #FFF; border-color: transparent; }
+    .rec-btn.bk { background: #1E3A8A; color: #FFF; border-color: transparent; }
+    .rec-btn.tc { background: #0369A1; color: #FFF; border-color: transparent; }
+
+    /* 4-Line Transparent Place Trust Card + Traffic-Light Verdicts */
+    .trust-box {
+      margin-top: 8px; padding: 9px 11px; border-radius: 12px;
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-left: 4px solid var(--ok);
+      font-size: 12.5px; line-height: 1.48;
+    }
+    .trust-box.gem { border-left-color: var(--accent); }
+    .trust-box.caution {
+      border-left-color: #D97706;
+      background: var(--accent-soft);
+    }
+    .trust-box.danger {
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
+    }
+    .trust-head {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 5px; margin-bottom: 5px;
+      font-weight: 800; font-size: 12.5px; color: var(--text);
+    }
+    .trust-pill {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      max-width: 100%; word-break: break-word;
+    }
+    .trust-pill.green { background: var(--ok-soft); color: var(--ok); }
+    .trust-pill.local { background: var(--accent-soft); color: var(--accent); }
+    .trust-pill.yellow { background: rgba(217, 119, 6, 0.22); color: #92400E; }
+    body.dark-mode .trust-pill.yellow { color: #FDE68A; }
+    .trust-pill.red { background: var(--danger-soft); color: var(--danger); }
+    .trust-line { margin: 3px 0; color: var(--text-muted); word-break: break-word; }
+    .trust-line strong { color: var(--text); }
+    .trust-line.cons strong { color: var(--accent); }
+    .trust-alert {
+      margin: 5px 0 3px; padding: 5px 8px; border-radius: 8px;
+      background: var(--danger-soft); color: var(--danger);
+      font-size: 11.5px; font-weight: 800; line-height: 1.4;
+    }
+    .trust-incident {
+      margin: 4px 0 2px; font-size: 11.5px; color: var(--text-muted);
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 8px; padding: 5px 8px; line-height: 1.4;
+    }
+    .trust-review-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      margin-top: 6px; font-size: 12px; font-weight: 800;
+      color: var(--primary); text-decoration: none;
+    }
+
+    /* Q-Version Illustrated Route Map + Accordions */
+    .qmap-card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 11px; margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .qmap-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; margin-bottom: 7px;
+    }
+    .qmap-title { font-size: 13.5px; font-weight: 900; margin: 0; }
+    .qmap-sub { font-size: 11px; color: var(--text-muted); font-weight: 700; }
+    .qmap-svg-wrap {
+      border-radius: 13px; overflow: hidden; border: 1px solid var(--border);
+      background: #FFFDF7;
+    }
+    body.dark-mode .qmap-svg-wrap { background: #141C2F; }
+    .qmap-svg { width: 100%; height: auto; display: block; }
+    .qmap-route-path { stroke: var(--primary); }
+    body.dark-mode .qmap-route-path { stroke: #C4B5FD; opacity: 0.88; }
+    .qmap-compass-ring { stroke: var(--text-muted); }
+    .qmap-compass-txt { fill: var(--text-muted); }
+    .qmap-lbl-bg { fill: rgba(255, 255, 255, 0.92); stroke: rgba(27, 25, 23, 0.1); stroke-width: 0.8; }
+    body.dark-mode .qmap-lbl-bg { fill: rgba(15, 23, 42, 0.92); stroke: rgba(196, 181, 253, 0.35); stroke-width: 1; }
+    .qmap-lbl-txt { fill: #1B1917; }
+    body.dark-mode .qmap-lbl-txt { fill: #F8FAFC; }
+    .qpin { cursor: pointer; }
+    .qpin-circle { transition: transform 0.15s ease; }
+    .qpin-ring { fill: none; stroke: transparent; stroke-width: 3; transition: stroke 0.15s ease; }
+    .qpin.active .qpin-ring { stroke: #F59E0B; }
+    .split-row {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+      margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--border);
+    }
+    .split-lbl { font-size: 12px; font-weight: 800; color: var(--text-muted); }
+    .split-chip {
+      border: 1.5px solid var(--border); background: var(--bg-soft); color: var(--text);
+      border-radius: 999px; padding: 6px 11px; min-height: 36px; font-size: 12px; font-weight: 800;
+      cursor: pointer;
+    }
+    .split-chip.active { background: var(--primary); color: #FFF; border-color: var(--primary); }
+    .split-out {
+      width: 100%; margin-top: 4px; font-size: 13px; font-weight: 900; color: var(--primary);
+    }
+    body.dark-mode .split-out { color: #C4B5FD; }
+    .qmap-tip {
+      margin-top: 8px; padding: 9px 10px; border-radius: 11px;
+      background: var(--bg-soft); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .qmap-tip-title { font-size: 13px; font-weight: 900; line-height: 1.3; }
+    .qmap-tip-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+    .qmap-tip-btn {
+      flex: 1 1 120px; min-height: 38px; text-decoration: none;
+      border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg-elevated); color: var(--text);
+      font-size: 12px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 6px 8px;
+    }
+    .qmap-tip-btn.pri { background: var(--primary); color: #FFF; border-color: transparent; }
+    .qmap-route-btn {
+      margin-top: 8px; width: 100%; min-height: 42px;
+      text-decoration: none; border-radius: 11px;
+      background: var(--primary); color: #FFF;
+      font-size: 13px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 9px 10px;
+    }
+    .card-flash { animation: cardFlash 1.1s ease; }
+    @keyframes cardFlash {
+      0%, 100% { box-shadow: var(--shadow); }
+      30% { box-shadow: 0 0 0 3px var(--primary); }
+    }
+
+    details.trust-acc {
+      margin-top: 8px; background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 11px; padding: 7px 10px;
+    }
+    details.trust-acc summary {
+      cursor: pointer; font-size: 12.5px; font-weight: 800; color: var(--primary);
+      list-style: none; display: flex; align-items: center; justify-content: space-between;
+      min-height: 28px;
+    }
+    details.trust-acc summary::-webkit-details-marker { display: none; }
+    details.trust-acc[open] summary { margin-bottom: 6px; }
+
+    details.stage-acc {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px 13px; margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    details.stage-acc > summary {
+      cursor: pointer; list-style: none; min-height: 40px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 15px; font-weight: 900; color: var(--text);
+    }
+    details.stage-acc > summary::-webkit-details-marker { display: none; }
+    details.stage-acc > summary .acc-chev { font-size: 13px; color: var(--text-muted); margin-left: 4px; }
+    details.stage-acc[open] > summary { padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
+    .stage-acc-body > .card { box-shadow: none; background: var(--bg-soft); margin-bottom: 10px; }
+    .stage-acc-body > .card:last-child { margin-bottom: 0; }
+    .rec-btn { min-height: 40px; }
+    .rescue-btn { min-height: 54px; }
+    .filter-chip { min-height: 38px; }
+
+    .safety-box {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 12px 13px; border-radius: 12px; margin-bottom: 12px;
+      font-size: 13.5px;
+    }
+    .safety-box ul { margin: 6px 0 0; padding-left: 18px; }
+    .safety-box li { margin-bottom: 5px; }
+
+    /* Weather Freshness Reminder Banner */
+    .weather-banner {
+      border: 1px solid #F59E0B;
+      border-left: 4px solid #D97706;
+      background: #FEF3C7;
+      color: #78350F;
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    body.dark-mode .weather-banner {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      border-left-color: #F59E0B;
+      color: #FEF3C7;
+    }
+    .weather-banner-head {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 6px; margin-bottom: 6px;
+    }
+    .weather-banner-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px;
+      background: rgba(217, 119, 6, 0.16); color: #92400E;
+    }
+    body.dark-mode .weather-banner-badge {
+      background: rgba(245, 158, 11, 0.25); color: #FDE68A;
+    }
+    .weather-banner-meta {
+      font-size: 11px; font-weight: 600; opacity: 0.82;
+    }
+    .weather-banner-text {
+      font-size: 13px; font-weight: 700; line-height: 1.48;
+      margin: 0; word-break: break-word; overflow-wrap: anywhere;
+    }
+    .weather-banner-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      margin-top: 9px; width: 100%;
+      padding: 9px 12px; border-radius: 11px;
+      background: #D97706; color: #FFFFFF;
+      text-decoration: none; font-size: 13px; font-weight: 800;
+      border: none; cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .weather-banner-btn:active { transform: scale(0.98); background: #B45309; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="app-title">巴黎 10 天極致精明享樂・城市生活感漫遊</h1>
+      <div class="sub" id="mode-subtitle"></div>
+    </div>
+    <div class="top-actions" id="top-actions"></div>
+  </header>
+
+  <main id="app-main">
+    <!-- TAB 1: ITINERARY -->
+    <section id="tab-itinerary" class="section-view active">
+      <div class="h-scroll" id="day-selector"></div>
+      <div id="day-content"></div>
+    </section>
+
+    <!-- TAB 2: PLACES & BOOKING -->
+    <section id="tab-places" class="section-view">
+      <input type="search" id="place-search" class="search-box" placeholder="🔍 搜尋餐廳、景點、必點、地址..." />
+      <div class="h-scroll" id="place-filters"></div>
+      <div id="places-count" style="font-size:12px;color:var(--text-muted);margin:0 2px 8px;"></div>
+      <div id="places-list"></div>
+    </section>
+
+    <!-- DYNAMIC CUSTOM TABS (0-2 injected by JS for legacy trips) -->
+    <div id="custom-tabs-host"></div>
+
+    <!-- TAB 3: CHECKOUT COCKPIT (行前結帳) -->
+    <section id="tab-checkout" class="section-view">
+      <div id="checkout-root"></div>
+    </section>
+
+    <!-- TAB 4: IN-TRIP COMMAND HUB (旅途萬事通) -->
+    <section id="tab-hub" class="section-view">
+      <div id="hub-root"></div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation (dynamically built for 3-5 tabs) -->
+  <nav class="bottom-nav" id="bottom-nav"></nav>
+
+  <!-- Fullscreen Phrase / Driver Card Modal -->
+  <div class="modal-backdrop" id="phrase-modal">
+    <div class="modal-sheet" id="modal-sheet">
+      <div id="modal-tag" class="badge fest" style="display:inline-block;"></div>
+      <div id="modal-local" class="big-local"></div>
+      <div id="modal-zh" style="font-size:15px;font-weight:700;margin-bottom:4px;"></div>
+      <div id="modal-en" style="font-size:13px;color:var(--text-muted);margin-bottom:16px;"></div>
+      <div class="btn-row">
+        <button class="act-btn map" id="modal-copy-btn" type="button">📋 複製文字</button>
+        <button class="act-btn" id="modal-close-btn" type="button">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    window.__TRIP_DATA__ = {"meta":{"slug":"paris-2d09ec","title":"巴黎 10 天極致精明享樂・城市生活感漫遊","shortTitle":"巴黎10天漫遊","subtitle":"直飛巴黎・每天專攻一個特色生活圈・避開虛華溢價・直擊在地海鮮與厚切牛排","darkSubtitle":"Solo Pragmatic Feast: 拒絕拘束套餐，沉浸巴黎街角烘焙、家庭食堂與精釀酒吧","destination":"Paris, 法國","badgeCode":"FR","themeColor":"#1E3A8A","accentColor":"#D97706","partyLabel":"🦊 獨旅務實老饕","persona":"solo_pragmatic_feast","dietaryAvoid":[],"weatherMode":"live","weatherDisclaimer":"🌤️ 已載入即時氣象預報（更新時間：2026-12-26 15:54），實際出發前仍建議點此確認最新天氣變化。","liveForecastUrl":"https://www.google.com/search?q=%E5%B7%B4%E9%BB%8E+Paris+weather+forecast","generatedAt":"2026-12-26 15:54","varietySeed":"v-my3vykfu-ww5v9","varietyAngle":"每日一區・城市生活感漫遊線","market":"TW","passport":"TW","style":"balanced","party":"solo","specialTags":[]},"hotel":{"name":"Pullman Paris Montparnasse","localAddress":"Pullman Paris Montparnasse, Paris","englishAddress":"Pullman Paris Montparnasse, Paris","driverPromptLocal":"Please take me to Pullman Paris Montparnasse","driverPromptZh":"請載我到 Pullman Paris Montparnasse","driverPromptEn":"Please take me to Pullman Paris Montparnasse, Paris","mapQuery":"Pullman Paris Montparnasse, Paris","flightsSummary":["✈️ 推薦航班：長榮航空 BR 87（23:05→07:45） · 實估 NT$60,914"],"address":"Pullman Paris Montparnasse, Paris","mapQ":"Pullman Paris Montparnasse, Paris"},"currency":{"localCode":"EUR","localLabel":"🇪🇺 歐元 (EUR)","homeCode":"TWD","homeLabel":"🇹🇼 台幣 (TWD)","localPerHome":0.0283,"hint":"歐元現金備少量即可，建議全程使用支援免手續費之海外刷卡金融卡／信用卡，地鐵與小店皆可無接觸支付。","quickAmounts":[{"label":"10","value":10},{"label":"25","value":25},{"label":"50","value":50},{"label":"100","value":100},{"label":"200","value":200}]},"categories":[{"id":"bistro","label":"🍷 百年小酒館"},{"id":"seafood","label":"🦞 市場海鮮吧台"},{"id":"steak","label":"🥩 厚切牛排食堂"},{"id":"bakery","label":"🥐 街角烘焙坊"},{"id":"culture","label":"🏛️ 世界級博物館"}],"places":[{"id":"p1","name":"Chouchou","cat":"bistro","p0":false,"rating":"4.8","googleRating":4.8,"googleReviews":31674,"trustTrack":"verified_classic","trustBadge":"✅ 高可信口碑","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"位於市中心精華區，環境活潑且無障礙設計完善，適合獨旅務實老饕輕鬆享用道地法餐。","prosHighlight":"👍 評分人數破三萬、環境摩登、服務穩定快速","honestCons":"⚠️ 熱門時段人潮眾多，需稍微排隊或提前候位","incidentSummary":"極少數客訴為尖峰時刻上菜稍慢，屬大客流量正常現象","recurringPatterns":[],"distributionAlert":"","tag":"人氣酒館","hours":"12:00–00:00","mustTry":"經典紅酒燉牛肉、酥脆炸物拼盤","price":"約 €25-45 (NT$880-1,580)","note":"交通便利，氛圍輕鬆不拘束","addr":"23 Bd de Sébastopol, 75001 Paris, 法國","mapQ":"Chouchou Paris","mapsUrl":"https://www.google.com/maps/place/?q=place_id:ChIJHwzjqZJv5kcRCir2RjPAaKE"},{"id":"p2","name":"Le Ju'","cat":"bistro","p0":false,"rating":"4.8","googleRating":4.8,"googleReviews":13477,"trustTrack":"verified_classic","trustBadge":"✅ 高可信口碑","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"瑪黑區高評價指標餐館，無障礙座位友善，食材新鮮道地。","prosHighlight":"👍 份量誠意、地點極佳、營業時間長","honestCons":"⚠️ 週末一位難求，建議避開用餐尖峰","incidentSummary":"偶有評論提及客滿時環境較為嘈雜","recurringPatterns":[],"distributionAlert":"","tag":"瑪黑美食","hours":"08:00–02:00","mustTry":"油封鴨腿、法式洋蔥湯","price":"約 €20-40 (NT$700-1,400)","note":"逛完瑪黑區的完美歇腳處","addr":"16 Rue des Archives, 75004 Paris, 法國","mapQ":"Le Ju Paris","mapsUrl":"https://www.google.com/maps/place/?q=place_id:ChIJ62uOOx1u5kcRhQssBujerII"},{"id":"p3","name":"Sacrée Fleur Montmartre","cat":"steak","p0":false,"rating":"4.8","googleRating":4.8,"googleReviews":3811,"trustTrack":"verified_classic","trustBadge":"✅ 高可信口碑","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"蒙馬特山腳下的頂級厚切牛排館，肉質鮮美、醬汁濃郁，是肉食主義者的天堂。","prosHighlight":"👍 肉質軟嫩、配菜精緻、氣氛溫馨","honestCons":"⚠️ 座位數不多，強烈建議事先網路訂位","incidentSummary":"無系統性負評，多為讚賞牛排熟度精準","recurringPatterns":[],"distributionAlert":"","tag":"牛排專賣","hours":"12:00–15:00, 19:00–23:00","mustTry":"肋眼牛排拼盤、松露薯條","price":"約 €30-55 (NT$1,050-1,930)","note":"造訪蒙馬特聖心堂前後必吃","addr":"50 Rue de Clignancourt, 75018 Paris, 法國","mapQ":"Sacree Fleur Montmartre","mapsUrl":"https://www.google.com/maps/place/?q=place_id:ChIJf-oe7Wdu5kcRRto099RQ9Fc"},{"id":"p4","name":"Le Colimaçon","cat":"bistro","p0":false,"rating":"4.7","googleRating":4.7,"googleReviews":3510,"trustTrack":"verified_classic","trustBadge":"✅ 高可信口碑","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"隱身於老街區的法式溫馨小館，提供道地家常菜與親切服務。","prosHighlight":"👍 充滿巴黎老派浪漫、蝸牛料理極具水準","honestCons":"⚠️ 店面空間較為緊湊","incidentSummary":"偶有旅客反應空間擁擠，但服務熱情彌補一切","recurringPatterns":[],"distributionAlert":"","tag":"道地老店","hours":"19:00–23:00","mustTry":"傳統烤蝸牛、牛頰肉佐馬鈴薯泥","price":"約 €25-45 (NT$880-1,580)","note":"體驗法式慢活晚餐的好去處","addr":"44 Rue Vieille du Temple, 75004 Paris, 法國","mapQ":"Le Colimacon Paris","mapsUrl":"https://www.google.com/maps/place/?q=place_id:ChIJ05AX-wJu5kcR-2CTIOumOiw"},{"id":"p5","name":"Les Baux de Paris","cat":"bistro","p0":false,"rating":"4.7","googleRating":4.7,"googleReviews":2464,"trustTrack":"verified_classic","trustBadge":"✅ 高可信口碑","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"位於充滿市井氣息的穆浮達街 (Rue Mouffetard)，感受最真實的巴黎左岸日常。","prosHighlight":"👍 地理位置極佳、價格合理、氣氛熱鬧","honestCons":"⚠️ 露天座位緊鄰步行街，略顯吵雜","incidentSummary":"評價穩定，無重大負評","recurringPatterns":[],"distributionAlert":"","tag":"左岸風情","hours":"11:30–23:30","mustTry":"油封鴨、焦糖布蕾","price":"約 €20-35 (NT$700-1,230)","note":"適合感受拉丁區學生與居民活力","addr":"71 Rue Mouffetard, 75005 Paris, 法國","mapQ":"Les Baux de Paris","mapsUrl":"https://www.google.com/maps/place/?q=place_id:ChIJU8BNx-5x5kcRNSC_roNvBRs"},{"id":"p6","name":"Bistrotters","cat":"bistro","p0":false,"rating":"4.7","googleRating":4.7,"googleReviews":2017,"trustTrack":"verified_classic","trustBadge":"✅ 高可信口碑","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"跳脫觀光區的價格陷阱，提供精緻且性價比極高的當代法式料理。","prosHighlight":"👍 菜色每週更新、主廚手藝精湛、無虛華定價","honestCons":"⚠️ 位於第 14 區，非核心觀光心臟地帶","incidentSummary":"零結構性客訴","recurringPatterns":[],"distributionAlert":"","tag":"高CP私房菜","hours":"12:00–14:30, 19:30–22:30","mustTry":"當日主廚精選海鮮或肉排套餐","price":"約 €30-50 (NT$1,050-1,750)","note":"內行老饕必訪的隱藏版名店","addr":"9 Rue Decrès, 75014 Paris, 法國","mapQ":"Bistrotters Paris","mapsUrl":"https://www.google.com/maps/place/?q=place_id:ChIJUWpN50tw5kcRxFHi8fOzbi4"},{"id":"p7","name":"Restaurant L'Ange 20","cat":"bistro","p0":false,"rating":"4.7","googleRating":4.7,"googleReviews":1637,"trustTrack":"verified_classic","trustBadge":"✅ 高可信口碑","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"巴士底廣場附近的木質調溫馨小館，充滿濃厚的人情味與精緻家常菜。","prosHighlight":"👍 服務親切、甜點表現驚豔、氣氛安靜舒適","honestCons":"⚠️ 店面較小，不接待超大型團體","incidentSummary":"偶有訂位未被即時確認的零星狀況，建議透過官網再次確認","recurringPatterns":[],"distributionAlert":"","tag":"巴士底美食","hours":"19:00–22:30","mustTry":"紅酒慢燉牛腱、蘋果塔","price":"約 €25-40 (NT$880-1,400)","note":"獨旅晚餐的療癒聖地","addr":"44 Rue des Tournelles, 75004 Paris, 法國","mapQ":"Restaurant L'Ange 20","mapsUrl":"https://www.google.com/maps/place/?q=place_id:ChIJt590mRxu5kcRMj7pKWfCLjE"},{"id":"p8","name":"Bistrot Instinct","cat":"bistro","p0":false,"rating":"4.8","googleRating":4.8,"googleReviews":1390,"trustTrack":"verified_classic","trustBadge":"✅ 高可信口碑","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"共和廣場附近的現代小酒館，融合創意料理與精釀啤酒，深受年輕在地人喜愛。","prosHighlight":"👍 菜色創新、精釀啤酒選擇豐富、裝潢新潮","honestCons":"⚠️ 傳統法餐 purist 可能會覺得不夠古早","incidentSummary":"評價極高，無明顯負面反饋","recurringPatterns":[],"distributionAlert":"","tag":"新潮小酒館","hours":"12:00–15:00, 19:00–23:00","mustTry":"創意前菜拼盤、手作漢堡排佐特製醬","price":"約 €25-45 (NT$880-1,580)","note":"年輕有活力的用餐氛圍","addr":"19 Rue de Picardie, 75003 Paris, 法國","mapQ":"Bistrot Instinct Paris","mapsUrl":"https://www.google.com/maps/place/?q=place_id:ChIJzX94Mqpv5kcR789tzbYvWzc"},{"id":"p9","name":"Le P'tit Piano","cat":"bistro","p0":false,"rating":"4.8","googleRating":4.8,"googleReviews":5783,"trustTrack":"verified_classic","trustBadge":"✅ 高可信口碑","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"第九區高人氣法國餐廳，交通便利、無障礙設施齊全，餐點水準極高。","prosHighlight":"👍 評分極高、服務生效率快、氣氛歡樂","honestCons":"⚠️ 用餐時間高朋滿座，建議訂位","incidentSummary":"偶爾因客滿聲音較大","recurringPatterns":[],"distributionAlert":"","tag":"歌劇院周邊","hours":"12:00–23:00","mustTry":"法式起司焗烤通心粉、牛排佐特製醬","price":"約 €22-40 (NT$770-1,400)","note":"逛完老佛爺百貨後的絕佳晚餐選擇","addr":"26 Rue Cadet, 75009 Paris, 法國","mapQ":"Le P'tit Piano Paris","mapsUrl":"https://www.google.com/maps/place/?q=place_id:ChIJg5DO-ypv5kcRLo19dFCDJ6w"},{"id":"p10","name":"Il était un square","cat":"steak","p0":false,"rating":"4.8","googleRating":4.8,"googleReviews":3059,"trustTrack":"verified_classic","trustBadge":"✅ 高可信口碑","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"巴黎首屈一指的高品質漢堡與牛肉排專賣店，食材講究，肉香濃郁多汁。","prosHighlight":"👍 漢堡肉排厚實多汁、薯條現炸酥脆、無障礙設施完善","honestCons":"⚠️ 店面一位難求，非尖峰時段去也常客滿","incidentSummary":"零重大負評，少數僅抱怨等待時間長","recurringPatterns":[],"distributionAlert":"","tag":"神級肉品","hours":"12:00–14:30, 19:00–22:30","mustTry":"招牌手打牛肉堡、藍紋起司牛肉排","price":"約 €20-35 (NT$700-1,230)","note":"肉食主義者不容錯過的口袋名單","addr":"54 Rue Corvisart, 75013 Paris, 法國","mapQ":"Il etait un square Paris","mapsUrl":"https://www.google.com/maps/place/?q=place_id:ChIJwUSAAJRx5kcRhtFv4x-CYs4"},{"id":"p11","name":"Le Poulbot","cat":"bistro","p0":false,"rating":"4.7","googleRating":4.7,"googleReviews":8875,"trustTrack":"verified_classic","trustBadge":"✅ 高可信口碑","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"蒙馬特藝術家聚集區的經典小酒館，充滿波西米亞風情。","prosHighlight":"👍 歷史悠久、位置絕佳、氣氛極具巴黎風情","honestCons":"⚠️ 觀光客較多，略帶商業氣息","incidentSummary":"部分評論認為價格稍高，但地段優勢明顯","recurringPatterns":[],"distributionAlert":"","tag":"蒙馬特經典","hours":"11:30–23:00","mustTry":"法式油封鴨、白酒煮淡菜","price":"約 €25-45 (NT$880-1,580)","note":"感受蒙馬特山丘夜景與晚餐的好去處","addr":"3 Rue Poulbot, 75018 Paris, 法國","mapQ":"Le Poulbot Paris","mapsUrl":"https://www.google.com/maps/place/?q=place_id:ChIJczMNNltu5kcRTYXCYhaJLFM"},{"id":"p12","name":"Bistro des lettres","cat":"bistro","p0":false,"rating":"4.7","googleRating":4.7,"googleReviews":4369,"trustTrack":"verified_classic","trustBadge":"✅ 高可信口碑","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"聖日耳曼德佩區的文藝氣息小館，周邊充滿書局與咖啡香。","prosHighlight":"👍 地理位置無敵、環境典雅、無障礙設施齊全","honestCons":"⚠️ 觀光熱區，價格略高於外圍","incidentSummary":"零結構性客訴","recurringPatterns":[],"distributionAlert":"","tag":"左岸文藝","hours":"12:00–23:00","mustTry":"燻鮭魚沙拉、牛排佐黑胡椒醬","price":"約 €25-45 (NT$880-1,580)","note":"沉浸在左岸文人歷史氛圍中","addr":"52 Bd Saint-Germain, 75005 Paris, 法國","mapQ":"Bistro des lettres Paris","mapsUrl":"https://www.google.com/maps/place/?q=place_id:ChIJI7jEef5x5kcRkWRFsJD96So"},{"id":"p13","name":"Le Potager du Père Thierry","cat":"bistro","p0":false,"rating":"4.7","googleRating":4.7,"googleReviews":2073,"trustTrack":"verified_classic","trustBadge":"✅ 高可信口碑","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"蒙馬特巷弄內的私房菜餐廳，主打新鮮蔬菜與精選肉品結合的法式家常料理。","prosHighlight":"👍 溫馨家庭式經營、料理用心、氣氛安靜","honestCons":"⚠️ 店面不大，座位有限","incidentSummary":"少數旅客提到出餐稍慢，但新鮮現做值得等待","recurringPatterns":[],"distributionAlert":"","tag":"私房菜","hours":"19:00–22:30","mustTry":"季節蔬菜燉肉、主廚特製甜點","price":"約 €25-40 (NT$770-1,400)","note":"避開喧囂觀光客的靜謐美味","addr":"16 Rue des Trois Frères, 75018 Paris, 法國","mapQ":"Le Potager du Pere Thierry Paris","mapsUrl":"https://www.google.com/maps/place/?q=place_id:ChIJOU9wfUNu5kcRxwPNlRCS10E"},{"id":"p14","name":"Bistro des Livres","cat":"bistro","p0":false,"rating":"4.7","googleRating":4.7,"googleReviews":1931,"trustTrack":"verified_classic","trustBadge":"✅ 高可信口碑","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"塞納河畔旁、緊鄰拉丁區的迷人小酒館，結合書籍與美食元素。","prosHighlight":"👍 離塞納河僅幾步之遙、環境充滿書香氣息","honestCons":"⚠️ 空間較為狹窄","incidentSummary":"無重大負評","recurringPatterns":[],"distributionAlert":"","tag":"河畔書香","hours":"12:00–23:00","mustTry":"法式鹹派、慢燉小牛排","price":"約 €20-35 (NT$700-1,230)","note":"漫步塞納河後的完美用餐點","addr":"44 Rue Galande, 75005 Paris, 法國","mapQ":"Bistro des Livres Paris","mapsUrl":"https://www.google.com/maps/place/?q=place_id:ChIJ_5p9VKtx5kcRt_a4K2L4rs0"},{"id":"p15","name":"Bistro S","cat":"bistro","p0":false,"rating":"4.8","googleRating":4.8,"googleReviews":698,"trustTrack":"verified_classic","trustBadge":"✅ 高可信口碑","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"第 12 區的高質感精緻法式餐廳，擺盤精美、食材頂級。","prosHighlight":"👍 評分極高、擺盤現代、服務細緻","honestCons":"⚠️ 價格稍微偏高，但物有所值","incidentSummary":"零結構性客訴","recurringPatterns":[],"distributionAlert":"","tag":"精緻法餐","hours":"12:00–14:30, 19:30–22:30","mustTry":"干貝前菜、熟成鴨胸","price":"約 €35-60 (NT$1,230-2,100)","note":"適合想要享受安靜高品質餐點的獨旅夜晚","addr":"7 Rue Saint-Nicolas, 75012 Paris, 法國","mapQ":"Bistro S Paris","mapsUrl":"https://www.google.com/maps/place/?q=place_id:ChIJBZelTGpz5kcRukAhjolGzIk"},{"id":"p16","name":"C’est Comme À La Maison - CCALM","cat":"bistro","p0":false,"rating":"4.8","googleRating":4.8,"googleReviews":517,"trustTrack":"verified_classic","trustBadge":"✅ 高可信口碑","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"店如其名「就像在家裡一樣」，瑪黑區內極具人情味的溫馨食堂。","prosHighlight":"👍 老闆熱情如家人、家常菜溫暖人心","honestCons":"⚠️ 座位極少，強烈需要預約","incidentSummary":"零負評，充滿溫馨口碑","recurringPatterns":[],"distributionAlert":"","tag":"家常溫馨","hours":"19:00–22:30","mustTry":"今日特製燉肉、手工甜點","price":"約 €20-35 (NT$700-1,230)","note":"體驗巴黎在地人溫暖招待的首選","addr":"6 Rue Geoffroy l'Angevin, 75004 Paris, 法國","mapQ":"CCALM Paris","mapsUrl":"https://www.google.com/maps/place/?q=place_id:ChIJk6d8saxv5kcR2COb5BoXYpo"},{"id":"p17","name":"Un Amour de Bistro","cat":"bistro","p0":false,"rating":"4.8","googleRating":4.8,"googleReviews":458,"trustTrack":"verified_classic","trustBadge":"✅ 高可信口碑","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"蒙馬特區高評價小酒館，氣氛浪漫且餐點水準穩定。","prosHighlight":"👍 服務親切、性價比高、避開商業化雷區","honestCons":"⚠️ 地點位於坡道上，步行需小運動","incidentSummary":"評價極佳","recurringPatterns":[],"distributionAlert":"","tag":"浪漫小館","hours":"12:00–23:00","mustTry":"法式鄉村肉派、烤春雞","price":"約 €22-40 (NT$770-1,400)","note":"蒙馬特漫遊的完美中繼站","addr":"24 Rue Caulaincourt, 75018 Paris, 法國","mapQ":"Un Amour de Bistro Paris","mapsUrl":"https://www.google.com/maps/place/?q=place_id:ChIJCfgBp0tv5kcRntSheWro_jY"},{"id":"p18","name":"Le Marché d'Aligre","cat":"seafood","p0":false,"rating":"4.6","googleRating":4.6,"googleReviews":8500,"trustTrack":"verified_classic","trustBadge":"✅ High Trust","verdictGrade":"green_local","verdictBadge":"🟢 綠燈｜在地巷弄靈魂派","whyRecommended":"巴黎最道地、充滿生活市井氣息的露天與室內混合市集，現撈海鮮與生蠔吧台林立。","prosHighlight":"👍 最真實的巴黎庶民生活、生蠔與海鮮盤新鮮便宜","honestCons":"⚠️ 地面可能因人潮與攤販洗地而濕滑，需留意腳步","incidentSummary":"偶有扒手出沒傳聞，務必背包前背與提高警覺","recurringPatterns":[],"distributionAlert":"","tag":"庶民市集","hours":"08:00–13:30 (週一休)","mustTry":"新鮮生蠔搭配白酒、干貝串燒","price":"約 €15-30 (NT$520-1,050)","note":"體驗巴黎在地早市與生蠔吧台的絕佳去處","addr":"Place d'Aligre, 75012 Paris, 法國","mapQ":"Marche d'Aligre Paris","mapsUrl":"https://www.google.com/maps/search/?api=1&query=Marche%20d%27Aligre%20Paris"},{"id":"p19","name":"Du Pain et des Idées","cat":"bakery","p0":false,"rating":"4.7","googleRating":4.7,"googleReviews":11200,"trustTrack":"verified_classic","trustBadge":"✅ High Trust","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"巴黎公認最好吃的百年傳奇烘焙坊之一，招牌蝸牛捲與可頌驚為天人。","prosHighlight":"👍 招牌 Escargot 巧克力開心果捲香氣濃郁、外皮酥脆","honestCons":"⚠️ 排隊人潮長，但消化速度快","incidentSummary":"零結構性負評，僅需耐心排隊","recurringPatterns":[],"distributionAlert":"","tag":"傳奇麵包","hours":"07:00–20:00 (週六日休)","mustTry":"巧克力開心果蝸牛捲 (Escargot Chocolat Pistache)、傳統法棍","price":"約 €3-6 (NT$100-210)","note":"巴黎烘焙朝聖必訪","addr":"34 Rue Yves Toudic, 75010 Paris, 法國","mapQ":"Du Pain et des Idees Paris","mapsUrl":"https://www.google.com/maps/search/?api=1&query=Du%20Pain%20et%20des%20Idees%20Paris"},{"id":"p20","name":"Musée d'Orsay","cat":"culture","p0":false,"rating":"4.7","googleRating":4.7,"googleReviews":95000,"trustTrack":"verified_classic","trustBadge":"✅ High Trust","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"收藏全球最豐富印象派與後印象派大師真跡的頂級博物館（奧賽美術館），舊火車站改建的挑高大廳氣勢磅礡。","prosHighlight":"👍 梵谷、莫內、雷諾瓦經典真跡一次看個夠、空間動線流暢","honestCons":"⚠️ 雖有預約票仍需安檢排隊","incidentSummary":"旺季人潮眾多，強烈建議提前 2-4 週官網預約早鳥時段","recurringPatterns":[],"distributionAlert":"","tag":"印象派殿堂","hours":"09:30–18:00 (週一休)","mustTry":"館內大鐘觀景台、梵谷自畫像","price":"門票約 €16 (NT$560)","note":"藝術愛好者必訪聖地","addr":"1 Rue de la Légion d'Honneur, 75007 Paris, 法國","mapQ":"Musee d'Orsay Paris","mapsUrl":"https://www.google.com/maps/search/?api=1&query=Musee%20d%27Orsay%20Paris"},{"id":"p21","name":"Le Louvre","cat":"culture","p0":false,"rating":"4.7","googleRating":4.7,"googleReviews":230000,"trustTrack":"verified_classic","trustBadge":"✅ High Trust","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"世界最大的藝術博物館與古蹟宮殿（羅浮宮），收藏蒙娜麗莎、米洛的維納斯等稀世珍寶。","prosHighlight":"👍 經典館藏震撼人心、建築本身就是藝術品","honestCons":"⚠️ 館區極大容易鐵腿，且周邊遊客與兜售小販極多","incidentSummary":"廣場周邊常有假連署問卷黨與金戒指詐騙，務必保持距離直走","recurringPatterns":[],"distributionAlert":"","tag":"世界第一館","hours":"09:00–18:00 (週二休)","mustTry":"蒙娜麗莎、薩莫特拉斯的勝利女神","price":"門票約 €22 (NT$770)","note":"務必提前預約指定時段票券","addr":"Rue de Rivoli, 75001 Paris, 法國","mapQ":"Louvre Museum Paris","mapsUrl":"https://www.google.com/maps/search/?api=1&query=Louvre%20Museum%20Paris"},{"id":"p22","name":"Galeries Lafayette Haussmann","cat":"bakery","p0":false,"rating":"4.6","googleRating":4.6,"googleReviews":78000,"trustTrack":"verified_classic","trustBadge":"✅ High Trust","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"百年拜占庭式巨型穹頂百合百貨（老佛爺百貨），頂樓露台可免費俯瞰巴黎市景與艾菲爾鐵塔。","prosHighlight":"👍 百年穹頂建築極其華麗、頂樓觀景台視野遼闊免門票","honestCons":"⚠️ 館內人潮洶湧、精品櫃位常需排隊","incidentSummary":"觀光客聚集地，請顧好個人隨身包包","recurringPatterns":[],"distributionAlert":"","tag":"百年百貨","hours":"10:00–20:00","mustTry":"頂樓露台咖啡、美食街甜點","price":"免費參觀","note":"購物與欣賞建築美學的雙重享受","addr":"40 Bd Haussmann, 75009 Paris, 法國","mapQ":"Galeries Lafayette Haussmann Paris","mapsUrl":"https://www.google.com/maps/search/?api=1&query=Galeries%20Lafayette%20Haussmann%20Paris"},{"id":"p23","name":"Le Comptoir de la Mer (Strasbourg-St-Denis)","cat":"seafood","p0":false,"rating":"4.6","googleRating":4.6,"googleReviews":1250,"trustTrack":"verified_classic","trustBadge":"✅ High Trust","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"專為務實老饕打造的優質海鮮吧台與餐廳，提供新鮮生蠔、海鮮拼盤與白酒。","prosHighlight":"👍 海鮮極度新鮮、無虛華包裝、價格透明","honestCons":"⚠️ 座位以吧台為主，適合快速享用或獨旅","incidentSummary":"零結構性客訴","recurringPatterns":[],"distributionAlert":"","tag":"海鮮吧台","hours":"12:00–22:30","mustTry":"生蠔拼盤 (Huîtres)、白酒煮淡菜","price":"約 €25-45 (NT$880-1,580)","note":"滿足口腹之慾的海鮮天堂","addr":"10 Bd de Sébastopol, 75004 Paris, 法國","mapQ":"Le Comptoir de la Mer Paris","mapsUrl":"https://www.google.com/maps/search/?api=1&query=Le%20Comptoir%20de%20la%20Mer%20Paris"},{"id":"p24","name":"Le Chardenoux","cat":"seafood","p0":false,"rating":"4.7","googleRating":4.7,"googleReviews":2100,"trustTrack":"verified_classic","trustBadge":"✅ High Trust","verdictGrade":"green_comfort","verdictBadge":"🟢 綠燈｜舒適安全牌","whyRecommended":"百年歷史裝潢的海鮮與小酒館，由名廚主理，完美結合傳統與當代海鮮料理。","prosHighlight":"👍 經典法式百年磁磚裝潢美學、海鮮與鮮魚料理頂級","honestCons":"⚠️ 價位中高，但品質對得起招牌","incidentSummary":"少數評論認為上菜節奏略慢，但整體服務水準高","recurringPatterns":[],"distributionAlert":"","tag":"名廚海鮮","hours":"12:00–14:30, 19:30–23:00","mustTry":"當季鮮魚塔塔、烤海鮮拼盤","price":"約 €40-70 (NT$1,400-2,450)","note":"適合預算較充裕時犒賞自己的美味之選","addr":"1 Rue Jules Vallès, 75011 Paris, 法國","mapQ":"Le Chardenoux Paris","mapsUrl":"https://www.google.com/maps/search/?api=1&query=Le%20Chardenoux%20Paris"}],"days":[{"date":"02/05","wk":"週五","ico":"✈️","temp":"歷年均溫 3–8°C","weather":"冬季微寒多雲","title":"Day 1：啟航直飛巴黎・抵達生活商圈飯店","tip":"搭乘直飛航班抵達戴高樂機場 (CDG)，出關後搭乘 RER B 線或計程車直達飯店，夜間入住里昂車站生活圈，樓下便利商店與咖啡館林立。","items":[{"time":"07:45","title":"搭乘直飛航班抵達巴黎戴高樂機場","badge":"✈️ 直飛","desc":"平穩降落 CDG 機場，全程不轉機、不折騰，出關後領取行李並啟用歐洲跨國 eSIM。","mapQ":"Charles de Gaulle Airport Paris"},{"time":"18:00","title":"入住 Pullman Paris Montparnasse 飯店","badge":"🏨 住宿","desc":"抵達生活機能超強的蒙帕納斯商圈飯店，智能客房與舒適大廳，周邊宵夜與超商一應俱全。","mapQ":"Pullman Paris Montparnasse, Paris","addr":"Pullman Paris Montparnasse, Paris"},{"time":"20:00","title":"Chouchou 迎賓法式小酒館晚餐","badge":"🍷 晚餐","desc":"步行前往市中心人氣沸騰的 Chouchou，點一份經典紅酒燉牛肉與酥脆炸物，為巴黎之旅揭開序幕。","placeId":"p1"}],"googleMapsRouteUrl":"https://www.google.com/maps/dir/Pullman%20Paris%20Montparnasse%20Paris/Chouchou%20Paris"},{"date":"02/06","wk":"週六","ico":"☕","temp":"歷年均溫 3–8°C","weather":"冬季晴時多雲","title":"Day 2：共和廣場與瑪黑區・街角烘焙與生活感漫遊","tip":"今日專攻共和廣場與瑪黑區（第 3–4 區），體驗在地獨立咖啡、傳奇麵包與文藝街區。","items":[{"time":"09:30","title":"Du Pain et des Idées 傳奇烘焙坊早晨","badge":"🥐 早餐","desc":"造訪巴黎公認最好吃的百年傳奇麵包店，品嚐招牌巧克力開心果蝸牛捲搭配熱拿鐵。","placeId":"p19"},{"time":"11:30","title":"瑪黑區藝術小店與歷史街區漫步","badge":"🚶 漫遊","desc":"漫步於充滿文藝氣息與中世紀建築的瑪黑區，探索獨立書店、選品店與古董市集。","placeId":"p2"},{"time":"13:30","title":"Le Ju' 瑪黑區道地午餐","badge":"🍷 午餐","desc":"在評分破萬的高人氣 Le Ju' 享用油封鴨腿與法式洋蔥湯，感受左鄰右舍的熱鬧氛圍。","placeId":"p2"},{"time":"19:30","title":"Bistrot Instinct 現代小酒館晚餐","badge":"🥩 晚餐","desc":"前往共和廣場附近的 Bistrot Instinct，享受創意法餐與精釀啤酒，度過輕鬆愜意的週六夜。","placeId":"p8"}],"googleMapsRouteUrl":"https://www.google.com/maps/dir/Pullman%20Paris%20Montparnasse%20Paris/Du%20Pain%20et%20des%20Idees%20Paris/Le%20Ju%20Paris/Bistrot%20Instinct%20Paris"},{"date":"02/07","wk":"週日","ico":"🦞","temp":"歷年均溫 3–8°C","weather":"冬季微陰偶晴","title":"Day 3：巴士底與阿利格市集・現撈生蠔海鮮吧台線","tip":"週日早晨直奔阿利格露天市集，感受在地庶民熱鬧氣息，午間大啖新鮮生蠔與白酒。","items":[{"time":"09:30","title":"Le Marché d'Aligre 阿利格庶民市集巡禮","badge":"🦞 市集","desc":"穿梭於巴黎最道地的露天與室內市集，欣賞起司、生鮮蔬果與古董攤位（注意背包前背防扒）。","placeId":"p18"},{"time":"12:30","title":"Le Comptoir de la Mer 市場海鮮吧台午餐","badge":"🦪 必吃","desc":"直接在市集周邊品嚐現開新鮮生蠔拼盤、干貝串燒佐冰涼白酒，滿足老饕味蕾。","placeId":"p23"},{"time":"15:00","title":"巴士底廣場與孚日廣場歷史漫步","badge":"🏛️ 漫遊","desc":"參觀巴黎現存最古老的皇家廣場——孚日廣場 (Place des Vosges)，感受紅磚拱廊的優雅寧靜。","placeId":"p7"},{"time":"19:30","title":"Restaurant L'Ange 20 溫馨晚餐","badge":"🍷 晚餐","desc":"在木質調溫馨的 L'Ange 20 享用紅酒慢燉牛腱與手工蘋果塔，享受獨旅的安靜美好。","placeId":"p7"}],"googleMapsRouteUrl":"https://www.google.com/maps/dir/Pullman%20Paris%20Montparnasse%20Paris/Marche%20d%27Aligre%20Paris/Le%20Comptoir%20de%20la%20Mer%20Paris/Restaurant%20L%27Ange%2020"},{"date":"02/08","wk":"週一","ico":"🌧️","temp":"歷年均溫 3–8°C","weather":"雨天備案：室內世界級美術館與拱廊街","title":"Day 4：奧賽美術館殿堂・經典左岸小酒館巡禮","tip":"氣象顯示冬季偶雨，今日完美切入室內世界級美術館，下午漫步經典拱廊街與左岸。","options":[{"label":"☀️ 版本 A：奧賽美術館藝術巡禮","items":[{"time":"09:30","title":"Musée d'Orsay 奧賽美術館早鳥免排隊參觀","badge":"🏛️ 必去","desc":"持預約票進入前火車站改建的藝術殿堂，欣賞梵谷、莫內、雷諾瓦的印象派不朽真跡。","placeId":"p20"},{"time":"13:00","title":"Bistro des lettres 左岸文藝午餐","badge":"🍷 午餐","desc":"漫步至聖日耳曼德佩區，在文藝氣息濃厚的小酒館享用燻鮭魚沙拉與牛排。","placeId":"p12"},{"time":"16:00","title":"塞納河左岸百年書局與咖啡館漫步","badge":"☕ 漫遊","desc":"造訪莎士比亞書店等河畔地標，雨中漫步於塞納河左岸充滿詩意的石板路。","placeId":"p14"},{"time":"19:30","title":"Le Colimaçon 巷弄靈魂派晚餐","badge":"🥩 晚餐","desc":"品嚐道地傳統烤蝸牛與牛頰肉佐馬鈴薯泥，體驗最道地的巴黎小館靈魂。","placeId":"p4"}]},{"label":"🏛️ 版本 B：雨天室內拱廊街與百貨購物線","items":[{"time":"10:00","title":"巴黎百年覆蓋式拱廊街尋寶 (Passages Couverts)","badge":"☂️ 雨備","desc":"穿梭於 19 世紀玻璃穹頂拱廊街（如 茹弗鲁瓦拱廊街），探索古董書店、郵票與手作小物。","placeId":"p22"},{"time":"13:00","title":"Le P'tit Piano 歌劇院區溫馨午餐","badge":"🍷 午餐","desc":"在第九區高評價小酒館享用起司焗烤通心粉與牛排。","placeId":"p9"},{"time":"15:30","title":"Galeries Lafayette 老佛爺百貨穹頂巡禮","badge":"🛍️ 購物","desc":"躲避冬雨，參觀拜占庭式巨型彩色玻璃穹頂，登上頂樓露台俯瞰巴黎雨中市景。","placeId":"p22"},{"time":"19:30","title":"Bistrot S 精緻法餐晚餐","badge":"🍷 晚餐","desc":"享用第 12 區高評價精緻法式料理，乾淨俐落的擺盤與美味撫平旅途疲憊。","placeId":"p15"}]}],"googleMapsRouteUrl":"https://www.google.com/maps/dir/Pullman%20Paris%20Montparnasse%20Paris/Musee%20d%27Orsay%20Paris/Bistro%20des%20lettres%20Paris/Bistro%20des%20Livres%20Paris/Le%20Colimacon%20Paris"},{"date":"02/09","wk":"週二","ico":"🏛️","temp":"歷年均溫 3–8°C","weather":"冬季晴時多雲","title":"Day 5：世界第一羅浮宮殿堂・拉丁區市井漫遊線","tip":"今日專攻羅浮宮金字塔與核心古蹟區，下午轉入充滿學生與美食氣息的拉丁區與穆浮達街。","items":[{"time":"09:00","title":"Le Louvre 羅浮宮早鳥預約參觀","badge":"🏛️ 必去","desc":"憑預約早鳥票準時入場，直奔鎮館三寶：蒙娜麗莎、米洛的維納斯與勝利女神（嚴防周邊詐騙與扒手）。","placeId":"p21"},{"time":"13:00","title":"Bistro des Livres 河畔書香午餐","badge":"🍷 午餐","desc":"漫步過塞納河至拉丁區，在河畔旁的小酒館享用經典法式鹹派與慢燉小牛排。","placeId":"p14"},{"time":"15:30","title":"Rue Mouffetard 穆浮達街市集街區漫步","badge":"🚶 漫遊","desc":"走訪海明威曾居住的古老街道，感受左岸最熱鬧的市集街區與街頭藝人表演。","placeId":"p5"},{"time":"19:30","title":"Les Baux de Paris 左岸風情晚餐","badge":"🥩 晚餐","desc":"在穆浮達街上的高人氣餐廳享用油封鴨與焦糖布蕾，體驗左岸最接地氣的晚餐時光。","placeId":"p5"}],"googleMapsRouteUrl":"https://www.google.com/maps/dir/Pullman%20Paris%20Montparnasse%20Paris/Louvre%20Museum%20Paris/Bistro%20des%20Livres%20Paris/Les%20Baux%20de%20Paris"},{"date":"02/10","wk":"週三","ico":"🥩","temp":"歷年均溫 3–8°C","weather":"冬季微寒晴朗","title":"Day 6：蒙馬特藝術山丘・厚切牛排肉食主義日","tip":"今日專攻蒙馬特高地（第 18 區），俯瞰巴黎全景，傍晚大啖厚切牛排與法式家常菜。","items":[{"time":"09:30","title":"蒙馬特聖心堂與小丘廣場藝術漫步","badge":"⛪ 景點","desc":"登頂聖心堂俯瞰巴黎全景，造訪小丘廣場觀賞街頭畫家作畫（嚴防手環黨與推銷詐騙）。","placeId":"p3"},{"time":"12:30","title":"Le Potager du Père Thierry 蒙馬特私房午餐","badge":"🍷 午餐","desc":"在溫馨家庭式經營的小酒館品嚐季節蔬菜燉肉與手作甜點，避開觀光喧囂。","placeId":"p13"},{"time":"15:30","title":"紅磨坊周邊與愛牆漫步","badge":"📸 散步","desc":"參觀巴黎著名的「我愛你牆」(Le Mur des je t'aime) 與紅磨坊外觀拍照留念。","placeId":"p3"},{"time":"19:30","title":"Sacrée Fleur Montmartre 厚切牛排晚餐","badge":"🥩 必吃","desc":"在蒙馬特山腳下的頂級牛排館享用鮮嫩多汁的肋眼牛排拼盤與松露薯條，大快朵頤！","placeId":"p3"}],"googleMapsRouteUrl":"https://www.google.com/maps/dir/Pullman%20Paris%20Montparnasse%20Paris/Sacree%20Fleur%20Montmartre/Le%20Potager%20du%20Pere%20Thierry%20Paris"},{"date":"02/11","wk":"週四","ico":"🍔","temp":"歷年均溫 3–8°C","weather":"冬季多雲時晴","title":"Day 7：第 13 區在地生活圈・神級肉排與巷弄漫遊","tip":"今日探索第 13 區的在地住宅與商業混合區，體驗巴黎人的日常街區步調。","items":[{"time":"10:00","title":"第 13 區 Butteaux-Cailles 迷人山丘街區漫步","badge":"🚶 漫遊","desc":"探索充滿村落風情與特色塗鴉的喀伊山丘 (Butte-aux-Cailles)，遠離主流觀光人潮。","placeId":"p10"},{"time":"12:30","title":"Il était un square 神級牛肉排午餐","badge":"🍔 必吃","desc":"造訪高評價神級手打漢堡與肉排專賣店，品嚐多汁厚實的藍紋起司牛肉排與現炸薯條。","placeId":"p10"},{"time":"15:30","title":"塞納河畔漫步與植物園散心","badge":"🌿 散步","desc":"漫步至巴黎植物園 (Jardin des Plantes) 外圍與塞納河畔，享受冬日午後的寧靜。","placeId":"p10"},{"time":"19:30","title":"Bistrotters 私房小館晚餐","badge":"🍷 晚餐","desc":"前往第 14 區內行老饕必訪的 Bistrotters，享用每週更新的當代法式精緻晚宴。","placeId":"p6"}],"googleMapsRouteUrl":"https://www.google.com/maps/dir/Pullman%20Paris%20Montparnasse%20Paris/Il%20etait%20un%20square%20Paris/Bistrotters%20Paris"},{"date":"02/12","wk":"週五","ico":"🍷","temp":"歷年均溫 3–8°C","weather":"冬季晴時多雲","title":"Day 8：共和廣場與 canal Saint-Martin 運河漫遊線","tip":"沿著聖馬丁運河 (Canal Saint-Martin) 漫步，感受巴黎文青與獨立咖啡館聚集的質感生活圈。","items":[{"time":"10:00","title":"聖馬丁運河與水閘橋漫步","badge":"🌉 漫遊","desc":"沿著浪漫的運河鐵橋與水閘漫步，欣賞百年鐵橋與在地居民的悠閒步調。","placeId":"p8"},{"time":"12:30","title":"C’est Comme À La Maison 家常食堂午餐","badge":"🍷 午餐","desc":"在瑪黑區北側溫馨的 CCALM 食堂品嚐老闆親手做的家常燉肉與美味甜點。","placeId":"p16"},{"time":"15:30","title":"共和廣場 (Place de la République) 周邊散策","badge":"🏛️ 漫遊","desc":"參觀共和廣場巨大的瑪麗安娜雕像，並在周邊特色選品店與獨立咖啡館駐足。","placeId":"p8"},{"time":"19:30","title":"Un Amour de Bistro 蒙馬特浪漫晚餐","badge":"🍷 晚餐","desc":"造訪蒙馬特山腳下的 Un Amour de Bistro，品嚐烤春雞與法式鄉村肉派。","placeId":"p17"}],"googleMapsRouteUrl":"https://www.google.com/maps/dir/Pullman%20Paris%20Montparnasse%20Paris/Bistrot%20Instinct%20Paris/CCALM%20Paris/Un%20Amour%20de%20Bistro%20Paris"},{"date":"02/13","wk":"週六","ico":"🦞","temp":"歷年均溫 3–8°C","weather":"冬季微寒晴朗","title":"Day 9：名廚海鮮盛宴・巴黎左岸最後巡禮","tip":"旅程倒數第二天，將預算集中砸在頂級名廚海鮮餐廳與最後的巴黎街景巡禮。","items":[{"time":"10:00","title":"巴黎孚日廣場與古董街最後巡禮","badge":"🚶 漫遊","desc":"再次漫步於瑪黑區中世紀紅磚拱廊，選購精緻伴手禮與紀念品。","placeId":"p2"},{"time":"12:30","title":"Le Chardenoux 名廚海鮮午餐","badge":"🦞 必吃","desc":"在百年磁磚裝潢的名廚海鮮小酒館享用當季鮮魚塔塔與頂級烤海鮮拼盤。","placeId":"p24"},{"time":"15:30","title":"塞納河畔日落與亞歷山大三世橋散步","badge":"🌉 攝影","desc":"前往巴黎最華麗的亞歷山大三世橋欣賞塞納河日落，捕捉絕美冬日浪漫光影。","placeId":"p14"},{"time":"19:30","title":"Le P'tit Piano 歌劇院區歡聚晚餐","badge":"🍷 晚餐","desc":"在第九區高評價餐廳享用豐盛的法式晚餐，為精彩的獨旅畫下完美句點。","placeId":"p9"}],"googleMapsRouteUrl":"https://www.google.com/maps/dir/Pullman%20Paris%20Montparnasse%20Paris/Le%20Ju%20Paris/Le%20Chardenoux%20Paris/Bistro%20des%20Livres%20Paris/Le%20P%27tit%20Piano%20Paris"},{"date":"02/14","wk":"週日","ico":"✈️","temp":"歷年均溫 3–8°C","weather":"冬季晴時多雲","title":"Day 10：最後晨光咖啡・直飛返台","tip":"享受最後一個巴黎晨光，前往機場直飛返台，結束完美 10 天極致精明享樂之旅。","items":[{"time":"09:30","title":"飯店周邊在地咖啡館最後早餐","badge":"☕ 早餐","desc":"在里昂車站生活圈的轉角咖啡館享用可頌與咖啡，細味這 10 天的巴黎生活感。"},{"time":"11:30","title":"整理行李・退房準備前往機場","badge":"🧳 準備","desc":"檢查個人隨身物品與護照，搭乘 RER B 線或專車前往戴高樂機場 (CDG)。","mapQ":"Pullman Paris Montparnasse, Paris","addr":"Pullman Paris Montparnasse, Paris"},{"time":"14:30","title":"搭乘直飛航班返回台灣","badge":"✈️ 直飛","desc":"登機啟程直飛返回台灣，結束豐富充實、零踩雷的巴黎 10 天自主漫遊！","mapQ":"Charles de Gaulle Airport Paris"}],"googleMapsRouteUrl":"https://www.google.com/maps/search/?api=1&query=Pullman%20Paris%20Montparnasse%20Paris"}],"customTabs":[],"toolSections":[{"title":"✈️ 行前直達結帳連結（2026-06-19 ~ 2026-06-28・巴黎 10 天行程）","desc":"不代刷，但所有機票、飯店、eSIM 與旅平險都已預填日期與篩選條件，點開直接比價刷卡！","links":[{"label":"✈️ Google Flights（桃園直飛 巴黎 2026-06-19–2026-06-28）","mapQ":"Paris Airport","bookUrl":"https://www.google.com/travel/flights?q=Flights+to+CDG+from+TPE+on+2026-06-19+through+2026-06-28+nonstop&curr=TWD&hl=zh-TW","bookLabel":"✈️ 查直飛最低價"},{"label":"✈️ Skyscanner TW（比對廉航＆傳統航空含稅價）","mapQ":"Paris Airport","bookUrl":"https://www.skyscanner.com.tw/transport/flights/tpe/cdg/260619/260628/?adults=1&adultsv2=1&cabinclass=economy&preferdirects=true&rtn=1","bookLabel":"✈️ Skyscanner 比價"},{"label":"✈️ Aviasales 低價機票比價（巴黎 跨天比對）","mapQ":"Paris Airport","bookUrl":"https://www.aviasales.com/search/TPE1906CDG28061?currency=TWD","bookLabel":"✈️ Aviasales 查價"},{"label":"🏨 Booking.com（巴黎 8.0⭐+ 免費取消飯店篩選）","mapQ":"Paris","bookUrl":"https://www.booking.com/searchresults.zh-tw.html?ss=Paris&checkin=2026-06-19&checkout=2026-06-28&group_adults=1&no_rooms=1&selected_currency=TWD&nflt=review_score%3D80%3Bfc%3D2","bookLabel":"🏨 Booking 查空房"},{"label":"🏨 Trip.com（比價 巴黎 飯店房型與含早方案）","mapQ":"Paris","bookUrl":"https://tw.trip.com/hotels/list?cityName=Paris&checkin=2026-06-19&checkout=2026-06-28&adult=1&crn=1&curr=TWD&locale=zh-TW","bookLabel":"🏨 Trip.com 比價"},{"label":"🎫 Klook 巴黎 門票／快速通關（僅買比現場划算或免排隊項目）","mapQ":"Paris","bookUrl":"https://www.klook.com/zh-TW/search/result/?query=Paris+%E9%96%80%E7%A5%A8+%E5%BF%AB%E9%80%9F%E9%80%9A%E9%97%9C","bookLabel":"🎫 Klook 查門票"},{"label":"📶 Klook 法國 高速 eSIM 方案比價（避開每日限速假吃到飽）","mapQ":"Paris","bookUrl":"https://www.klook.com/zh-TW/search/result/?query=%E6%B3%95%E5%9C%8B+eSIM","bookLabel":"📶 挑 eSIM"},{"label":"🛡️ 富邦旅平險＋不便險官網（線上直達投保）","mapQ":"Paris","bookUrl":"https://www.fubon.com/insurance/b2c/content/prod_travel/index.html","bookLabel":"🛡️ 富邦投保"},{"label":"🌤️ 巴黎 最新即時氣象預報（出發前 3–5 天必查）","mapQ":"Paris","bookUrl":"https://www.google.com/search?q=%E5%B7%B4%E9%BB%8E+Paris+weather+forecast","bookLabel":"🌤️ 查即時預報"}]},{"title":"⚖️ 平台避雷指南：Klook / 訂票哪些值得買 vs 哪些別買","items":[{"type":"green","text":"✅ 推薦先在平台買：羅浮宮與奧賽美術館的「指定時段快速預約門票」（省去現場排隊 2–3 小時的巨大痛苦）、歐洲跨國原生不降速 eSIM（隨插即用）。"},{"type":"red","text":"❌ 建議跳過／現場或當地買更省：高抽成的包車接送（巴黎地鐵與機場快線 RER B 非常方便且省時）、把免費景點包裝成高價一日遊的跟團行程、 overpriced 觀光餐券。"}]},{"title":"在地最優換匯／交通省錢攻略","items":[{"type":"green","text":"💳 換匯與支付：巴黎市中心與地鐵幾乎全面支援感應刷卡（Apple Pay / Google Pay / 信用卡），現金僅需準備 €50-100 備用即可，千萬不要在機場或觀光區找兌換所（匯率極差）。"},{"type":"green","text":"🚇 地鐵交通：建議下載 Navigo 或使用手機感應購買 Navigo Easy 卡／單程票，跨區移動或市區通勤極其便捷高效。"}]}],"checklist":[{"id":"c1","text":"確認護照有效期達 6 個月以上，申根免簽但須備妥回程機票與住宿證明。"},{"id":"c2","text":"申辦含 3 萬歐元以上海外突發疾病醫療與緊急救援之申根旅平險（列印英文投保證明備查）。"},{"id":"c3","text":"提前 2–4 週於官網搶訂羅浮宮與奧賽美術館的指定時段早鳥票。"},{"id":"c4","text":"選購歐洲跨國原生不降速 eSIM，並下載離線 Google Maps 與巴黎地鐵 App。"},{"id":"c5","text":"準備防扒手機掛繩與拉鍊前背背包，嚴防熱門景點假問卷與手環黨。"}],"pronunciation":{"title":"法語基本禮貌與實用句","subtitle":"到巴黎開口先說 Bonjour，法國人的態度會完全不同！","langCode":"fr-FR","items":[{"zh":"您好（白天）","local":"Bonjour","phonetic":"/bɔ̃.ʒuʁ/ · bohn-ZHOOR","tip":"進任何店鋪的第一句話，極度重要！"},{"zh":"謝謝","local":"Merci","phonetic":"/mɛʁ.si/ · mehr-SEE","tip":"接受服務時必說"},{"zh":"請給我一壺自來水","local":"Une carafe d'eau, s'il vous plaît","phonetic":"/yn ka.ʁaf do sil vu plɛ/ · oon kah-RAHF doh, seel voo PLEH","tip":"餐廳省錢必備（免費自來水）"},{"zh":"請問多少錢？","local":"C'est combien ?","phonetic":"/sɛ kɔ̃.bjɛ̃/ · seh kohn-BYEN","tip":"購物點餐實用"},{"zh":"再見","local":"Au revoir","phonetic":"/o ʁə.vwaʁ/ · oh ruh-VWAHR","tip":"離開時的禮貌道別"}]},"phrases":[{"tag":"免費水大字卡","zh":"請給我一壺免費自來水","local":"Une carafe d'eau, s'il vous plaît","en":"A carafe of tap water, please"},{"tag":"買單大字卡","zh":"老闆，買單！","local":"L'addition, s'il vous plaît","en":"The check, please"},{"tag":"素食過敏備註","zh":"請問這道菜含有堅果或海鮮嗎？","local":"Est-ce qu'il y a des fruits de mer ou des noix dans ce plat ?","en":"Does this dish contain seafood or nuts?"},{"tag":"洗手間尋找","zh":"請問洗手間在哪裡？","local":"Où sont les toilettes ?","en":"Where is the restroom?"},{"tag":"拍照詢問","zh":"請問可以幫我拍張照嗎？","local":"Pouvez-vous me prendre en photo ?","en":"Could you take a photo of me, please?"}],"notes":{"title":"🦊 務實老饕獨旅終極叮嚀","bullets":["巴黎餐廳通常於 12:00–14:30 提供午餐、19:00–22:30 提供晚餐，請留意供餐時間，避免撲空。","熱門餐廳與美術館務必提前線上預約，能為您省下數小時的排隊與焦慮時間。","街頭漫步時請將手機與錢包收妥於拉鍊前背背包中，對主動靠近填問卷或戴手環者直接說非 (Non) 並快步離開。"]},"visaInfo":{"passport":"TW","destCountryCode":"FR","destCountryZh":"法國","destCountryEn":"France","status":"visa_free","statusBadge":"✅ 免簽證（仍須留意入境卡與護照效期）","maxStayDays":90,"passportValidityNote":"護照效期須距返國日仍有 6 個月以上，且至少保留 2 頁空白簽證頁。","applyLeadDays":7,"officialUrl":"https://travel-europe.europa.eu/etias_en","antiScamWarning":"申根區 180 天內累計免簽停留 90 天（台灣護照須載有身分證字號）。請留意歐盟 ETIAS 電子授權上路公告，僅認明唯一官方 europa.eu 網址，慎防提前收費的釣魚代辦網！","entryFormName":"申根區暫免簽（留意歐盟 ETIAS 上路時程，出發前確認官方公告）","entryFormUrl":"https://travel-europe.europa.eu/etias_en","waterSafety":"自來水可安全生飲，餐廳可免費點「Une carafe d'eau（自來水壺）」。","tippingRule":"帳單已依法含 15% 服務費（Service Compris），滿意可留 €1–€5 零錢或約 5% 小費。","cashVsCard":"刷卡 85% / 現金 15%｜幾乎全境支援感應刷卡與 Apple Pay；僅極少數麵包店、跳蚤市場或公廁需少量歐元零錢（建議備 €100–150）。","voltageAndPlug":"230V / 50Hz｜歐規雙圓腳（C / E 型），必備歐規轉接頭。","emergencyNumbers":{"police":"17（歐盟通用 112）","ambulance":"15（歐盟通用 112）","embassy":"外交部旅外急難救助 +886-800-085-095"}},"financePack":{"marketCode":"TW","currency":"TWD","estBudgetTwd":85000,"estBudgetFormatted":"NT$85,000","destCountryCode":"FR","alliance":"any","party":"solo","goal":"cashback","cardSplit":{"flightAndHotelCard":{"id":"tw_cathay_cube","name":"國泰世華 CUBE 卡（趣旅行）","issuer":"國泰世華銀行","bestFor":"cashback","overseasRatePct":3.0,"fxFeePct":1.5,"netRatePct":1.5,"milesRateDesc":"小樹點（信用卡）3% 回饋無上限，可轉換長榮／華航／亞洲萬里通等哩程（實際兌換比率依方案而定）","loungePerks":"基本卡無免費貴賓室；可搭配小樹點折抵或升級高階卡使用機場貴賓室","airportTransferPerk":"需達指定消費門檻或透過卡友優惠價預約機場接送","insurancePerk":"刷全額機票或 80% 團費享基本公共運輸工具旅平險（不含海外突發疾病醫療）","verifyYear":"2026","officialUrl":"https://www.cathaybk.com.tw/cathaybk/personal/product/credit-card/cards/cube/","why":"刷機票與飯店賺高淨回饋並附基本旅遊交通險"},"localSpendCard":{"id":"tw_cathay_cube","name":"國泰世華 CUBE 卡（趣旅行）","issuer":"國泰世華銀行","bestFor":"cashback","overseasRatePct":3.0,"fxFeePct":1.5,"netRatePct":1.5,"milesRateDesc":"小樹點（信用卡）3% 回饋無上限，可轉換長榮／華航／亞洲萬里通等哩程（實際兌換比率依方案而定）","loungePerks":"基本卡無免費貴賓室；可搭配小樹點折抵或升級高階卡使用機場貴賓室","airportTransferPerk":"需達指定消費門檻或透過卡友優惠價預約機場接送","insurancePerk":"刷全額機票或 80% 團費享基本公共運輸工具旅平險（不含海外突發疾病醫療）","verifyYear":"2026","officialUrl":"https://www.cathaybk.com.tw/cathaybk/personal/product/credit-card/cards/cube/","why":"當地外幣消費回饋 3.00% − 國外手續費 1.50% ＝ 實拿淨回饋 +1.50%"},"netCashbackNote":"誠實試算（扣除 1.50% 國外交易手續費）：當地回饋 3.00% − 手續費 1.50% ＝ 實拿淨回饋 +1.50%！以總預算 NT$85,000 估算約可拿回 NT$1,275；結帳請一律選當地貨幣，避開 3%–5% 動態貨幣轉換（DCC）陷阱。","allianceTip":"尚未鎖定單一聯盟：優先累積可 1:1 彈性轉點多間航空的銀行點數（如 國泰世華 CUBE 卡（趣旅行）），避免把哩程分散困在不同航空過期。","verifyDisclaimer":"⚠️ 信用卡回饋上限、國外交易手續費與活動登錄門檻每年調整，出發前請務必點擊官方連結核對 2026 最新條款。"},"loungeGuide":{"eligibleCards":[{"name":"國泰世華長榮航空聯名卡（極致無限／無限）","issuer":"國泰世華銀行","loungePerks":"搭乘長榮指定艙等或極致無限卡享桃園機場長榮貴賓室禮遇","officialUrl":"https://www.cathaybk.com.tw/cathaybk/personal/product/credit-card/cards/eva/"},{"name":"中國信託中華航空聯名卡（鼎尊無限／璀璨無限）","issuer":"中國信託商業銀行","loungePerks":"搭華航或指定高階卡享華航梅苑貴賓室／合作貴賓室禮遇","officialUrl":"https://www.ctbcbank.com/twrbo/zh_tw/cc_index/cc_product/cc_introduction_index/B_ChinaAirlines.html"},{"name":"滙豐旅人卡（無限卡／御璽卡）","issuer":"滙豐（台灣）商業銀行","loungePerks":"旅人無限卡享每年最高 8 次免費機場貴賓室（Priority Pass／龍騰）","officialUrl":"https://www.hsbc.com.tw/credit-cards/products/travel/"}],"thresholdNote":"多數台灣頂級卡需「前 90 天刷滿全額機票或達萬元消費門檻」並事前申請 Priority Pass／龍騰卡；僅限持卡本人免費，同行旅伴常需另收 US$32–35/人。","honestVerdict":"👍 值得使用：長程／中高預算或親子同行在候機室吃熱食＋充電能大幅減輕疲勞；若攜伴需付費（~US$35/人），改在機場餐廳單點有時更划算。"},"airportTransfer":{"options":[{"method":"桃園機場捷運（直達車 35 分鐘）","estCostText":"NT$160／人","comfort":"高準點・需自行拖行李上下車","recommended":true},{"method":"預約機場專車接送（雙北 ↔ 桃園機場）","estCostText":"NT$1,000–1,300／趟","comfort":"極高・點對點到府免扛行李","recommended":false},{"method":"信用卡免費機場接送（需刷機票全額或 80% 團費並提前預約）","estCostText":"NT$0（符合刷卡門檻）","comfort":"極高・專車直送且省下接送費","recommended":false}],"partyAdvice":"🧍 單人／輕裝出發最推「桃園機場捷運（直達車 35 分鐘）」準時又不怕塞車；若已持有免費接送權益的信用卡則務必提前預約用掉！"},"insuranceGap":{"creditCardBlindspots":["盲點 1（最危險）：多數信用卡附贈旅平險「僅保障搭乘公共運輸工具期間（飛機／高鐵）」，下飛機後在當地走路跌倒、食物中毒、腸胃炎、發燒就醫幾乎「完全不賠」！","盲點 2：缺乏足夠的「海外突發疾病實支實付醫療」與「海外緊急醫療專機後送」額度，國外急診一次常破 NT$3–15 萬。","盲點 3：保障對象多僅限持卡人本人、配偶與未滿 25 歲未婚子女，同行父母、男女朋友與好友一律不在保障範圍！","盲點 4：若搭廉航分開買票、用哩程換票只刷稅金或未刷滿 80% 團費，信用卡不便險與旅平險可能直接失效。"],"recommendedMedicalCoverage":"高醫療費國家警示（FR）：海外急診與住院費極高，建議自購「海外突發疾病實支實付醫療 ≥ NT$1,000,000–NT$2,000,000」＋海外急難救助＋班機延誤險。","specialRiskNote":"🏥 FR 屬高醫療費用地區（美／加／日／歐／瑞／澳），無保險急診動輒數萬至數十萬台幣，絕不可只靠信用卡刷卡險裸奔出國！","directLinks":[{"name":"國泰產險（線上旅平險＋不便險）","highlights":"班機延誤定額給付明確、海外突發疾病醫療與海外急難救助方案齊全","url":"https://www.cathay-ins.com.tw/cathayins/personal/travel/"},{"name":"富邦產險（快樂旅平卡／海外醫療）","highlights":"高醫療額度選項，適合美加／日本／歐洲高醫療費用國家與長途旅遊","url":"https://www.fubon.com/insurance/b2c/content/prod_travel/index.html"},{"name":"南山產險（金平安旅綜險）","highlights":"旅程更改、行李損失與高齡／親子方案彈性高","url":"https://www.nanshangeneral.com.tw/"},{"name":"安達產險 Chubb（海外突發疾病與高風險活動）","highlights":"支援海外急難醫療轉送，適合長程、滑雪與非洲 Safari 行程（投保前務必確認條款）","url":"https://www.chubb.com/tw-zh/"}]}},"survivalKit":{"localApps":[{"name":"Citymapper","category":"歐洲城市大眾運輸神級導航","why":"巴黎、倫敦、米蘭、柏林等歐洲大城地鐵罷工改道、出口方向與票價最即時準確。","preDepartureWarning":"搭配手機感應刷卡（倫敦／荷蘭／米蘭地鐵皆支援直接嗶信用卡進站）最省時。","storeUrl":"https://citymapper.com/"},{"name":"Bolt / Uber","category":"歐洲叫車比價","why":"歐洲多國 Bolt 價格常比 Uber 便宜 10%–25%，深夜搭機或拖行李回飯店必備。","preDepartureWarning":"⚠️ 務必在出發前完成 SMS OTP 簡訊驗證與綁卡，避免在歐洲機場無法登入。","storeUrl":"https://bolt.eu/"},{"name":"Bounce（行李寄放）","category":"車站＆市區安全寄物","why":"歐洲退房後或跨城轉車，一鍵預訂車站旁合作商店寄放行李，免拖大箱走石板路。","preDepartureWarning":"建議事先註冊帳號，歐洲火車站人工寄物櫃旺季常客滿。","storeUrl":"https://usebounce.com/"},{"name":"Omio / Trainline","category":"歐洲跨城火車訂票","why":"一站查詢歐鐵／法鐵／義鐵／英鐵電子車票與即時月台變動。","preDepartureWarning":"歐洲高鐵早鳥票常比現場買便宜一半以上，熱門路線建議提前 2–4 週訂妥。","storeUrl":"https://www.thetrainline.com/"}],"transitGuide":{"summary":"巴黎 優先善用當地地鐵／感應信用卡搭車，大件行李與夜間移動改用官方叫車 App。","cardOrPass":"先確認是否支援 Apple Pay／感應信用卡直接進站（倫敦／新加坡／雪梨／荷蘭皆免買交通卡）。","airportToCity":"抵達前先查好機場快線與官方叫車上車處，避開大廳兜售白牌車。","tips":["出發前下載城市離線地圖，鎖定飯店最近的地鐵／公車站名。"]},"specialPacks":{"laundryAndLuggage":{"title":"🧺 長天數必備：自助洗衣＆寄放行李指南","desc":"這趟規劃 10 天，中段洗一次衣服可少帶一半衣物，直接省下託運空間與換飯店負擔！","alerts":["第 3–4 晚安排一次 60 分鐘洗烘，少帶一半換洗衣物、避免超重加價！"],"items":["日本／歐美／東南亞市區投幣自助洗衣店（Coin Laundry）多為洗脫烘一體（約 45–60 分鐘、約 NT$150–250），建議住飯店第 3–4 晚安排 1 小時洗烘。","退房後或換城市想空手逛街，除飯店免費寄放外，可用 Bounce / Radical Storage 一鍵預訂車站旁寄物點。"],"links":[{"label":"🧺 搜尋附近自助洗衣","url":"https://www.google.com/maps/search/?api=1&query=coin%20laundry%20near%20%E5%B7%B4%E9%BB%8E"},{"label":"🧳 Bounce 車站行李寄放","url":"https://usebounce.com/city/%E5%B7%B4%E9%BB%8E"}],"why":"這趟規劃 10 天，中段洗一次衣服可少帶一半衣物，直接省下託運空間與換飯店負擔！","coinLaundryTip":"日本／歐美／東南亞市區投幣自助洗衣店（Coin Laundry）多為洗脫烘一體（約 45–60 分鐘、約 NT$150–250），建議住飯店第 3–4 晚安排 1 小時洗烘。","luggageStorageTip":"退房後或換城市想空手逛街，除飯店免費寄放外，可用 Bounce / Radical Storage 一鍵預訂車站旁寄物點。","mapsLaundryUrl":"https://www.google.com/maps/search/?api=1&query=coin%20laundry%20near%20%E5%B7%B4%E9%BB%8E","bounceUrl":"https://usebounce.com/city/%E5%B7%B4%E9%BB%8E"}},"inTripHub":{"nearbyShortcuts":[{"id":"back_to_hotel","icon":"🏠","label":"導航回飯店","subtitle":"Pullman Paris Montparnasse","url":"https://www.google.com/maps/dir/?api=1&destination=Pullman%20Paris%20Montparnasse%20%E5%B7%B4%E9%BB%8E"},{"id":"nearby_laundry","icon":"🧺","label":"附近自助洗衣","subtitle":"Coin Laundry / 投幣洗烘","url":"https://www.google.com/maps/search/?api=1&query=coin%20laundry%20near%20Pullman%20Paris%20Montparnasse%20%E5%B7%B4%E9%BB%8E"},{"id":"luggage_storage","icon":"🧳","label":"寄放行李","subtitle":"車站置物櫃 / Bounce","url":"https://www.google.com/maps/search/?api=1&query=luggage%20storage%20near%20Pullman%20Paris%20Montparnasse%20%E5%B7%B4%E9%BB%8E"},{"id":"nearby_pharmacy","icon":"💊","label":"附近藥局・診所","subtitle":"Pharmacy / Clinic","url":"https://www.google.com/maps/search/?api=1&query=pharmacy%20clinic%20near%20Pullman%20Paris%20Montparnasse%20%E5%B7%B4%E9%BB%8E"},{"id":"convenience_store","icon":"🏪","label":"24h 超商","subtitle":"買水／宵夜／提款","url":"https://www.google.com/maps/search/?api=1&query=24%20hour%20convenience%20store%20near%20Pullman%20Paris%20Montparnasse%20%E5%B7%B4%E9%BB%8E"},{"id":"nearby_atm","icon":"🏧","label":"附近 ATM・換匯","subtitle":"銀行 ATM／合法換匯所","url":"https://www.google.com/maps/search/?api=1&query=bank%20ATM%20currency%20exchange%20near%20Pullman%20Paris%20Montparnasse%20%E5%B7%B4%E9%BB%8E"},{"id":"ride_transit","icon":"🚕","label":"叫車／交通導航","subtitle":"當地交通與地鐵站","url":"https://www.google.com/maps/search/?api=1&query=transit%20station%20near%20Pullman%20Paris%20Montparnasse%20%E5%B7%B4%E9%BB%8E"},{"id":"emergency_sos","icon":"🆘","label":"緊急電話","subtitle":"報警 17（歐盟通用 112）｜救護 15（歐盟通用 112）","url":"tel:17","isSos":true}],"offlineBigCards":[{"id":"driver_hotel","title":"🚕 給司機看：載我回飯店大字卡","icon":"🚕","localLangName":"Français","hotelName":"Pullman Paris Montparnasse","localText":"Bonjour, pourriez-vous m'emmener à cet hôtel, s'il vous plaît :\nPullman Paris Montparnasse","englishText":"Please take me to this hotel:\nPullman Paris Montparnasse (巴黎)","zhText":"司機您好，請載我到這間飯店：\nPullman Paris Montparnasse","note":"上計程車或問路時直接全螢幕出示，完全免網路！"},{"id":"dietary","title":"🍽️ 飲食禁忌／點餐大字卡","icon":"🍽️","localLangName":"Français","localText":"Bonjour ! Quelle est votre spécialité recommandée ? Merci beaucoup !","englishText":"Hello! What is your most recommended local specialty dish? Mild spice if possible, thank you!","zhText":"你好！請問你們最推薦的招牌菜是什麼？如果可以，請幫我少辣／少鹽，謝謝！","note":"餐廳點餐時直接放大螢幕給店員看，100% 離線可用！"},{"id":"emergency_clinic","title":"🏥 緊急就醫／報警求助大字卡","icon":"🆘","localLangName":"Français","localText":"Au secours ! Appelez un médecin / la police s'il vous plaît. J'ai perdu mon passeport.","englishText":"URGENT: Please call an ambulance (15（歐盟通用 112）) or police (17（歐盟通用 112）). I need a doctor / I lost my passport.","zhText":"緊急求助：我需要看醫生／叫救護車／報警（或護照遺失）！\n報警：17（歐盟通用 112）｜救護：15（歐盟通用 112）\n駐外急難：外交部旅外國人急難救助全球免付費專線 +886-800-085-095","note":"同時聯絡本國駐外急難專線：外交部旅外國人急難救助全球免付費專線 +886-800-085-095"}]},"offlineBigCards":[{"id":"driver_hotel","title":"🚕 給司機看：載我回飯店大字卡","icon":"🚕","localLangName":"Français","hotelName":"Pullman Paris Montparnasse","localText":"Bonjour, pourriez-vous m'emmener à cet hôtel, s'il vous plaît :\nPullman Paris Montparnasse","englishText":"Please take me to this hotel:\nPullman Paris Montparnasse (巴黎)","zhText":"司機您好，請載我到這間飯店：\nPullman Paris Montparnasse","note":"上計程車或問路時直接全螢幕出示，完全免網路！"},{"id":"dietary","title":"🍽️ 飲食禁忌／點餐大字卡","icon":"🍽️","localLangName":"Français","localText":"Bonjour ! Quelle est votre spécialité recommandée ? Merci beaucoup !","englishText":"Hello! What is your most recommended local specialty dish? Mild spice if possible, thank you!","zhText":"你好！請問你們最推薦的招牌菜是什麼？如果可以，請幫我少辣／少鹽，謝謝！","note":"餐廳點餐時直接放大螢幕給店員看，100% 離線可用！"},{"id":"emergency_clinic","title":"🏥 緊急就醫／報警求助大字卡","icon":"🆘","localLangName":"Français","localText":"Au secours ! Appelez un médecin / la police s'il vous plaît. J'ai perdu mon passeport.","englishText":"URGENT: Please call an ambulance (15（歐盟通用 112）) or police (17（歐盟通用 112）). I need a doctor / I lost my passport.","zhText":"緊急求助：我需要看醫生／叫救護車／報警（或護照遺失）！\n報警：17（歐盟通用 112）｜救護：15（歐盟通用 112）\n駐外急難：外交部旅外國人急難救助全球免付費專線 +886-800-085-095","note":"同時聯絡本國駐外急難專線：外交部旅外國人急難救助全球免付費專線 +886-800-085-095"}],"basics":{"destCountryCode":"FR","destCountryZh":"法國","destCountryEn":"France","waterSafety":"自來水可安全生飲，法國餐廳皆可免費索取自來水壺（詳見下方實用句）。","tippingRule":"帳單已依法含 15% 服務費（Service Compris），滿意可留 €1–€5 零錢或約 5% 小費。","cashVsCard":"刷卡 85% / 現金 15%｜幾乎全境支援感應刷卡與 Apple Pay；僅極少數麵包店、跳蚤市場或公廁需少量歐元零錢（建議備 €100–150）。","voltageAndPlug":"230V / 50Hz｜歐規雙圓腳（C / E 型），必備歐規轉接頭。","emergencyNumbers":{"police":"17（歐盟通用 112）","ambulance":"15（歐盟通用 112）","embassy":"外交部旅外國人急難救助全球免付費專線 +886-800-085-095"}}},"recommendedFlights":[{"slot":"bestOverall","slotLabel":"🏆 綜合最推・綜合 CP 王牌","bestForUser":true,"why":"長榮航空・🌙 紅眼航班・含託運行李，同日含行李總價最省且時段最均衡。","airline":"長榮航空","airlineZh":"長榮航空","alliance":"none","allianceZh":"","flightNumbers":"BR 87","departTime":"23:05","arriveTime":"07:45","stops":0,"durationText":"","estRealTotalTwd":60914,"priceTwd":60914,"priceDisplay":"NT$60,914","isRedEye":false,"timeQualityLabel":"🌙 紅眼航班","bookingUrl":"https://www.google.com/travel/flights?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAhogEgoyMDI3LTAyLTA1KABqBwgBEgNUUEVyBwgBEgNDREcaIBIKMjAyNy0wMi0xNCgAagcIARIDQ0RHcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ","googleFlightsUrl":"https://www.google.com/travel/flights?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAhogEgoyMDI3LTAyLTA1KABqBwgBEgNUUEVyBwgBEgNDREcaIBIKMjAyNy0wMi0xNCgAagcIARIDQ0RHcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ"}],"recommendedHotels":[{"rank":1,"slot":"bestOverall","slotLabel":"🏆 AI 綜合首選","whyPicked":"綜合評價與價位最穩（4★・⭐4.8（19,627則實評）・🏅 ALL Accor 雅高心悅界），最適合這次行程。","name":"Pullman Paris Montparnasse","starClass":4,"rating":4.8,"reviews":19627,"ratePerNightTwd":8429,"totalRateTwd":75860,"ratePerNightDisplay":"NT$8,429","totalRateDisplay":"NT$75,860","freeCancel":false,"freeBreakfast":false,"loyaltyChain":{"name":"ALL Accor 雅高心悅界","chain":"ALL Accor 雅高心悅界","note":"雅高免費會員官網通常有 2–10% 折扣並可累積點數折抵房費，建議點官網核價。","memberTip":"雅高免費會員官網通常有 2–10% 折扣並可累積點數折抵房費，建議點官網核價。"},"bookingSearchUrl":"https://www.booking.com/searchresults.zh-tw.html?ss=Pullman+Paris+Montparnasse+Paris&checkin=2027-02-05&checkout=2027-02-14&group_adults=1&no_rooms=1&selected_currency=TWD","tripcomSearchUrl":"https://tw.trip.com/hotels/list?cityName=Pullman+Paris+Montparnasse+Paris&checkin=2027-02-05&checkout=2027-02-14&adult=1&crn=1&curr=TWD&locale=zh-TW","googleHotelsUrl":"https://www.google.com/travel/hotels?q=Pullman+Paris+Montparnasse+Paris&checkin=2027-02-05&checkout=2027-02-14&hl=zh-TW&curr=TWD","officialUrl":"https://all.accor.com/hotel/8189/index.en.shtml?goto=fiche_hotel&code_hotel=8189&merchantid=seo-maps-FR-8189&sourceid=aw-cen&utm_medium=seo%20maps&utm_source=google%20Maps&utm_campaign=seo%20maps"},{"rank":2,"slot":"bestValue","slotLabel":"💰 高 CP 省錢首選","whyPicked":"高口碑門檻內每晚最省（NT$4,931/晚・4★・⭐4.8（1,493則實評））。","name":"Appart'City Collection Paris Gare de Lyon","starClass":4,"rating":4.8,"reviews":1493,"ratePerNightTwd":4931,"totalRateTwd":44381,"ratePerNightDisplay":"NT$4,931","totalRateDisplay":"NT$44,381","freeCancel":false,"freeBreakfast":false,"loyaltyChain":null,"bookingSearchUrl":"https://www.booking.com/searchresults.zh-tw.html?ss=Appart%27City+Collection+Paris+Gare+de+Lyon+Paris&checkin=2027-02-05&checkout=2027-02-14&group_adults=1&no_rooms=1&selected_currency=TWD","tripcomSearchUrl":"https://tw.trip.com/hotels/list?cityName=Appart%27City+Collection+Paris+Gare+de+Lyon+Paris&checkin=2027-02-05&checkout=2027-02-14&adult=1&crn=1&curr=TWD&locale=zh-TW","googleHotelsUrl":"https://www.google.com/travel/hotels?q=Appart%27City+Collection+Paris+Gare+de+Lyon+Paris&checkin=2027-02-05&checkout=2027-02-14&hl=zh-TW&curr=TWD","officialUrl":"https://www.appartcity.com/fr/destinations/france/ile-de-france/paris/paris-gare-de-lyon?utm_source=google&utm_medium=mybusiness&utm_campaign=paris-gare-de-lyon"},{"rank":3,"slot":"upgradePick","slotLabel":"🥂 質感升級／連鎖首選","whyPicked":"質感升級首選（5★・⭐4.8（1,301則實評）），適合想住得更舒服或累積連鎖會員。","name":"San Régis","starClass":5,"rating":4.8,"reviews":1301,"ratePerNightTwd":25071,"totalRateTwd":225638,"ratePerNightDisplay":"NT$25,071","totalRateDisplay":"NT$225,638","freeCancel":false,"freeBreakfast":false,"loyaltyChain":null,"bookingSearchUrl":"https://www.booking.com/searchresults.zh-tw.html?ss=San+R%C3%A9gis+Paris&checkin=2027-02-05&checkout=2027-02-14&group_adults=1&no_rooms=1&selected_currency=TWD","tripcomSearchUrl":"https://tw.trip.com/hotels/list?cityName=San+R%C3%A9gis+Paris&checkin=2027-02-05&checkout=2027-02-14&adult=1&crn=1&curr=TWD&locale=zh-TW","googleHotelsUrl":"https://www.google.com/travel/hotels?q=San+R%C3%A9gis+Paris&checkin=2027-02-05&checkout=2027-02-14&hl=zh-TW&curr=TWD","officialUrl":"http://www.hotel-sanregis.fr/"}],"checkoutActions":[{"id":"d30_flights_lock","phase":"D-30","category":"flights","title":"1. 鎖定機票｜推薦首選：長榮航空 BR 87・含行李實估 NT$60,914","why":"AI 洗選首選：長榮航空 BR 87（23:05→07:45）・含行李實估 NT$60,914。長榮航空・🌙 紅眼航班・含託運行李，同日含行李總價最省且時段最均衡。","actionLabel":"前往比價訂票","url":"https://www.google.com/travel/flights?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAhogEgoyMDI3LTAyLTA1KABqBwgBEgNUUEVyBwgBEgNDREcaIBIKMjAyNy0wMi0xNCgAagcIARIDQ0RHcgcIARIDVFBFQAFIAXABmAEB&tfu=EgIIAQ","buyOrSkip":"must","automatedReady":true},{"id":"d30_hotel_lock","phase":"D-30","category":"hotel","title":"2. 鎖定飯店｜推薦首選：Pullman Paris Montparnasse（⭐4.8・約 NT$8,429/晚）","why":"AI 抗刷分精選首選（19,627則實評）：綜合評價與價位最穩（4★・⭐4.8（19,627則實評）・🏅 ALL Accor 雅高心悅界），最適合這次行程。","actionLabel":"直達此飯店比價","url":"https://www.booking.com/searchresults.zh-tw.html?ss=Pullman+Paris+Montparnasse+Paris&checkin=2027-02-05&checkout=2027-02-14&group_adults=1&no_rooms=1&selected_currency=TWD","buyOrSkip":"must","automatedReady":true},{"id":"d30_passport_visa","phase":"D-30","category":"visa","title":"3. 確認護照效期 6 個月以上（法國 免簽停留 90 天）","why":"申根區 180 天內累計免簽停留 90 天（台灣護照須載有身分證字號）。請留意歐盟 ETIAS 電子授權上路公告，僅認明唯一官方 europa.eu 網址，慎防提前收費的釣魚代辦網！","actionLabel":"查看官方入境規定","url":"https://travel-europe.europa.eu/etias_en","buyOrSkip":"must","automatedReady":true},{"id":"d30_special_prep","phase":"D-30","category":"special_prep","title":"4. 檢查護照空白頁、特殊門票早鳥（如任天堂／羅浮宮／熱門餐廳）","why":"超高人氣景點與餐廳通常在出發前 30 天整點開放搶票。","actionLabel":"確認前置清單","url":"https://www.klook.com/zh-TW/search/result/?query=%E5%B7%B4%E9%BB%8E","buyOrSkip":"recommended","automatedReady":true},{"id":"d14_travel_insurance","phase":"D-14","category":"insurance","title":"5. 投保海外旅平險＋突發疾病醫療＋不便險","why":"高醫療費國家警示（FR）：海外急診與住院費極高，建議自購「海外突發疾病實支實付醫療 ≥ NT$1,000,000–NT$2,000,000」＋海外急難救助＋班機延誤險。","actionLabel":"前往保險試算","url":"https://www.cathay-ins.com.tw/cathayins/personal/travel/","buyOrSkip":"must","automatedReady":true},{"id":"d14_credit_cards","phase":"D-14","category":"finance","title":"6. 信用卡權益登錄＆開通國外刷卡（國泰世華 CUBE 卡（趣旅行））","why":"機酒刷 國泰世華 CUBE 卡（趣旅行）、當地刷 國泰世華 CUBE 卡（趣旅行）；開通海外刷卡簡訊／App 通知與 4 碼預借現金 PIN（歐洲自助機台偶需）。","actionLabel":"核對 2026 卡片官網","url":"https://www.cathaybk.com.tw/cathaybk/personal/product/credit-card/cards/cube/","buyOrSkip":"must","automatedReady":true},{"id":"d14_tickets_passes","phase":"D-14","category":"tickets","title":"7. 熱門景點門票、交通周遊券＆人氣餐廳預約","why":"只預買會完售或明顯比現場便宜的票（高鐵早鳥／樂園快速通關／限量展覽），其餘現地刷卡買更彈性！","actionLabel":"查詢熱門票券","url":"https://www.klook.com/zh-TW/search/result/?query=%E5%B7%B4%E9%BB%8E","buyOrSkip":"recommended","automatedReady":true},{"id":"d14_airport_transfer","phase":"D-14","category":"transfer","title":"8. 預約機場接送或確認機場快線時刻","why":"🧍 單人／輕裝出發最推「桃園機場捷運（直達車 35 分鐘）」準時又不怕塞車；若已持有免費接送權益的信用卡則務必提前預約用掉！","actionLabel":"查看接送與快線","url":"https://www.cathaybk.com.tw/cathaybk/personal/product/credit-card/cards/cube/","buyOrSkip":"recommended","automatedReady":true},{"id":"d7_esim_connectivity","phase":"D-7","category":"connectivity","title":"9. 購買 法國 eSIM／上網方案","why":"先確認手機支援 eSIM 且無電信鎖；出發當天在機場連 Wi-Fi 安裝啟用，免拔換實體卡防遺失。","actionLabel":"挑選目的地 eSIM","url":"https://www.klook.com/zh-TW/search/result/?query=%E6%B3%95%E5%9C%8B%20eSIM","buyOrSkip":"must","automatedReady":true},{"id":"d7_local_apps_otp","phase":"D-7","category":"local_apps","title":"10. 預先安裝當地必備 App 並完成簡訊 OTP 綁卡（Citymapper 等）","why":"搭配手機感應刷卡（倫敦／荷蘭／米蘭地鐵皆支援直接嗶信用卡進站）最省時。","actionLabel":"開啟必裝 App 清單","url":"https://citymapper.com/","buyOrSkip":"must","automatedReady":true},{"id":"d7_cash_exchange","phase":"D-7","category":"cash","title":"11. 換取適量當地現金＆確認跨國提款磁條／晶片密碼","why":"刷卡 85% / 現金 15%｜幾乎全境支援感應刷卡與 Apple Pay；僅極少數麵包店、跳蚤市場或公廁需少量歐元零錢（建議備 €100–150）。","actionLabel":"核對現金與刷卡比例","url":"https://www.google.com/search?q=TWD%20to%20France%20exchange%20rate","buyOrSkip":"recommended","automatedReady":true},{"id":"d1_entry_form_checkin","phase":"D-1","category":"entry_form","title":"12. 填寫數位入境卡＆航空公司 24–48h 線上報到選位","why":"申根區暫免簽（留意歐盟 ETIAS 上路時程，出發前確認官方公告）；線上報到先選位並截圖 QR Code 與登機證存相簿！","actionLabel":"開啟官方入境卡","url":"https://travel-europe.europa.eu/etias_en","buyOrSkip":"must","automatedReady":true},{"id":"d1_packing_power_docs","phase":"D-1","category":"packing","title":"13. 檢查轉接頭、行動電源（手提禁託運）＆紙本備份","why":"當地電壓插座：230V / 50Hz｜歐規雙圓腳（C / E 型），必備歐規轉接頭。；印出／截圖簽證、回程機票、飯店確認單與保險英文證明。","actionLabel":"核對行前證件與插座","url":"https://www.boca.gov.tw/","buyOrSkip":"must","automatedReady":true},{"id":"d1_offline_maps_hub","phase":"D-1","category":"offline_ready","title":"14. 下載 Google Maps 離線地圖、翻譯離線包＆加入本 App 到主畫面","why":"確認離線大字卡（司機回飯店／飲食禁忌／緊急求助）已載入，降落沒網路也能一鍵導航與溝通！","actionLabel":"開啟地圖下載離線區","url":"https://www.google.com/maps/search/?api=1&query=%E5%B7%B4%E9%BB%8E","buyOrSkip":"must","automatedReady":true}]};
+
+    (function () {
+      const DATA = window.__TRIP_DATA__ || {};
+      const META = DATA.meta || {};
+      const HOTEL = DATA.hotel || null;
+      const CURRENCY = DATA.currency || null;
+      const CATEGORIES = DATA.categories || [];
+      const PLACES = DATA.places || [];
+      const DAYS = DATA.days || [];
+      const CUSTOM_TABS = (DATA.customTabs || []).slice(0, 2);
+      const TOOL_SECTIONS = DATA.toolSections || [];
+      const CHECKLIST = DATA.checklist || [];
+      const PRONUNCIATION = DATA.pronunciation || null;
+      const PHRASES = DATA.phrases || [];
+      const NOTES = DATA.notes || null;
+      const VISA_INFO = DATA.visaInfo || (DATA.survivalKit && DATA.survivalKit.visaInfo) || null;
+      const FINANCE_PACK = DATA.financePack || null;
+      const SURVIVAL = DATA.survivalKit || null;
+      const CHECKOUT_ACTIONS = Array.isArray(DATA.checkoutActions) ? DATA.checkoutActions : (SURVIVAL && Array.isArray(SURVIVAL.checkoutActions) ? SURVIVAL.checkoutActions : []);
+      const REC_FLIGHTS = Array.isArray(DATA.recommendedFlights) ? DATA.recommendedFlights : [];
+      const REC_HOTELS = Array.isArray(DATA.recommendedHotels) ? DATA.recommendedHotels : [];
+      const IS_V3_OS = !!(VISA_INFO || FINANCE_PACK || SURVIVAL || CHECKOUT_ACTIONS.length || REC_FLIGHTS.length || REC_HOTELS.length);
+
+      const PLACE_MAP = Object.create(null);
+      PLACES.forEach(p => { PLACE_MAP[p.id] = p; });
+
+      // Action payload registry (avoids inline quote escaping bugs for any language)
+      const COPY_STORE = [];
+      const MODAL_STORE = [];
+      const CJK_KANA_RE = /[\u4e00-\u9fff\u3040-\u30ff]/;
+      function regCopy(text) {
+        const idx = COPY_STORE.length;
+        COPY_STORE.push(text || '');
+        return idx;
+      }
+      function regModal(obj) {
+        const idx = MODAL_STORE.length;
+        MODAL_STORE.push(obj);
+        return idx;
+      }
+
+      const VALID_LANGS = ['zh-TW', 'en', 'ja', 'ko'];
+      const APP_I18N = {
+        'zh-TW': {
+          tabs: { itinerary: '行程', places: '探索訂位', checkout: '行前結帳', hub: '旅途萬事通' },
+          share: '🔗 分享', dark: '🌙 深色', light: '☀️ 淺色', home: '🏠 飯店',
+          qmapTitle: '🗺️ Q 版今日動線地圖（點圓點看站點）',
+          qmapReal: '真實方位示意', qmapPath: '順遊路線示意',
+          qmapNav: '📍 導航這站 ↗', qmapJump: '👇 跳到行程卡片',
+          qmapRoute: '🗺️ 一鍵在 Google Maps 開啟今日多站路線 ↗',
+          searchPh: '搜尋店名、料理、地址...',
+          stage1: '① ✈️🏨 機票＆住宿決策',
+          stage2: '② 🛂💳 簽證・刷卡・避雷・D-30→D-1 結帳進度',
+          stage3: '③ 💱🧳 匯率試算＆動態打包清單',
+          splitLbl: '💸 AA 分帳：', splitNone: '不分',
+          rescueKicker: '⚡ 旅途現場一鍵救援', rescueTitle: '附近急需設施＆一鍵導航',
+          rescueLabels: ['導航回飯店', '附近自助洗衣', '寄放行李', '附近藥局診所', '24h 超商', 'ATM・換匯', '叫車／交通', '急難電話'],
+          concKicker: '🤖 隨行 AI 導遊（帶入你的飯店・禁忌・城市）',
+          concTitle: '旅途中遇到突發狀況？隨時直接問',
+          concPh: '例如：附近哪裡洗衣服、明天下雨怎麼改？',
+          concSend: '發問'
+        },
+        'en': {
+          tabs: { itinerary: 'Itinerary', places: 'Places', checkout: 'Checkout', hub: 'In-Trip Hub' },
+          share: '🔗 Share', dark: '🌙 Dark', light: '☀️ Light', home: '🏠 Hotel',
+          qmapTitle: '🗺️ Today’s Illustrated Route Map',
+          qmapReal: 'Geo Layout', qmapPath: 'Route Preview',
+          qmapNav: '📍 Navigate ↗', qmapJump: '👇 Jump to Card',
+          qmapRoute: '🗺️ Open Today’s Multi-Stop Route in Google Maps ↗',
+          searchPh: 'Search places, food, address...',
+          stage1: '① ✈️🏨 Flights & Hotels Decisions',
+          stage2: '② 🛂💳 Visa, Cards, Insurance & D-30→D-1 Tasks',
+          stage3: '③ 💱🧳 FX Converter & Packing Checklist',
+          splitLbl: '💸 Split Bill:', splitNone: 'None',
+          rescueKicker: '⚡ 1-Tap In-Trip Rescue', rescueTitle: 'Nearby Essentials & Instant Navigation',
+          rescueLabels: ['Back to Hotel', 'Coin Laundry', 'Luggage Drop', 'Pharmacy', '24h Store', 'ATM / FX', 'Taxi / Transit', 'SOS Call'],
+          concKicker: '🤖 In-Trip AI Concierge (Knows Your Hotel & City)',
+          concTitle: 'Need quick local help on the go?',
+          concPh: 'e.g., Coin laundry nearby, rainy day backup?',
+          concSend: 'Ask'
+        },
+        'ja': {
+          tabs: { itinerary: '日程', places: 'スポット', checkout: '出発準備', hub: '現地サポート' },
+          share: '🔗 共有', dark: '🌙 ダーク', light: '☀️ ライト', home: '🏠 ホテル',
+          qmapTitle: '🗺️ 今日のイラスト動線マップ',
+          qmapReal: '位置ベース', qmapPath: 'ルート案内',
+          qmapNav: '📍 ここへ案内 ↗', qmapJump: '👇 カードへ移動',
+          qmapRoute: '🗺️ Googleマップで今日の複数ルートを開く ↗',
+          searchPh: '店名・料理・住所を検索...',
+          stage1: '① ✈️🏨 航空券＆ホテル決定',
+          stage2: '② 🛂💳 ビザ・カード・保険・出発前タスク',
+          stage3: '③ 💱🧳 両替計算＆持ち物リスト',
+          splitLbl: '💸 割り勘：', splitNone: 'なし',
+          rescueKicker: '⚡ 現地ワンタップ救援', rescueTitle: '周辺の必須スポット＆即ナビ',
+          rescueLabels: ['ホテルへ戻る', 'コインランドリー', '荷物預け', '薬局・病院', 'コンビニ', 'ATM・両替', 'タクシー・交通', '緊急連絡'],
+          concKicker: '🤖 現地AIコンシェルジュ（ホテル・都市連携済）',
+          concTitle: '旅先での困りごとをすぐ質問',
+          concPh: '例：近くのコインランドリー、雨天時の代替案は？',
+          concSend: '質問'
+        },
+        'ko': {
+          tabs: { itinerary: '일정', places: '맛집·명소', checkout: '출발 준비', hub: '현지 도우미' },
+          share: '🔗 공유', dark: '🌙 다크', light: '☀️ 라이트', home: '🏠 호텔',
+          qmapTitle: '🗺️ 오늘의 일러스트 동선 지도',
+          qmapReal: '실제 위치', qmapPath: '동선 안내',
+          qmapNav: '📍 길찾기 ↗', qmapJump: '👇 일정 카드로',
+          qmapRoute: '🗺️ Google 지도에서 오늘 전체 동선 열기 ↗',
+          searchPh: '가게명, 음식, 주소 검색...',
+          stage1: '① ✈️🏨 항공편 & 숙소 결정',
+          stage2: '② 🛂💳 비자·카드·보험·출발 전 체크',
+          stage3: '③ 💱🧳 환율 계산기 & 짐 체크리스트',
+          splitLbl: '💸 더치페이:', splitNone: '없음',
+          rescueKicker: '⚡ 현지 원탭 긴급 도우미', rescueTitle: '주변 필수 시설 & 바로 길찾기',
+          rescueLabels: ['호텔 복귀', '코인세탁소', '짐 보관', '약국·병원', '24시 편의점', 'ATM·환전', '택시·교통', '긴급 전화'],
+          concKicker: '🤖 현지 AI 컨시어지 (호텔·도시 자동 반영)',
+          concTitle: '여행 중 급한 상황이 생겼나요?',
+          concPh: '예: 호텔 근처 세탁소, 비 올 때 실내 추천?',
+          concSend: '질문'
+        }
+      };
+
+      const STORE_KEY = 'trip_app_' + (META.slug || 'default') + '_v1';
+      const initLang = VALID_LANGS.includes(META.lang) ? META.lang : 'zh-TW';
+      let state = {
+        dark: false,
+        lang: initLang,
+        activeTab: 'itinerary',
+        dayIdx: 0,
+        dayOpt: {},
+        placeCat: 'all',
+        customSub: {},
+        booked: {},
+        checks: {},
+        checkoutDone: {}
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+        if (saved && typeof saved === 'object') {
+          state = Object.assign(state, saved);
+          if (!VALID_LANGS.includes(state.lang)) state.lang = initLang;
+          state.dayOpt = Object.assign({}, state.dayOpt);
+          state.customSub = Object.assign({}, state.customSub);
+          state.booked = Object.assign({}, state.booked);
+          state.checks = Object.assign({}, state.checks);
+          state.checkoutDone = Object.assign({}, state.checkoutDone);
+        }
+      } catch (e) {}
+
+      function t(key) {
+        const dict = APP_I18N[state.lang] || APP_I18N['zh-TW'];
+        return (dict && dict[key] !== undefined) ? dict[key] : (APP_I18N['zh-TW'][key] || '');
+      }
+      if (state.activeTab === 'tools') state.activeTab = 'checkout';
+
+      if (state.dayIdx < 0 || state.dayIdx >= DAYS.length) state.dayIdx = 0;
+
+      function saveState() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeHref(u, allowTel) {
+        const s = String(u || '').trim();
+        if (!s) return '';
+        if (/^https?:\/\//i.test(s)) return s;
+        if (s.startsWith('/') && !s.startsWith('//')) return s;
+        if (allowTel && /^tel:[+\d\s\-()]+$/i.test(s)) return s;
+        return '';
+      }
+
+      function stripLeadEmoji(str) {
+        return String(str == null ? '' : str).trim().replace(/^(?:[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F\u200D]+\s*)+/u, '');
+      }
+
+      function cleanDriverName(str) {
+        return String(str == null ? '' : str)
+          .replace(/[（(][^）)]*(?:或同級|同級|商圈|高分|飯店|酒店|推薦|暫定|TBD|or similar)[^）)]*[）)]/gi, '')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
+      }
+
+      function mapsUrl(query) {
+        return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query || META.destination || '');
+      }
+
+      function liveForecastUrl() {
+        const safe = safeHref(META.liveForecastUrl);
+        if (safe) return safe;
+        const dest = (META.destination || META.title || '').trim();
+        return 'https://www.google.com/search?q=' + encodeURIComponent((dest ? dest + ' ' : '') + 'weather forecast');
+      }
+
+      function renderWeatherBanner() {
+        const disclaimer = (META.weatherDisclaimer || '').trim();
+        if (!disclaimer) return '';
+        const isLive = META.weatherMode === 'live';
+        const badgeText = isLive ? '🌤️ 即時預報' : '📅 歷年氣候參考';
+        const url = liveForecastUrl();
+        return `
+          <div class="weather-banner" role="note" aria-label="天氣預報提醒" style="padding:10px 12px;">
+            <div class="weather-banner-head" style="margin-bottom:4px;">
+              <span class="weather-banner-badge">${esc(badgeText)}</span>
+              ${url ? `<a style="font-size:12px;font-weight:800;color:inherit;text-decoration:underline;" href="${esc(url)}" target="_blank" rel="noopener noreferrer">🌤️ 查看最新預報 ↗</a>` : ''}
+            </div>
+            <p class="weather-banner-text" style="font-size:12.5px;">${esc(stripLeadEmoji(disclaimer))}</p>
+          </div>
+        `;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+      }
+
+      function copyText(text, customMsg) {
+        const msg = customMsg || META.copySuccessMsg || '✅ 已複製！';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+        } else {
+          fallbackCopy(text, msg);
+        }
+      }
+
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(msg);
+        } catch (e) {
+          showToast('請長按地址手動複製');
+        }
+        document.body.removeChild(ta);
+      }
+
+      let modalCopyVal = '';
+      function openModal(obj) {
+        document.getElementById('modal-tag').textContent = obj.tag || '💬 溝通卡';
+        document.getElementById('modal-local').textContent = obj.local || '';
+        document.getElementById('modal-zh').textContent = obj.zh || '';
+        document.getElementById('modal-en').textContent = obj.en || '';
+        modalCopyVal = obj.local || obj.zh || '';
+        document.getElementById('phrase-modal').classList.add('open');
+      }
+
+      function closeModal() {
+        document.getElementById('phrase-modal').classList.remove('open');
+      }
+
+      function openHomeCard() {
+        if (!HOTEL) return;
+        const cleanHotel = cleanDriverName(HOTEL.name || 'Hotel');
+        const hubCards = (SURVIVAL && SURVIVAL.inTripHub && Array.isArray(SURVIVAL.inTripHub.offlineBigCards))
+          ? SURVIVAL.inTripHub.offlineBigCards
+          : ((SURVIVAL && Array.isArray(SURVIVAL.offlineBigCards)) ? SURVIVAL.offlineBigCards : []);
+        const drvCard = hubCards.find(c => c && (c.id === 'driver_hotel' || /司機|回飯店/.test(c.tag || c.title || '')));
+        const rawLocal = (drvCard && (drvCard.local || drvCard.text || drvCard.localText))
+          || HOTEL.driverPromptLocal
+          || HOTEL.localAddress
+          || cleanHotel;
+        const cleanLocal = cleanDriverName(rawLocal) || cleanHotel;
+        const zhLine = (drvCard && (drvCard.zh || drvCard.meaning))
+          || HOTEL.driverPromptZh
+          || ('請載我回 ' + cleanHotel);
+        const addrHint = cleanDriverName(HOTEL.localAddress || HOTEL.englishAddress || HOTEL.driverPromptEn || '');
+        const enLine = (drvCard && (drvCard.en || drvCard.english)) || addrHint;
+        openModal({
+          tag: '🚕 給司機看 · ' + cleanHotel,
+          local: cleanLocal,
+          zh: zhLine,
+          en: enLine && !cleanLocal.includes(enLine) ? enLine : ''
+        });
+      }
+
+      function shareCurrentTrip() {
+        const shareTitle = META.title || '我的專屬旅遊 App';
+        const shareUrl = window.location.href;
+        if (navigator.share && typeof navigator.share === 'function') {
+          navigator.share({ title: shareTitle, text: `${shareTitle} — 行程、地圖與行前攻略`, url: shareUrl })
+            .catch(() => copyText(`${shareTitle}\n${shareUrl}`, '🔗 已複製行程連結，貼給旅伴就能直接打開！'));
+        } else {
+          copyText(`${shareTitle}\n${shareUrl}`, '🔗 已複製行程連結，貼給旅伴就能直接打開！');
+        }
+      }
+
+      // ========= NAVIGATION & CHROME (4-TAB OFFLINE TRAVEL OS) =========
+      const TABS = [
+        { id: 'itinerary', icon: '📅', label: '行程', sectionId: 'tab-itinerary' },
+        { id: 'places', icon: '📍', label: '探索訂位', sectionId: 'tab-places' },
+        { id: 'checkout', icon: '✅', label: '行前結帳', sectionId: 'tab-checkout' },
+        { id: 'hub', icon: '⚡', label: '旅途萬事通', sectionId: 'tab-hub' }
+      ];
+      // Preserve legacy custom tab ONLY on non-V3 legacy trips with <= 1 custom tab
+      if (!IS_V3_OS && CUSTOM_TABS.length === 1) {
+        const ct = CUSTOM_TABS[0];
+        TABS.splice(2, 0, { id: ct.id, icon: ct.icon || '✨', label: ct.label || ct.id, sectionId: 'tab-custom-' + ct.id, isCustom: true });
+      }
+
+      function buildChrome() {
+        document.documentElement.lang = state.lang || 'zh-TW';
+        document.getElementById('app-title').textContent = META.title || 'Trip Companion';
+        const ps = document.getElementById('place-search');
+        if (ps) ps.placeholder = t('searchPh');
+
+        // Top actions (4-language switcher + Share + Dark + Hotel)
+        const actions = document.getElementById('top-actions');
+        let actHtml = `<select class="pill-btn" id="app-lang-sel" aria-label="Language">
+          <option value="zh-TW"${state.lang === 'zh-TW' ? ' selected' : ''}>繁中</option>
+          <option value="en"${state.lang === 'en' ? ' selected' : ''}>EN</option>
+          <option value="ja"${state.lang === 'ja' ? ' selected' : ''}>日本語</option>
+          <option value="ko"${state.lang === 'ko' ? ' selected' : ''}>한국어</option>
+        </select>`;
+        actHtml += `<button class="pill-btn" type="button" data-action="share-trip">${esc(t('share'))}</button>`;
+        actHtml += `<button class="pill-btn" id="mode-toggle-btn" type="button" data-action="toggle-mode">${esc(t('dark'))}</button>`;
+        if (HOTEL && HOTEL.name) {
+          actHtml += `<button class="pill-btn home-btn" type="button" data-action="home-card">${esc(t('home'))}</button>`;
+        }
+        actions.innerHTML = actHtml;
+
+        const langSel = document.getElementById('app-lang-sel');
+        if (langSel) {
+          langSel.addEventListener('change', e => {
+            const nextL = e.target.value;
+            state.lang = VALID_LANGS.includes(nextL) ? nextL : 'zh-TW';
+            saveState();
+            buildChrome();
+            applyModeUI();
+            renderDayContent();
+            renderCheckoutTab();
+            renderHubTab();
+            switchTab(state.activeTab);
+          });
+        }
+
+        // Custom tab sections host
+        const host = document.getElementById('custom-tabs-host');
+        host.innerHTML = CUSTOM_TABS.map(ct => `<section id="tab-custom-${esc(ct.id)}" class="section-view"></section>`).join('');
+
+        // Bottom nav
+        const tabLabels = t('tabs') || {};
+        const nav = document.getElementById('bottom-nav');
+        nav.style.gridTemplateColumns = `repeat(${TABS.length}, 1fr)`;
+        nav.innerHTML = TABS.map(tab => `
+          <button class="nav-btn" id="nav-${esc(tab.id)}" type="button" data-action="switch-tab" data-tab="${esc(tab.id)}">
+            <span class="ico">${esc(tab.icon)}</span><span>${esc(tabLabels[tab.id] || tab.label)}</span>
+          </button>
+        `).join('');
+      }
+
+      function applyModeUI() {
+        document.body.classList.toggle('dark-mode', !!state.dark);
+        const btn = document.getElementById('mode-toggle-btn');
+        const sub = document.getElementById('mode-subtitle');
+        const metaTheme = document.getElementById('theme-color-meta');
+        const hasDarkTab = !!(META.darkTabId && CUSTOM_TABS.some(ct => ct.id === META.darkTabId));
+
+        const validHex = /^#[0-9a-fA-F]{6}$/.test(META.themeColor || '') ? META.themeColor : '#0F766E';
+        if (state.dark) {
+          if (btn) {
+            btn.classList.add('mode-dark');
+            btn.textContent = (!IS_V3_OS && hasDarkTab) ? '☀️ 切回陽光' : t('light');
+          }
+          sub.textContent = META.darkSubtitle || META.subtitle || '';
+          if (metaTheme) metaTheme.setAttribute('content', '#0B0E17');
+        } else {
+          if (btn) {
+            btn.classList.remove('mode-dark');
+            btn.textContent = (!IS_V3_OS && hasDarkTab) ? '🌙 深夜' : t('dark');
+          }
+          sub.textContent = META.subtitle || '';
+          if (metaTheme) metaTheme.setAttribute('content', validHex);
+        }
+      }
+
+      function switchTab(tabId) {
+        const valid = TABS.find(t => t.id === tabId) || TABS[0];
+        state.activeTab = valid.id;
+        saveState();
+        document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+        const sec = document.getElementById(valid.sectionId);
+        const navBtn = document.getElementById('nav-' + valid.id);
+        if (sec) sec.classList.add('active');
+        if (navBtn) navBtn.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function toggleMode() {
+        state.dark = !state.dark;
+        saveState();
+        applyModeUI();
+        if (!IS_V3_OS && META.darkTabId && CUSTOM_TABS.some(ct => ct.id === META.darkTabId)) {
+          if (state.dark) {
+            switchTab(META.darkTabId);
+            showToast('🌙 已切換至深夜模式');
+          } else {
+            switchTab('itinerary');
+            showToast('☀️ 已切換回陽光模式');
+          }
+        }
+      }
+
+      // ========= SHARED OPTION-LINK RENDERER =========
+      function renderOptionLinks(links) {
+        if (!links || !links.length) return '';
+        return '<div class="opt-links-wrap">' + links.map(opt => {
+          const p = opt.placeId ? PLACE_MAP[opt.placeId] : null;
+          const label = opt.label || (p ? p.name : '選項');
+          const addr = opt.addr || (p ? p.addr : '');
+          const mapQ = opt.mapQ || (p ? (p.mapQ || p.name) : label);
+          const bookUrl = safeHref(opt.bookUrl || (p ? p.bookUrl : ''));
+          const bookLabel = opt.bookLabel || (p ? p.bookLabel : '📅 訂位/詳情');
+          const copyIdx = addr ? regCopy(addr) : -1;
+          return `
+            <div class="opt-link-item">
+              <div class="opt-link-name"><span>📍 ${esc(label)}</span></div>
+              <div class="btn-row">
+                <a class="act-btn map" href="${esc(mapsUrl(mapQ))}" target="_blank" rel="noopener noreferrer">🗺️ 地圖</a>
+                ${bookUrl ? `<a class="act-btn book" href="${esc(bookUrl)}" target="_blank" rel="noopener noreferrer">${esc(bookLabel)}</a>` : ''}
+                ${copyIdx >= 0 ? `<button class="act-btn" type="button" data-action="copy" data-idx="${copyIdx}">📋 複製</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('') + '</div>';
+      }
+
+      // ========= SHARED 4-LINE TRANSPARENT PLACE TRUST CARD (COMPACT ACCORDION!) =========
+      function getTrustSummaryInfo(src) {
+        if (!src || typeof src !== 'object') return null;
+        const gRating = src.googleRating;
+        const gReviews = src.googleReviews;
+        const track = src.trustTrack || '';
+        const vGrade = src.verdictGrade || '';
+        const vBadge = (src.verdictBadge || '').trim();
+        const fallbackBadge = (src.trustBadge || (track === 'local_gem' ? '🏮 在地巷弄老店' : (track === 'verified_classic' ? '✅ 高可信口碑' : ''))).trim();
+        const displayBadge = vBadge || fallbackBadge;
+        const whyRec = stripLeadEmoji(src.whyRecommended || '');
+        const pros = stripLeadEmoji(src.prosHighlight || '');
+        const cons = stripLeadEmoji(src.honestCons || '');
+        const incident = stripLeadEmoji(src.incidentSummary || '');
+        const distAlert = stripLeadEmoji(src.distributionAlert || '');
+        const patterns = Array.isArray(src.recurringPatterns)
+          ? src.recurringPatterns.map(x => {
+              if (typeof x === 'string') return x;
+              if (!x || typeof x !== 'object') return '';
+              const lbl = x.labelZh || x.label || x.theme || x.name || '';
+              return lbl ? (x.count ? `${lbl}（${x.count}則）` : lbl) : '';
+            }).filter(Boolean)
+          : [];
+        if (!gRating && !displayBadge && !whyRec && !pros && !cons && !incident && !distAlert) return null;
+        let boxCls = '';
+        let pillCls = 'green';
+        if (vGrade === 'red_exclude' || displayBadge.includes('🔴')) { boxCls = 'danger'; pillCls = 'red'; }
+        else if (vGrade === 'yellow_caution' || displayBadge.includes('🟡')) { boxCls = 'caution'; pillCls = 'yellow'; }
+        else if (vGrade === 'green_local' || track === 'local_gem' || displayBadge.includes('巷弄') || displayBadge.includes('老店')) { boxCls = 'gem'; pillCls = 'local'; }
+        return { gRating, gReviews, displayBadge, whyRec, pros, cons, incident, distAlert, patterns, boxCls, pillCls };
+      }
+
+      function renderPlaceTrustCard(src, fallbackMapQ, collapsed) {
+        const info = getTrustSummaryInfo(src);
+        if (!info) return '';
+        const ratingPart = info.gRating
+          ? `⭐ ${esc(info.gRating)}${info.gReviews ? '（' + Number(info.gReviews).toLocaleString('zh-TW') + ' 則）' : ''}`
+          : '';
+        const reviewUrl = safeHref(src.mapsUrl) || mapsUrl(src.mapQ || fallbackMapQ || src.name || src.title || META.destination || '');
+        const hasDetails = !!(info.whyRec || info.pros || info.cons || info.incident || info.distAlert || info.patterns.length);
+        const detailBody = `
+          <div class="trust-box ${info.boxCls}" style="${collapsed ? 'margin-top:0;' : ''}">
+            ${(ratingPart || info.displayBadge) ? `
+              <div class="trust-head">
+                ${ratingPart ? `<span>${ratingPart}</span>` : ''}
+                ${info.displayBadge ? `<span class="trust-pill ${info.pillCls}">${esc(info.displayBadge)}</span>` : ''}
+              </div>
+            ` : ''}
+            ${info.distAlert ? `<div class="trust-alert">⚠️ ${esc(info.distAlert)}</div>` : ''}
+            ${info.whyRec ? `<div class="trust-line"><strong>🎯 推薦理由：</strong>${esc(info.whyRec)}</div>` : ''}
+            ${info.pros ? `<div class="trust-line"><strong>👍 好評亮點：</strong>${esc(info.pros)}</div>` : ''}
+            ${info.cons ? `<div class="trust-line cons"><strong>⚠️ 負評老實說：</strong>${esc(info.cons)}</div>` : ''}
+            ${info.patterns.length ? `<div class="trust-line"><strong>🔎 重複提及問題：</strong>${esc(info.patterns.join('、'))}</div>` : ''}
+            ${info.incident ? `<div class="trust-incident">📊 評論結構判讀：${esc(info.incident)}</div>` : ''}
+            <a class="trust-review-link" href="${esc(reviewUrl)}" target="_blank" rel="noopener noreferrer">🗺️ Google Maps 看原文評論 ↗</a>
+          </div>
+        `;
+        if (collapsed && hasDetails) {
+          return `
+            <details class="trust-acc">
+              <summary><span>📊 展開防雷評測（${ratingPart ? ratingPart + ' · ' : ''}好評／負評老實說）</span><span>▾</span></summary>
+              ${detailBody}
+            </details>
+          `;
+        }
+        return detailBody;
+      }
+
+      // ========= Q-VERSION INTERACTIVE ILLUSTRATED ROUTE MAP =========
+      let CURRENT_QMAP_STOPS = [];
+
+      function pickQEmoji(title, cat) {
+        const s = ((title || '') + ' ' + (cat || '')).toLowerCase();
+        if (/飯店|酒店|check-in|入住|退房|hotel|resort/.test(s)) return '🏠';
+        if (/機場|航班|班機|airport|flight|搭機/.test(s)) return '✈️';
+        if (/咖啡|甜點|早午餐|茶|cafe|coffee|bakery|boulangerie/.test(s)) return '☕';
+        if (/餐廳|午餐|晚餐|早餐|海鮮|拉麵|燒肉|小吃|牛排|food|dining|bistro|market|市集|麵|飯/.test(s)) return '🍜';
+        if (/博物館|美術館|宮|寺|神社|城|教堂|公園|塔|museum|temple|palace|gallery/.test(s)) return '🏛️';
+        if (/逛街|採買|超市|夜市|百貨|outlet|shop|mall/.test(s)) return '🛍️';
+        if (/safari|動物|草原|zoo/.test(s)) return '🦁';
+        if (/自駕|租車|公路|火車|地鐵|車|drive|train/.test(s)) return '🚗';
+        if (/酒吧|夜生活|bar|jazz|pub/.test(s)) return '🍸';
+        if (/沙灘|溫泉|按摩|spa|beach|onsen/.test(s)) return '🌊';
+        return '📍';
+      }
+
+      function buildDayRouteUrl(day, stops) {
+        // For A/B option days, ALWAYS build route dynamically from currently active stops so Plan B never drifts to Plan A!
+        const hasOptions = Array.isArray(day && day.options) && day.options.length > 0;
+        if (!hasOptions) {
+          const backendUrl = safeHref(day && day.googleMapsRouteUrl);
+          if (backendUrl) return backendUrl;
+        }
+        const pts = [];
+        const dest = (META.destination || '').trim();
+        stops.forEach(st => {
+          const q = (st.mapQ || st.name || '').trim();
+          if (!q) return;
+          const full = (dest && !q.toLowerCase().includes(dest.toLowerCase())) ? (q + ' ' + dest) : q;
+          if (!pts.includes(full)) pts.push(full);
+        });
+        if (pts.length < 2) return mapsUrl(pts[0] || dest);
+        return 'https://www.google.com/maps/dir/' + pts.slice(0, 8).map(x => encodeURIComponent(x)).join('/');
+      }
+
+      function renderDayQMap(d, items) {
+        const allItems = Array.isArray(items) ? items : [];
+        const stops = [];
+        const firstIt = allItems[0] || null;
+        const firstTitle = firstIt ? ((firstIt.title || firstIt.name || '') + ' ' + (firstIt.desc || '')) : '';
+        const isArrivalStart = /機場|抵達|搭機|航班|airport/i.test(firstTitle);
+
+        if (HOTEL && HOTEL.name && !isArrivalStart) {
+          stops.push({
+            stepLabel: '🏠',
+            emoji: '🏠',
+            time: '出發點',
+            name: cleanDriverName(HOTEL.name),
+            mapQ: HOTEL.mapQuery || cleanDriverName(HOTEL.name),
+            lat: typeof HOTEL.lat === 'number' && Number.isFinite(HOTEL.lat) ? HOTEL.lat : null,
+            lng: typeof HOTEL.lng === 'number' && Number.isFinite(HOTEL.lng) ? HOTEL.lng : null,
+            cardId: ''
+          });
+        }
+        allItems.slice(0, 6).forEach((it, idx) => {
+          if (!it || typeof it !== 'object') return;
+          const p = it.placeId ? PLACE_MAP[it.placeId] : null;
+          const name = (it.title || it.name || (p ? p.name : '') || '').trim();
+          if (!name) return;
+          const rawLat = typeof it.lat === 'number' ? it.lat : (p && typeof p.lat === 'number' ? p.lat : (p && p.gps && typeof p.gps.lat === 'number' ? p.gps.lat : null));
+          const rawLng = typeof it.lng === 'number' ? it.lng : (p && typeof p.lng === 'number' ? p.lng : (p && p.gps && typeof p.gps.lng === 'number' ? p.gps.lng : null));
+          const lat = typeof rawLat === 'number' && Number.isFinite(rawLat) ? rawLat : null;
+          const lng = typeof rawLng === 'number' && Number.isFinite(rawLng) ? rawLng : null;
+          stops.push({
+            stepLabel: String(idx + 1),
+            emoji: pickQEmoji(name, p ? p.cat : ''),
+            time: it.time || `第 ${idx + 1} 站`,
+            name,
+            mapQ: (it.mapQ || (p ? (p.mapQ || p.name) : name)).trim(),
+            lat,
+            lng,
+            cardId: 'day-item-' + idx
+          });
+        });
+
+        CURRENT_QMAP_STOPS = stops;
+        if (stops.length < 2) return '';
+
+        // Compute positions: real normalized lat/lng if >=2 stops have finite coords, else cute winding S-path
+        const coordStops = stops.filter(s => typeof s.lat === 'number' && typeof s.lng === 'number' && Number.isFinite(s.lat) && Number.isFinite(s.lng));
+        const useRealCoords = coordStops.length >= 2;
+        let pts = [];
+        if (useRealCoords) {
+          const lats = coordStops.map(s => s.lat);
+          const lngs = coordStops.map(s => s.lng);
+          const minLat = Math.min(...lats), maxLat = Math.max(...lats);
+          const minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
+          const spanLat = Math.max(0.004, maxLat - minLat);
+          const spanLng = Math.max(0.004, maxLng - minLng);
+          pts = stops.map((s, i) => {
+            if (typeof s.lat === 'number' && typeof s.lng === 'number' && Number.isFinite(s.lat) && Number.isFinite(s.lng)) {
+              const x = 48 + ((s.lng - minLng) / spanLng) * 264;
+              const y = 148 - ((s.lat - minLat) / spanLat) * 102;
+              return { x, y };
+            }
+            const t = stops.length > 1 ? i / (stops.length - 1) : 0.5;
+            return { x: 48 + t * 264, y: i % 2 === 0 ? 64 : 134 };
+          });
+          // Repulsion pass (including deterministic angle nudge for identical coords!)
+          for (let pass = 0; pass < 5; pass++) {
+            for (let i = 0; i < pts.length; i++) {
+              for (let j = i + 1; j < pts.length; j++) {
+                const dx = pts[j].x - pts[i].x;
+                const dy = pts[j].y - pts[i].y;
+                const rawDist = Math.hypot(dx, dy);
+                if (rawDist < 42) {
+                  let nx, ny;
+                  if (rawDist < 0.01) {
+                    const ang = (i + j + 1) * 1.1;
+                    nx = Math.cos(ang);
+                    ny = Math.sin(ang);
+                  } else {
+                    nx = dx / rawDist;
+                    ny = dy / rawDist;
+                  }
+                  const push = (42 - rawDist) / 2;
+                  pts[i].x = Math.max(46, Math.min(314, pts[i].x - nx * push));
+                  pts[i].y = Math.max(38, Math.min(154, pts[i].y - ny * push));
+                  pts[j].x = Math.max(46, Math.min(314, pts[j].x + nx * push));
+                  pts[j].y = Math.max(38, Math.min(154, pts[j].y + ny * push));
+                }
+              }
+            }
+          }
+        } else {
+          // Illustrated winding S-path
+          const n = stops.length;
+          pts = stops.map((_, i) => {
+            const t = n > 1 ? i / (n - 1) : 0.5;
+            const x = 48 + t * 264;
+            const wave = Math.sin(t * Math.PI * 1.65) * 40;
+            const y = 96 + (i % 2 === 0 ? -24 : 26) + wave * 0.45;
+            return { x: Math.round(x), y: Math.round(Math.max(42, Math.min(150, y))) };
+          });
+        }
+
+        const pathD = pts.map((pt, i) => (i === 0 ? `M ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}` : `L ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`)).join(' ');
+        const routeUrl = buildDayRouteUrl(d, stops);
+        const defaultIdx = stops.length > 1 && stops[0].stepLabel === '🏠' ? 1 : 0;
+        const overflowCount = Math.max(0, allItems.length - 6);
+
+        const pinsSvg = stops.map((st, i) => {
+          const pt = pts[i];
+          const maxChars = /[\u3000-\u9fff]/.test(st.name) ? 5 : 8;
+          const shortLbl = st.name.length > maxChars ? st.name.slice(0, maxChars) + '…' : st.name;
+          const units = Array.from(shortLbl).reduce((a, ch) => a + (/[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 1.05 : 0.62), 0);
+          const pillW = Math.min(92, Math.max(52, Math.round(units * 9.6 + 14)));
+          const pillX = -Math.round(pillW / 2);
+          const isHotel = st.stepLabel === '🏠';
+          const fill = isHotel ? '#D97706' : '#0F766E';
+          const isActive = i === defaultIdx;
+          return `
+            <g class="qpin ${isActive ? 'active' : ''}" data-action="select-qpin" data-qidx="${i}" transform="translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})">
+              <circle class="qpin-ring" r="20" />
+              <circle class="qpin-circle" r="16" fill="${fill}" stroke="#FFFFFF" stroke-width="2.5" />
+              <text x="0" y="5" text-anchor="middle" font-size="14">${esc(st.emoji)}</text>
+              ${!isHotel ? `<circle cx="13" cy="-12" r="7.5" fill="#1B1917" stroke="#FFF" stroke-width="1.5" /><text x="13" y="-8.5" text-anchor="middle" font-size="9" font-weight="800" fill="#FFF">${esc(st.stepLabel)}</text>` : ''}
+              <rect class="qmap-lbl-bg" x="${pillX}" y="19" width="${pillW}" height="16" rx="6" />
+              <text class="qmap-lbl-txt" x="0" y="30" text-anchor="middle" font-size="9" font-weight="800">${esc(shortLbl)}</text>
+            </g>
+          `;
+        }).join('');
+
+        return `
+          <div class="qmap-card">
+            <div class="qmap-head">
+              <h4 class="qmap-title">${esc(t('qmapTitle'))}</h4>
+              <span class="qmap-sub">${esc(useRealCoords ? t('qmapReal') : t('qmapPath'))}${overflowCount > 0 ? ` · +${overflowCount}` : ''}</span>
+            </div>
+            <div class="qmap-svg-wrap">
+              <svg class="qmap-svg" viewBox="0 0 360 195" role="img" aria-label="Illustrated Route Map">
+                <!-- Cute pastel map doodles -->
+                <path d="M 0 165 Q 90 142 180 168 T 360 156 L 360 195 L 0 195 Z" fill="rgba(14,165,233,0.12)" />
+                <ellipse cx="62" cy="24" rx="22" ry="9" fill="rgba(15,118,110,0.08)" />
+                <ellipse cx="295" cy="28" rx="26" ry="10" fill="rgba(217,119,6,0.09)" />
+                <g transform="translate(332, 24)" opacity="0.72">
+                  <circle class="qmap-compass-ring" r="11" fill="none" stroke-width="1.2" />
+                  <text class="qmap-compass-txt" x="0" y="3.5" text-anchor="middle" font-size="9" font-weight="900">N</text>
+                </g>
+                <!-- Dashed route path -->
+                <path class="qmap-route-path" d="${pathD}" fill="none" stroke-width="3" stroke-dasharray="6,5" stroke-linecap="round" opacity="0.78" />
+                ${pinsSvg}
+              </svg>
+            </div>
+            <div class="qmap-tip" id="qmap-tip">${renderQMapTipHtml(defaultIdx)}</div>
+            <a class="qmap-route-btn" href="${esc(routeUrl)}" target="_blank" rel="noopener noreferrer">${esc(t('qmapRoute'))}</a>
+            ${((VISA_INFO && VISA_INFO.destCountryCode === 'CN') || META.countryCode === 'CN' || META.badgeCode === 'CN' || /中國|上海|北京|成都|重慶|西安|廈門|廣州|深圳|杭州|西藏|拉薩|新疆|烏魯木齊|喀什|三亞|福州|昆明/i.test(META.destination || '')) ? '<div class="qmap-cn-note">💡 中國境內建議使用免翻牆 eSIM，或複製站名貼進「高德地圖 / Apple Maps」導航更精準</div>' : ''}
+          </div>
+        `;
+      }
+
+      function renderQMapTipHtml(idx) {
+        const st = CURRENT_QMAP_STOPS[idx] || CURRENT_QMAP_STOPS[0];
+        if (!st) return '';
+        const navUrl = mapsUrl(st.mapQ || st.name);
+        return `
+          <div class="qmap-tip-title">${esc(st.emoji)} ${esc(st.time)} · ${esc(st.name)}</div>
+          <div class="qmap-tip-acts">
+            <a class="qmap-tip-btn pri" href="${esc(navUrl)}" target="_blank" rel="noopener noreferrer">${esc(t('qmapNav'))}</a>
+            ${st.cardId ? `<button class="qmap-tip-btn" type="button" data-action="jump-card" data-target="${esc(st.cardId)}">${esc(t('qmapJump'))}</button>` : ''}
+          </div>
+        `;
+      }
+
+      // ========= TAB 1: ITINERARY =========
+      function renderDaySelector() {
+        const el = document.getElementById('day-selector');
+        if (!DAYS.length) {
+          el.innerHTML = '';
+          return;
+        }
+        el.innerHTML = DAYS.map((d, i) => `
+          <button class="day-chip ${i === state.dayIdx ? 'active' : ''}" type="button" data-action="select-day" data-idx="${i}">
+            ${d.fest ? `<span class="fest-dot">${esc(d.fest)}</span>` : ''}
+            <div class="d-date">${esc(d.date || ('Day ' + (i + 1)))}</div>
+            <div class="d-wk">${esc(d.wk || '')}</div>
+            <div class="d-ico">${esc(d.ico || '📅')}</div>
+          </button>
+        `).join('');
+        const activeChip = el.querySelector('.day-chip.active');
+        if (activeChip && typeof activeChip.scrollIntoView === 'function') {
+          try { activeChip.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch (e) {}
+        }
+      }
+
+      function renderDayContent() {
+        const host = document.getElementById('day-content');
+        if (!DAYS.length) {
+          host.innerHTML = renderWeatherBanner() + '<div class="card">尚未設定每日行程。</div>';
+          return;
+        }
+        const d = DAYS[state.dayIdx] || DAYS[0];
+        const dayDateLabel = esc(d.date || ('第 ' + (state.dayIdx + 1) + ' 天')) + (d.wk ? `（${esc(d.wk)}）` : '');
+        const dayTitle = (d.title || '').trim() || `Day ${state.dayIdx + 1} 精選行程`;
+        let html = `
+          <div class="card hero-card">
+            <div class="muted">${dayDateLabel}</div>
+            <div class="hero-title">${esc(dayTitle)}</div>
+            <div class="weather-row">
+              ${d.temp ? `<span class="w-badge">${esc(d.ico || '🌤️')} ${esc(d.temp)}</span>` : ''}
+              ${d.weather ? `<span class="w-badge">${esc(d.weather)}</span>` : ''}
+            </div>
+            ${d.tip ? `<div class="muted" style="margin-top:9px;line-height:1.45;">💡 ${esc(d.tip)}</div>` : ''}
+          </div>
+          ${renderWeatherBanner()}
+        `;
+
+        let items = Array.isArray(d.items) ? d.items : [];
+        if (Array.isArray(d.options) && d.options.length) {
+          const optIdx = Math.min(state.dayOpt[state.dayIdx] || 0, d.options.length - 1);
+          html += `<div class="seg-control">` + d.options.map((o, idx) => `
+            <button class="seg-btn ${idx === optIdx ? 'active' : ''}" type="button" data-action="select-day-opt" data-opt="${idx}">${esc(o.label || o.title || o.name || ('版本 ' + (idx + 1)))}</button>
+          `).join('') + `</div>`;
+          const optItems = (d.options[optIdx] || d.options[0]).items;
+          items = Array.isArray(optItems) && optItems.length ? optItems : items;
+        }
+
+        // Q-Version Interactive Route Map for this day
+        html += renderDayQMap(d, items);
+
+        const renderedItems = items.map((it, idx) => {
+          if (!it || typeof it !== 'object') return '';
+          const p = it.placeId ? PLACE_MAP[it.placeId] : null;
+          const rawTitle = (it.title || it.name || (p ? p.name : '') || '').trim();
+          const rawDesc = (it.desc || it.note || it.description || (p ? (p.note || p.mustTry || '') : '') || '').trim();
+          const addr = (it.addr || (p ? p.addr : '') || '').trim();
+          const mapQ = (it.mapQ || (p ? (p.mapQ || p.name) : '') || '').trim();
+          const bookUrl = safeHref(it.bookUrl || (p ? p.bookUrl : ''));
+          const bookLabel = (it.bookLabel || (p ? p.bookLabel : '') || '📅 訂位/訂票').trim();
+          const hasMulti = Array.isArray(it.optionsLinks) && it.optionsLinks.length > 0;
+          if (!rawTitle && !rawDesc && !addr && !hasMulti) return '';
+          const title = rawTitle || (it.badge ? it.badge.trim() : '行程亮點');
+          const copyIdx = addr ? regCopy(addr) : -1;
+
+          const trustSrc = p ? Object.assign({}, p, it) : it;
+          const trustHtml = renderPlaceTrustCard(trustSrc, mapQ || title, true);
+
+          return `
+            <div class="card" id="day-item-${idx}">
+              <div class="card-head">
+                <div>
+                  ${it.time ? `<span class="card-time">🕒 ${esc(it.time)}</span>` : ''}
+                  <h3 class="card-title">${esc(title)}</h3>
+                </div>
+                ${it.badge ? `<span class="badge fest">${esc(it.badge)}</span>` : ''}
+              </div>
+              ${it.groupTag ? `<div class="badges" style="margin-top:5px;"><span class="badge saved">${esc(it.groupTag)}</span></div>` : ''}
+              ${rawDesc ? `<p class="card-desc">${esc(rawDesc)}</p>` : ''}
+              ${trustHtml}
+              ${addr && !hasMulti ? `<div class="card-addr">📍 ${esc(addr)}</div>` : ''}
+              ${hasMulti ? renderOptionLinks(it.optionsLinks) : (mapQ || bookUrl || copyIdx >= 0 ? `
+                <div class="btn-row">
+                  ${mapQ ? `<a class="act-btn map" href="${esc(mapsUrl(mapQ))}" target="_blank" rel="noopener noreferrer">🗺️ Google Maps</a>` : ''}
+                  ${bookUrl ? `<a class="act-btn book" href="${esc(bookUrl)}" target="_blank" rel="noopener noreferrer">${esc(bookLabel)}</a>` : ''}
+                  ${copyIdx >= 0 ? `<button class="act-btn" type="button" data-action="copy" data-idx="${copyIdx}">📋 複製地址</button>` : ''}
+                </div>
+              ` : '')}
+            </div>
+          `;
+        }).filter(Boolean).join('');
+
+        html += renderedItems || '<div class="card"><h3 class="card-title">彈性自由探索時段</h3><p class="card-desc">今天保留彈性步調，可切換至「探索訂位」挑選想吃的在地美食或景點。</p></div>';
+
+        host.innerHTML = html;
+      }
+
+      // ========= TAB 2: PLACES =========
+      function buildPlaceFilters() {
+        const filters = [{ id: 'all', label: '全部' }];
+        if (PLACES.some(p => p.p0)) filters.push({ id: 'p0', label: '🚨 必先訂位' });
+        if (PLACES.some(p => p.verdictGrade === 'green_comfort' || (!p.verdictGrade && p.trustTrack === 'verified_classic'))) {
+          filters.push({ id: 'green_comfort', label: '🟢 舒適安全牌' });
+        }
+        if (PLACES.some(p => p.verdictGrade === 'green_local' || p.trustTrack === 'local_gem')) {
+          filters.push({ id: 'green_local', label: '🏮 在地巷弄派' });
+        }
+        if (PLACES.some(p => p.verdictGrade === 'yellow_caution')) {
+          filters.push({ id: 'yellow_caution', label: '🟡 觀光風險提醒' });
+        }
+        if (PLACES.some(p => p.saved)) filters.push({ id: 'saved', label: '⭐ 已存清單' });
+        CATEGORIES.forEach(c => filters.push({ id: c.id, label: c.label }));
+        return filters;
+      }
+
+      function renderPlaceFilters() {
+        const filters = buildPlaceFilters();
+        document.getElementById('place-filters').innerHTML = filters.map(c => `
+          <button class="filter-chip ${state.placeCat === c.id ? 'active' : ''}" type="button" data-action="select-cat" data-cat="${esc(c.id)}">${esc(c.label)}</button>
+        `).join('');
+      }
+
+      function renderPlaces() {
+        const q = (document.getElementById('place-search').value || '').trim().toLowerCase();
+        const validPlaces = PLACES.filter(p => p && typeof p === 'object' && ((p.name || '').trim() || (p.id || '').trim()));
+        const filtered = validPlaces.filter(p => {
+          if (state.placeCat === 'p0' && !p.p0) return false;
+          if (state.placeCat === 'saved' && !p.saved) return false;
+          if (state.placeCat === 'green_comfort' && !(p.verdictGrade === 'green_comfort' || (!p.verdictGrade && p.trustTrack === 'verified_classic'))) return false;
+          if (state.placeCat === 'green_local' && !(p.verdictGrade === 'green_local' || p.trustTrack === 'local_gem')) return false;
+          if (state.placeCat === 'yellow_caution' && p.verdictGrade !== 'yellow_caution') return false;
+          if (!['all', 'p0', 'saved', 'green_comfort', 'green_local', 'yellow_caution'].includes(state.placeCat) && p.cat !== state.placeCat) return false;
+          if (q) {
+            const hay = [p.name, p.tag, p.note, p.addr, p.mustTry, p.price, p.whyRecommended, p.prosHighlight, p.honestCons, p.verdictBadge, p.incidentSummary, p.distributionAlert].filter(Boolean).join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('places-count').textContent = `顯示 ${filtered.length} / ${validPlaces.length} 個地點`;
+        if (!filtered.length) {
+          document.getElementById('places-list').innerHTML = '<div class="card">找不到符合條件的地點，換個關鍵字試試！</div>';
+          return;
+        }
+
+        document.getElementById('places-list').innerHTML = filtered.map(p => {
+          const isBooked = !!state.booked[p.id];
+          const placeName = (p.name || p.id || '精選地點').trim();
+          const copyIdx = regCopy(p.addr || placeName);
+          const mapQ = p.mapQ || placeName;
+          const bookHref = safeHref(p.bookUrl);
+          const tInfo = getTrustSummaryInfo(p);
+          const ratingLabel = p.googleRating
+            ? `⭐ ${p.googleRating}${p.googleReviews ? ' (' + Number(p.googleReviews).toLocaleString('zh-TW') + ')' : ''}`
+            : (p.rating || '');
+          const summaryBits = [p.mustTry ? '🍴 ' + p.mustTry : '', p.price ? '💰 ' + p.price : ''].filter(Boolean).join(' ｜ ');
+          const reviewUrl = safeHref(p.mapsUrl) || mapsUrl(mapQ);
+          const hasExtraDetails = !!(tInfo || p.note || p.addr);
+          return `
+            <div class="card">
+              <div class="card-head wrap-head">
+                <h3 class="card-title" style="flex:1 1 180px;">${esc(placeName)}</h3>
+                ${ratingLabel ? `<span class="badge">${esc(ratingLabel)}</span>` : ''}
+              </div>
+              <div class="badges">
+                ${tInfo && tInfo.displayBadge ? `<span class="trust-pill ${tInfo.pillCls}">${esc(tInfo.displayBadge)}</span>` : ''}
+                ${p.p0 ? '<span class="badge p0">🚨 必先訂位</span>' : ''}
+                ${p.saved ? '<span class="badge saved">⭐ 已存</span>' : ''}
+                ${p.tag ? `<span class="badge">${esc(p.tag)}</span>` : ''}
+                ${p.hours ? `<span class="badge">🕒 ${esc(p.hours)}</span>` : ''}
+                ${p.warn ? `<span class="badge warn">${esc(p.warn)}</span>` : ''}
+              </div>
+              ${summaryBits ? `<div class="price-box" style="margin-top:6px;padding:6px 9px;">${esc(summaryBits)}</div>` : ''}
+              <div class="btn-row" style="margin-top:9px;">
+                <a class="act-btn map" href="${esc(mapsUrl(mapQ))}" target="_blank" rel="noopener noreferrer">🗺️ Google Maps</a>
+                ${bookHref ? `<a class="act-btn book" href="${esc(bookHref)}" target="_blank" rel="noopener noreferrer">${esc(p.bookLabel || '📅 訂位')}</a>` : ''}
+                ${bookHref ? `<button class="act-btn ${isBooked ? 'booked-on' : ''}" type="button" data-action="toggle-booked" data-id="${esc(p.id)}">${isBooked ? '✓ 已訂' : '☐ 已訂'}</button>` : ''}
+                <button class="act-btn" type="button" data-action="copy" data-idx="${copyIdx}">📋 複製</button>
+              </div>
+              ${hasExtraDetails ? `
+                <details class="trust-acc">
+                  <summary><span>📊 展開防雷評測與地址詳情</span><span>▾</span></summary>
+                  ${p.note ? `<p class="card-desc" style="margin:0 0 6px;">${esc(p.note)}</p>` : ''}
+                  ${renderPlaceTrustCard(p, mapQ, false)}
+                  ${p.addr ? `<div class="card-addr">📍 ${esc(p.addr)}</div>` : ''}
+                  ${!tInfo ? `<a class="trust-review-link" href="${esc(reviewUrl)}" target="_blank" rel="noopener noreferrer">🗺️ Google Maps 看原文評論 ↗</a>` : ''}
+                </details>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ========= DYNAMIC CUSTOM TABS (0-2) =========
+      function renderGenericCard(item) {
+        if (!item || typeof item !== 'object') return '';
+        const name = (item.name || item.title || '').trim();
+        const desc = (item.desc || item.note || item.description || '').trim();
+        if (!name && !desc && !item.addr) return '';
+        const copyIdx = item.addr ? regCopy(item.addr) : -1;
+        const mapQ = item.mapQ || name || item.addr || META.destination || '';
+        const bookHref = safeHref(item.bookUrl);
+        return `
+          <div class="card">
+            <h3 class="card-title">${esc(name || '精選推薦')}</h3>
+            <div class="badges">
+              ${item.tag ? `<span class="badge fest">${esc(item.tag)}</span>` : ''}
+              ${item.hours ? `<span class="badge">🕒 ${esc(item.hours)}</span>` : ''}
+            </div>
+            ${item.price ? `<div class="price-box">${esc(item.price)}</div>` : ''}
+            ${desc ? `<p class="card-desc">${esc(desc)}</p>` : ''}
+            ${item.addr ? `<div class="card-addr">📍 ${esc(item.addr)}</div>` : ''}
+            <div class="btn-row">
+              ${mapQ ? `<a class="act-btn map" href="${esc(mapsUrl(mapQ))}" target="_blank" rel="noopener noreferrer">🗺️ Google Maps</a>` : ''}
+              ${bookHref ? `<a class="act-btn book" href="${esc(bookHref)}" target="_blank" rel="noopener noreferrer">${esc(item.bookLabel || '🌐 官網/預約')}</a>` : ''}
+              ${copyIdx >= 0 ? `<button class="act-btn" type="button" data-action="copy" data-idx="${copyIdx}">📋 複製</button>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPhraseList(phrases) {
+        return phrases.filter(p => p && typeof p === 'object').map(p => {
+          const tag = p.tag || p.title || '💬 溝通卡';
+          const zh = p.zh || p.meaning || '';
+          const local = p.local || p.text || p.localText || '';
+          const en = p.en || p.english || '';
+          const mIdx = regModal({ tag, local, zh, en });
+          return `
+            <div class="phrase-card" data-action="open-modal" data-idx="${mIdx}">
+              <div class="phrase-zh">${esc(tag)}${zh ? ' · ' + esc(zh) : ''}</div>
+              <div class="phrase-local">${esc(local || zh)}</div>
+              ${en ? `<div class="phrase-en">${esc(en)}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderCustomTab(ct) {
+        const el = document.getElementById('tab-custom-' + ct.id);
+        if (!el) return;
+        const hero = ct.hero || {};
+        let html = `
+          <div class="card hero-card">
+            ${hero.badge ? `<div class="w-badge" style="display:inline-block;margin-bottom:6px;">${esc(hero.badge)}</div>` : ''}
+            <div class="hero-title">${esc(hero.title || ct.label)}</div>
+            ${hero.subtitle ? `<div class="muted">${esc(hero.subtitle)}</div>` : ''}
+          </div>
+        `;
+
+        if (Array.isArray(ct.subTabs) && ct.subTabs.length) {
+          const curSubId = state.customSub[ct.id] || ct.subTabs[0].id;
+          const activeSub = ct.subTabs.find(s => s.id === curSubId) || ct.subTabs[0];
+          html += `<div class="seg-control">` + ct.subTabs.map(s => `
+            <button class="seg-btn ${s.id === activeSub.id ? 'active' : ''}" type="button" data-action="select-custom-sub" data-tab="${esc(ct.id)}" data-sub="${esc(s.id)}">${esc(s.label)}</button>
+          `).join('') + `</div>`;
+
+          if (Array.isArray(activeSub.callouts)) {
+            html += activeSub.callouts.map(c => `
+              <div class="safety-box">
+                <strong>${esc(c.title)}</strong>
+                <ul>${(c.bullets || []).map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+              </div>
+            `).join('');
+          }
+          if (Array.isArray(activeSub.cards)) {
+            html += activeSub.cards.map(renderGenericCard).join('');
+          }
+          if (activeSub.showHomeCard && HOTEL) {
+            html += `
+              <div class="card">
+                <h3 class="card-title">🏠 一鍵安全回飯店</h3>
+                <p class="card-desc">隨時點擊即可打開全螢幕大字卡給司機看，直接安全返回 ${esc(HOTEL.name)}。</p>
+                <div class="btn-row">
+                  <button class="act-btn map" type="button" data-action="home-card">🚕 給司機看回飯店卡</button>
+                  <a class="act-btn" href="${esc(mapsUrl(HOTEL.mapQuery || HOTEL.name))}" target="_blank" rel="noopener noreferrer">🗺️ 開地圖回飯店</a>
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        if (Array.isArray(ct.sections) && ct.sections.length) {
+          html += ct.sections.map(sec => `
+            <div class="sec-h">${esc(sec.heading)}</div>
+            ${(sec.cards || []).map(renderGenericCard).join('')}
+          `).join('');
+        }
+
+        if (Array.isArray(ct.phrases) && ct.phrases.length) {
+          html += `
+            <div class="sec-h">${esc(ct.phrasesHeading || '💬 實用地圖＆溝通卡（點擊放大）')}</div>
+            ${renderPhraseList(ct.phrases)}
+          `;
+        }
+
+        el.innerHTML = html;
+      }
+
+      // ========= TAB 3: CHECKOUT COCKPIT (行前結帳) =========
+      function renderCheckoutProgress() {
+        const box = document.getElementById('checkout-actions-box');
+        let doneCount = 0;
+        CHECKOUT_ACTIONS.forEach(a => { if (state.checkoutDone[a.id]) doneCount++; });
+        const total = CHECKOUT_ACTIONS.length;
+        const pct = total ? Math.round((doneCount / total) * 100) : 0;
+        const progBadge = document.getElementById('co-progress-badge');
+        const stageBadge = document.getElementById('co-stage-badge');
+        const progFill = document.getElementById('co-progress-fill');
+        if (progBadge) progBadge.textContent = `已完成 ${doneCount} / ${total} 項`;
+        if (stageBadge) stageBadge.textContent = total ? `已完成 ${doneCount}/${total} 項` : '檢視詳情';
+        if (progFill) progFill.style.width = `${pct}%`;
+        if (!box || !total) return;
+
+        const phases = ['D-30', 'D-14', 'D-7', 'D-1'];
+        const phaseLabels = {
+          'D-30': 'D-30 · 出發前 1 個月（機票／飯店／簽證搶位）',
+          'D-14': 'D-14 · 出發前 2 週（保險／熱門門票／交通）',
+          'D-7': 'D-7 · 出發前 1 週（eSIM／App 綁卡／確認信）',
+          'D-1': 'D-1 · 出發前 1 天（報到／換匯／離線備份）'
+        };
+
+        const grouped = {};
+        CHECKOUT_ACTIONS.forEach(a => {
+          const ph = a.phase || 'D-7';
+          if (!grouped[ph]) grouped[ph] = [];
+          grouped[ph].push(a);
+        });
+        const orderedPhases = phases.filter(p => grouped[p] && grouped[p].length)
+          .concat(Object.keys(grouped).filter(p => !phases.includes(p)));
+
+        box.innerHTML = orderedPhases.map(ph => `
+          <div class="phase-h">${esc(phaseLabels[ph] || ph)}</div>
+          ${grouped[ph].map(a => {
+            const isDone = !!state.checkoutDone[a.id];
+            const bType = a.buyOrSkip || 'recommended';
+            const bLabel = bType === 'must' ? '🚨 必辦' : (bType === 'skip_local' ? '💡 現場更省' : '✨ 推薦先買');
+            const bClass = bType === 'must' ? 'p0' : (bType === 'skip_local' ? 'ok' : 'saved');
+            const actHref = safeHref(a.url);
+            return `
+              <div class="co-item ${isDone ? 'done' : ''}">
+                <button class="co-check-btn" type="button" data-action="toggle-checkout" data-id="${esc(a.id)}" aria-label="切換完成狀態">${isDone ? '✓' : ''}</button>
+                <div class="co-body">
+                  <div class="co-title">${esc(a.title || a.category || '行前項目')} <span class="badge ${bClass}" style="margin-left:4px;">${bLabel}</span></div>
+                  ${a.why ? `<div class="co-why">${esc(stripLeadEmoji(a.why))}</div>` : ''}
+                  ${actHref ? `<a class="co-act ${bType === 'skip_local' ? 'skip' : ''}" href="${esc(actHref)}" target="_blank" rel="noopener noreferrer">${esc(a.actionLabel || '🔗 前往處理')} ↗</a>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        `).join('');
+      }
+
+      function renderVisaCard(v) {
+        if (!v || typeof v !== 'object') return '';
+        const statusCls = (v.status === 'visa_free' || v.status === 'mtp_ready') ? 'ok' : 'p0';
+        const scamClean = stripLeadEmoji(v.antiScamWarning || '');
+        const permitClean = stripLeadEmoji(v.extraPermitAlert || '');
+        const officialHref = safeHref(v.officialUrl);
+        const entryHref = safeHref(v.entryFormUrl);
+        return `
+          <div class="card">
+            <div class="card-head wrap-head">
+              <div style="flex:1 1 200px;min-width:0;">
+                <span class="card-time">🛂 簽證與入境官方規範</span>
+                <h3 class="card-title">${esc(v.destCountryZh || META.destination || '目的地')} 入境須知（${esc(v.passport || META.market || 'TW')} 護照）</h3>
+              </div>
+              ${v.statusBadge ? `<span class="badge ${statusCls}">${esc(v.statusBadge)}</span>` : ''}
+            </div>
+            <div class="badges">
+              ${v.maxStayDays ? `<span class="badge">停留上限 ${esc(v.maxStayDays)} 天</span>` : ''}
+              ${v.applyLeadDays ? `<span class="badge fest">⏰ 建議提前 ${esc(v.applyLeadDays)} 天辦理</span>` : ''}
+              ${v.passportValidityNote ? `<span class="badge">${esc(v.passportValidityNote)}</span>` : ''}
+            </div>
+            ${permitClean ? `<div class="permit-callout">🏔️ 特別通行證提醒：${esc(permitClean)}</div>` : ''}
+            ${scamClean ? `<div class="warn-callout">⚠️ ${esc(scamClean)}</div>` : ''}
+            ${(officialHref || entryHref) ? `
+              <div class="btn-row">
+                ${officialHref ? `<a class="act-btn map" href="${esc(officialHref)}" target="_blank" rel="noopener noreferrer">🏛️ 官方簽證／入境網站</a>` : ''}
+                ${entryHref ? `<a class="act-btn book" href="${esc(entryHref)}" target="_blank" rel="noopener noreferrer">📝 ${esc(v.entryFormName || '電子入境卡')}</a>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      function renderFinanceCards(fin) {
+        if (!fin || typeof fin !== 'object') return '';
+        const cs = fin.cardSplit || null;
+        const lg = fin.loungeGuide || null;
+        const tr = fin.airportTransfer || null;
+        const ins = fin.insuranceGap || null;
+        if (!cs && !lg && !tr && !ins) return '';
+        const isTwMkt = !META.market || META.market === 'TW';
+        const fxTitleSuffix = cs && cs.fxFeeNote
+          ? `（${esc(cs.fxFeeNote)}）`
+          : (isTwMkt ? '（已扣海外 1.5% 手續費）' : '（已考量海外交易手續費）');
+        let html = '<div class="card"><h3 class="card-title">💳 刷卡／貴賓室／機場接送／保險缺口全攻略</h3>';
+        if (cs) {
+          const netNote = stripLeadEmoji(cs.netCashbackNote || '');
+          const allyTip = stripLeadEmoji(cs.allianceTip || '');
+          const verifyNote = stripLeadEmoji(cs.verifyDisclaimer || '');
+          html += `
+            <div class="fin-sub-card">
+              <div class="fin-sub-title">💳 刷卡分流配置${fxTitleSuffix}</div>
+              ${cs.flightAndHotelCard ? `<div class="fin-sub-line"><strong>機酒大額：</strong>${esc(typeof cs.flightAndHotelCard === 'string' ? cs.flightAndHotelCard : (cs.flightAndHotelCard.name || ''))}</div>` : ''}
+              ${cs.localSpendCard ? `<div class="fin-sub-line"><strong>當地消費：</strong>${esc(typeof cs.localSpendCard === 'string' ? cs.localSpendCard : (cs.localSpendCard.name || ''))}</div>` : ''}
+              ${netNote ? `<div class="fin-sub-line">💰 ${esc(netNote)}</div>` : ''}
+              ${allyTip ? `<div class="fin-sub-line">✈️ ${esc(allyTip)}</div>` : ''}
+              ${verifyNote ? `<div class="fin-sub-line" style="font-size:11px;opacity:0.8;">ℹ️ ${esc(verifyNote)}</div>` : ''}
+            </div>
+          `;
+        }
+        if (lg) {
+          const cards = Array.isArray(lg.eligibleCards)
+            ? lg.eligibleCards.map(c => typeof c === 'string' ? c : (c && (c.name || c.title) ? (c.name || c.title) : '')).filter(Boolean).join('、')
+            : (typeof lg.eligibleCards === 'string' ? lg.eligibleCards : '');
+          const thrNote = stripLeadEmoji(lg.thresholdNote || '');
+          const verdict = stripLeadEmoji(lg.honestVerdict || '');
+          html += `
+            <div class="fin-sub-card">
+              <div class="fin-sub-title">🥂 機場貴賓室實話建議</div>
+              ${cards ? `<div class="fin-sub-line"><strong>適用卡別：</strong>${esc(cards)}</div>` : ''}
+              ${thrNote ? `<div class="fin-sub-line">📋 ${esc(thrNote)}</div>` : ''}
+              ${verdict ? `<div class="fin-sub-line">💡 ${esc(verdict)}</div>` : ''}
+            </div>
+          `;
+        }
+        if (tr) {
+          const opts = Array.isArray(tr.options) ? tr.options : [];
+          const pAdv = stripLeadEmoji(tr.partyAdvice || '');
+          html += `
+            <div class="fin-sub-card">
+              <div class="fin-sub-title">🚐 機場接送省錢 vs 體力比對</div>
+              ${pAdv ? `<div class="fin-sub-line">👥 ${esc(pAdv)}</div>` : ''}
+              ${opts.map(o => `<div class="fin-sub-line">${o.recommended ? '⭐ ' : '• '}<strong>${esc(o.method)}</strong>${o.estCostText ? '（' + esc(o.estCostText) + '）' : ''}${o.comfort ? ' · ' + esc(o.comfort) : ''}</div>`).join('')}
+            </div>
+          `;
+        }
+        if (ins) {
+          const spots = Array.isArray(ins.creditCardBlindspots) ? ins.creditCardBlindspots : [];
+          const links = (Array.isArray(ins.directLinks) ? ins.directLinks : []).filter(l => l && safeHref(l.url || l.bookUrl));
+          const riskNote = stripLeadEmoji(ins.specialRiskNote || '');
+          html += `
+            <div class="fin-sub-card">
+              <div class="fin-sub-title">🛡️ 保險缺口警示（別以為刷卡送的就夠！）</div>
+              ${spots.length ? `<ul style="margin:4px 0 6px;padding-left:18px;font-size:12px;color:var(--text-muted);">${spots.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+              ${ins.recommendedMedicalCoverage ? `<div class="fin-sub-line"><strong>建議保額：</strong>${esc(ins.recommendedMedicalCoverage)}</div>` : ''}
+              ${riskNote ? `<div class="warn-callout" style="margin-top:6px;">⚠️ ${esc(riskNote)}</div>` : ''}
+              ${links.length ? `<div class="btn-row" style="margin-top:8px;">${links.map(l => `<a class="act-btn book" href="${esc(safeHref(l.url || l.bookUrl))}" target="_blank" rel="noopener noreferrer">${esc(l.label || l.name || '🛡️ 查看方案')}</a>`).join('')}</div>` : ''}
+            </div>
+          `;
+        }
+        html += '</div>';
+        return html;
+      }
+
+      function fmtHomeMoney(twdVal, displayStr) {
+        if (typeof displayStr === 'string' && displayStr.trim()) return displayStr.trim();
+        const n = Number(twdVal);
+        if (!isFinite(n) || n <= 0) return '';
+        const code = ((CURRENCY && CURRENCY.homeCode) || (FINANCE_PACK && FINANCE_PACK.currency) || 'TWD').toUpperCase();
+        const fx = Number((CURRENCY && CURRENCY.homeFxToTwd) || (META && META.homeFxToTwd) || 0);
+        if (code !== 'TWD' && isFinite(fx) && fx > 0) {
+          const symMap = { TWD: 'NT$', JPY: '¥', USD: 'US$', SGD: 'S$', HKD: 'HK$', EUR: '€', GBP: '£', KRW: '₩', AUD: 'A$', CAD: 'C$' };
+          const sym = symMap[code] || (code + ' ');
+          return sym + Math.round(n / fx).toLocaleString('en-US');
+        }
+        // Fallback when raw value is unconverted TWD: ALWAYS prefix NT$ (never US$/S$ on raw TWD!)
+        return 'NT$' + Math.round(n).toLocaleString('zh-TW');
+      }
+
+      function renderRecommendedFlightsCard() {
+        if (!REC_FLIGHTS.length) return '';
+        return `
+          <div class="card">
+            <span class="card-time">✈️ 自動為這趟比價洗選</span>
+            <h3 class="card-title">為這趟精選的 Top ${REC_FLIGHTS.length} 推薦航班</h3>
+            ${REC_FLIGHTS.map((f, idx) => {
+              const name = f.airlineZh || f.airline || '推薦航班';
+              const pReal = fmtHomeMoney(f.estRealTotalTwd || f.priceTwd, f.priceDisplay);
+              const times = (f.departTime || f.arriveTime) ? `${f.departTime || ''} ➔ ${f.arriveTime || ''}` : '';
+              const showAlliance = !!(f.allianceZh && f.alliance !== 'none' && !/(無聯盟|獨立)/.test(f.allianceZh));
+              const whyClean = stripLeadEmoji(f.why || '');
+              const bookHref = safeHref(f.bookingUrl);
+              return `
+                <div class="rec-item">
+                  <div class="badges" style="margin-top:0;margin-bottom:5px;">
+                    ${f.slotLabel ? `<span class="badge saved">${esc(f.slotLabel)}</span>` : `<span class="badge saved">推薦 #${idx + 1}</span>`}
+                    ${showAlliance ? `<span class="badge">🌟 ${esc(f.allianceZh)}</span>` : ''}
+                    ${f.timeQualityLabel ? `<span class="badge fest">${esc(f.timeQualityLabel)}</span>` : ''}
+                  </div>
+                  <div class="rec-top">
+                    <div class="rec-title">${esc(name)}${f.flightNumbers ? ' (' + esc(f.flightNumbers) + ')' : ''}</div>
+                    ${pReal ? `<div class="rec-price">${esc(pReal)}</div>` : ''}
+                  </div>
+                  ${times ? `<div class="rec-meta">🕒 ${esc(times)}${f.estRealTotalTwd && f.priceTwd && f.estRealTotalTwd > f.priceTwd ? ' · 含20kg行李真實總價' : ''}</div>` : ''}
+                  ${whyClean ? `<div class="rec-meta">💡 ${esc(whyClean)}</div>` : ''}
+                  ${bookHref ? `<div class="btn-row" style="margin-top:8px;"><a class="act-btn map" href="${esc(bookHref)}" target="_blank" rel="noopener noreferrer">🔗 查看這班即時票價 ↗</a></div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderRecommendedHotelsCard() {
+        if (!REC_HOTELS.length) return '';
+        return `
+          <div class="card">
+            <span class="card-time">🏨 防青旅／防刷分精選</span>
+            <h3 class="card-title">為這趟精選的 Top ${REC_HOTELS.length} 推薦住宿（已濾除青旅／刷分店）</h3>
+            ${REC_HOTELS.map((h, idx) => {
+              const perNight = fmtHomeMoney(h.ratePerNightTwd, h.ratePerNightDisplay);
+              const total = fmtHomeMoney(h.totalRateTwd, h.totalRateDisplay);
+              const lc = h.loyaltyChain || null;
+              const whyClean = stripLeadEmoji(h.whyPicked || '');
+              const ghUrl = safeHref(h.googleHotelsUrl);
+              const bkUrl = safeHref(h.bookingSearchUrl);
+              const tcUrl = safeHref(h.tripcomSearchUrl);
+              const offUrl = safeHref(h.officialUrl);
+              return `
+                <div class="rec-item">
+                  <div class="badges" style="margin-top:0;margin-bottom:5px;">
+                    ${h.slotLabel ? `<span class="badge saved">${esc(h.slotLabel)}</span>` : `<span class="badge saved">精選 #${idx + 1}</span>`}
+                    ${h.starClass ? `<span class="badge">${esc(h.starClass)}⭐ 飯店</span>` : ''}
+                    ${h.rating ? `<span class="badge fest">⭐ ${esc(h.rating)}${h.reviews ? ' (' + Number(h.reviews).toLocaleString('zh-TW') + '則)' : ''}</span>` : ''}
+                  </div>
+                  <div class="rec-top">
+                    <div class="rec-title">${esc(h.name || '精選飯店')}</div>
+                    ${perNight ? `<div class="rec-price">${esc(perNight)}/晚</div>` : ''}
+                  </div>
+                  ${total ? `<div class="rec-meta">總價參考約 ${esc(total)}</div>` : ''}
+                  ${whyClean ? `<div class="rec-meta">💡 ${esc(whyClean)}</div>` : ''}
+                  ${lc ? `<div class="rec-meta" style="color:var(--primary);font-weight:700;">🏅 連鎖會員提醒（${esc(lc.chain || lc)}）：${esc(lc.memberTip || '建議登入會員看官網價')}</div>` : ''}
+                  <div class="rec-btn-grid">
+                    ${ghUrl ? `<a class="rec-btn pri" href="${esc(ghUrl)}" target="_blank" rel="noopener noreferrer">🔍 Google 比價</a>` : ''}
+                    ${bkUrl ? `<a class="rec-btn bk" href="${esc(bkUrl)}" target="_blank" rel="noopener noreferrer">Booking 搜這間</a>` : ''}
+                    ${tcUrl ? `<a class="rec-btn tc" href="${esc(tcUrl)}" target="_blank" rel="noopener noreferrer">Trip.com 搜這間</a>` : ''}
+                    ${offUrl ? `<a class="rec-btn" href="${esc(offUrl)}" target="_blank" rel="noopener noreferrer">🏨 飯店官網</a>` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderCheckoutTab() {
+        const root = document.getElementById('checkout-root');
+        let html = '';
+
+        // Stage 1: Flight & Hotel Decisions (open by default)
+        const stage1Body = renderRecommendedFlightsCard() + renderRecommendedHotelsCard();
+        if (stage1Body) {
+          const s1Count = REC_FLIGHTS.length + REC_HOTELS.length;
+          html += `
+            <details class="stage-acc" open>
+              <summary>
+                <span>${esc(t('stage1'))}</span>
+                <span class="stage-badge">${s1Count} ▾</span>
+              </summary>
+              <div class="stage-acc-body">${stage1Body}</div>
+            </details>
+          `;
+        }
+
+        // Stage 2: Visa, Credit Card, Insurance & D-30 -> D-1 Checkout Timeline (collapsed by default unless Stage 1 empty)
+        let stage2Body = '';
+        if (CHECKOUT_ACTIONS.length) {
+          stage2Body += `
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <span class="card-time">✅ 出國前結帳＆待辦駕駛艙</span>
+                  <h3 class="card-title">行前必辦時間軸（D-30 ➔ D-1）</h3>
+                </div>
+                <span class="badge ok" id="co-progress-badge">已完成 0 / ${CHECKOUT_ACTIONS.length} 項</span>
+              </div>
+              <div class="prog-bar-wrap"><div class="prog-bar-fill" id="co-progress-fill" style="width:0%;"></div></div>
+              <div id="checkout-actions-box"></div>
+            </div>
+          `;
+        }
+        stage2Body += renderVisaCard(VISA_INFO);
+        stage2Body += renderFinanceCards(FINANCE_PACK);
+        TOOL_SECTIONS.forEach(sec => {
+          if (!sec || typeof sec !== 'object') return;
+          const title = (sec.title || '').trim();
+          const desc = (sec.desc || '').trim();
+          const links = Array.isArray(sec.links) ? sec.links : [];
+          if (!title && !desc && !links.length) return;
+          stage2Body += `
+            <div class="card">
+              <h3 class="card-title">${esc(title || '實用工具')}</h3>
+              ${desc ? `<div class="card-desc" style="margin-bottom:8px;white-space:pre-line;">${esc(desc)}</div>` : ''}
+              ${renderOptionLinks(links)}
+            </div>
+          `;
+        });
+        if (stage2Body) {
+          html += `
+            <details class="stage-acc" ${!stage1Body ? 'open' : ''}>
+              <summary>
+                <span>${esc(t('stage2'))}</span>
+                <span class="stage-badge" id="co-stage-badge">${CHECKOUT_ACTIONS.length ? '0/' + CHECKOUT_ACTIONS.length : '▾'}</span>
+              </summary>
+              <div class="stage-acc-body">${stage2Body}</div>
+            </details>
+          `;
+        }
+
+        // Stage 3: Currency Converter & Dynamic Packing Checklist (collapsed by default)
+        let stage3Body = '';
+        if (CURRENCY && CURRENCY.localPerHome) {
+          stage3Body += `
+            <div class="card">
+              <h3 class="card-title">💱 離線即時匯率換算（${esc(CURRENCY.localCode)} ↔ ${esc(CURRENCY.homeCode || 'TWD')}）</h3>
+              ${CURRENCY.hint ? `<div class="card-desc">${esc(CURRENCY.hint)}</div>` : ''}
+              <div class="calc-grid">
+                <div>
+                  <label for="calc-local" style="font-size:12px;font-weight:700;color:var(--text-muted);">${esc(CURRENCY.localLabel || CURRENCY.localCode)}</label>
+                  <input type="number" id="calc-local" class="calc-input" placeholder="1000" inputmode="decimal" />
+                </div>
+                <div>
+                  <label for="calc-home" style="font-size:12px;font-weight:700;color:var(--text-muted);">${esc(CURRENCY.homeLabel || CURRENCY.homeCode || 'TWD')}</label>
+                  <input type="number" id="calc-home" class="calc-input" placeholder="100" inputmode="decimal" />
+                </div>
+              </div>
+              ${Array.isArray(CURRENCY.quickAmounts) && CURRENCY.quickAmounts.length ? `
+                <div class="quick-amts">
+                  ${CURRENCY.quickAmounts.map(qa => `
+                    <button class="quick-amt" type="button" data-action="quick-amt" data-val="${esc(qa.value)}">${esc(qa.label)}</button>
+                  `).join('')}
+                </div>
+              ` : ''}
+              <div class="split-row" id="calc-split-row">
+                <span class="split-lbl">${esc(t('splitLbl'))}</span>
+                <button class="split-chip active" type="button" data-action="set-split" data-split="1">${esc(t('splitNone'))}</button>
+                <button class="split-chip" type="button" data-action="set-split" data-split="2">÷ 2</button>
+                <button class="split-chip" type="button" data-action="set-split" data-split="3">÷ 3</button>
+                <button class="split-chip" type="button" data-action="set-split" data-split="4">÷ 4</button>
+                <div class="split-out" id="calc-split-out"></div>
+              </div>
+            </div>
+          `;
+        }
+        if (CHECKLIST.length) {
+          stage3Body += `
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">🧳 打包＆行前確認清單</h3>
+                <span class="badge ok" id="check-progress">0/${CHECKLIST.length}</span>
+              </div>
+              <div id="checklist-box" style="margin-top:6px;"></div>
+            </div>
+          `;
+        }
+        if (stage3Body) {
+          html += `
+            <details class="stage-acc" ${(!stage1Body && !stage2Body) ? 'open' : ''}>
+              <summary>
+                <span>${esc(t('stage3'))}</span>
+                <span class="stage-badge" id="pack-stage-badge">${CHECKLIST.length ? '0/' + CHECKLIST.length : 'FX'}</span>
+              </summary>
+              <div class="stage-acc-body">${stage3Body}</div>
+            </details>
+          `;
+        }
+
+        root.innerHTML = html || '<div class="card">尚未設定行前清單。</div>';
+
+        // Wire currency inputs + AA split bill
+        if (CURRENCY && CURRENCY.localPerHome) {
+          const localEl = document.getElementById('calc-local');
+          const homeEl = document.getElementById('calc-home');
+          const rate = Number(CURRENCY.localPerHome);
+          if (localEl && homeEl && rate > 0) {
+            localEl.addEventListener('input', () => {
+              const v = parseFloat(localEl.value);
+              homeEl.value = isNaN(v) ? '' : Math.round(v / rate);
+              updateSplitDisplay();
+            });
+            homeEl.addEventListener('input', () => {
+              const v = parseFloat(homeEl.value);
+              localEl.value = isNaN(v) ? '' : Math.round(v * rate);
+              updateSplitDisplay();
+            });
+          }
+        }
+
+        renderCheckoutProgress();
+        renderChecklist();
+      }
+
+      let calcSplitBy = 1;
+      function updateSplitDisplay() {
+        const out = document.getElementById('calc-split-out');
+        if (!out) return;
+        const localEl = document.getElementById('calc-local');
+        const homeEl = document.getElementById('calc-home');
+        const locV = localEl ? parseFloat(localEl.value) : NaN;
+        const homeV = homeEl ? parseFloat(homeEl.value) : NaN;
+        if (calcSplitBy <= 1 || (isNaN(locV) && isNaN(homeV))) {
+          out.textContent = '';
+          return;
+        }
+        const locCode = (CURRENCY && CURRENCY.localCode) || '';
+        const homeCode = (CURRENCY && CURRENCY.homeCode) || 'TWD';
+        const perLoc = !isNaN(locV) ? (Math.round((locV / calcSplitBy) * 10) / 10).toLocaleString('en-US') : '';
+        const perHome = !isNaN(homeV) ? Math.round(homeV / calcSplitBy).toLocaleString('en-US') : '';
+        out.textContent = `👥 ${calcSplitBy} 人平分：每人約 ${perLoc ? locCode + ' ' + perLoc : ''}${perLoc && perHome ? ' ≈ ' : ''}${perHome ? homeCode + ' ' + perHome : ''}`;
+      }
+
+      // ========= TAB 4: IN-TRIP COMMAND HUB (旅途萬事通) =========
+      function buildFallbackShortcuts() {
+        const dest = (META.destination || '').trim();
+        const hotelQ = (HOTEL && (HOTEL.mapQuery || cleanDriverName(HOTEL.name))) || dest;
+        const lbls = t('rescueLabels') || ['導航回飯店', '附近自助洗衣', '寄放行李', '附近藥局診所', '24h 超商', 'ATM・換匯', '叫車／交通', '急難電話'];
+        return [
+          { icon: '🏠', label: lbls[0], url: mapsUrl(hotelQ) },
+          { icon: '🧺', label: lbls[1], url: mapsUrl('coin laundry near ' + (hotelQ || dest)) },
+          { icon: '🧳', label: lbls[2], url: 'https://usebounce.com/city/' + encodeURIComponent((dest || '').toLowerCase()) },
+          { icon: '💊', label: lbls[3], url: mapsUrl('pharmacy clinic near ' + (hotelQ || dest)) },
+          { icon: '🏪', label: lbls[4], url: mapsUrl('convenience store near ' + (hotelQ || dest)) },
+          { icon: '🏧', label: lbls[5], url: mapsUrl('ATM currency exchange near ' + (hotelQ || dest)) },
+          { icon: '🚕', label: lbls[6], url: mapsUrl('taxi transit ' + dest) },
+          { icon: '🆘', label: lbls[7], isSos: true, action: 'open-sos' }
+        ];
+      }
+
+      function renderSpecialPacks(packs) {
+        if (!packs) return '';
+        const list = [];
+        if (Array.isArray(packs)) {
+          packs.forEach(p => { if (p && typeof p === 'object') list.push(p); });
+        } else if (typeof packs === 'object') {
+          Object.entries(packs).forEach(([k, v]) => {
+            if (v && typeof v === 'object') list.push(Object.assign({ id: k }, v));
+          });
+        }
+        return list.map(pack => {
+          const title = pack.title || pack.name || '專屬主題生存包';
+          const desc = (pack.desc || pack.why || '').trim();
+          const alerts = [];
+          const pushAlert = (v) => {
+            if (!v) return;
+            const s = stripLeadEmoji(typeof v === 'string' ? v : (v.text || v.label || ''));
+            if (s && !alerts.includes(s)) alerts.push(s);
+          };
+          if (Array.isArray(pack.alerts)) pack.alerts.forEach(pushAlert);
+          else if (Array.isArray(pack.warnings)) pack.warnings.forEach(pushAlert);
+
+          const items = [];
+          const pushItem = (v) => {
+            if (!v) return;
+            const s = typeof v === 'string' ? v.trim() : ((v.label || v.title || '') + (v.detail ? '：' + v.detail : '')).trim();
+            if (s && !items.includes(s)) items.push(s);
+          };
+          if (Array.isArray(pack.items)) pack.items.forEach(pushItem);
+          else if (Array.isArray(pack.bullets)) pack.bullets.forEach(pushItem);
+          else if (Array.isArray(pack.tips)) pack.tips.forEach(pushItem);
+
+          // Backward-compatible mapping for domain-specific keys from legacy JSONs
+          if (!items.length && !alerts.length) {
+            if (pack.healthAndVaccines) pushAlert(pack.healthAndVaccines);
+            if (pack.luggageRule) pushAlert(pack.luggageRule);
+            if (pack.insuranceCheck) pushAlert(pack.insuranceCheck);
+            if (pack.noFlyRule) pushAlert(pack.noFlyRule);
+            if (pack.dressCode) pushAlert(pack.dressCode);
+            if (pack.licenseRequirement) pushItem('駕照規定：' + pack.licenseRequirement);
+            if (pack.drivingSide) pushItem('行車方向：' + pack.drivingSide);
+            if (pack.tollAndEtc) pushItem('過路費／ETC：' + pack.tollAndEtc);
+            if (pack.parkingAndFuel) pushItem('停車與加油：' + pack.parkingAndFuel);
+            if (pack.coinLaundryTip) pushItem('自助洗衣建議：' + pack.coinLaundryTip);
+            if (Array.isArray(pack.gearChecklist)) pack.gearChecklist.forEach(pushItem);
+            if (Array.isArray(pack.parkRules)) pack.parkRules.forEach(pushItem);
+            if (Array.isArray(pack.checklist)) pack.checklist.forEach(pushItem);
+            if (Array.isArray(pack.etiquetteTips)) pack.etiquetteTips.forEach(pushItem);
+          }
+
+          const links = [];
+          const seenUrls = new Set();
+          const pushLink = (url, label) => {
+            const safe = safeHref(url);
+            if (!safe || seenUrls.has(safe)) return;
+            seenUrls.add(safe);
+            links.push({ url: safe, label: label || '🔗 查看詳情' });
+          };
+          if (Array.isArray(pack.links)) {
+            pack.links.forEach(l => { if (l) pushLink(l.url || l.bookUrl, l.label || l.name); });
+          }
+          if (pack.mapsLaundryUrl) pushLink(pack.mapsLaundryUrl, '🧺 搜尋附近自助洗衣');
+
+          if (!items.length && !alerts.length && !links.length && !desc) return '';
+          return `
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">${esc((pack.icon ? pack.icon + ' ' : '') + title)}</h3>
+                ${pack.badge ? `<span class="badge fest">${esc(pack.badge)}</span>` : ''}
+              </div>
+              ${desc ? `<p class="card-desc">${esc(desc)}</p>` : ''}
+              ${alerts.map(a => `<div class="warn-callout">⚠️ ${esc(a)}</div>`).join('')}
+              ${items.length ? `<ul style="margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--text-muted);">${items.map(it => `<li style="margin-bottom:4px;">${esc(it)}</li>`).join('')}</ul>` : ''}
+              ${links.length ? `<div class="btn-row">${links.map(l => `<a class="act-btn map" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join('')}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderHubTab() {
+        const root = document.getElementById('hub-root');
+        let html = '';
+
+        // 1. 1-Tap Nearby Rescue Grid
+        const hubData = (SURVIVAL && SURVIVAL.inTripHub) || {};
+        const shortcuts = Array.isArray(hubData.nearbyShortcuts) && hubData.nearbyShortcuts.length
+          ? hubData.nearbyShortcuts
+          : buildFallbackShortcuts();
+
+        const sosInfo = (VISA_INFO && VISA_INFO.emergencyNumbers) || (SURVIVAL && SURVIVAL.basics && SURVIVAL.basics.emergencyNumbers) || null;
+        const isTwMarket = !META.market || META.market === 'TW';
+        const embassyLine = (sosInfo && sosInfo.embassy)
+          || META.emergencyEmbassy
+          || (isTwMarket ? '外交部旅外國人急難救助全球免付費專線：+886-800-085-095' : '請撥打當地緊急救援專線或聯繫所屬國駐外使領館');
+        const sosModalIdx = regModal({
+          tag: '🆘 當地緊急救援電話',
+          local: sosInfo ? `Police: ${sosInfo.police || '110/112'} | Ambulance: ${sosInfo.ambulance || '119/112'}` : '當地緊急報警 112 / 911 / 110',
+          zh: embassyLine,
+          en: 'Keep passport photo & hotel address ready.'
+        });
+
+        html += `
+          <div class="card">
+            <span class="card-time">${esc(t('rescueKicker'))}</span>
+            <h3 class="card-title">${esc(t('rescueTitle'))}</h3>
+            <div class="rescue-grid">
+              ${shortcuts.slice(0, 8).map(sc => {
+                const isSos = sc.isSos || sc.action === 'open-sos' || /急難|緊急|SOS/i.test(sc.label || '');
+                const scSafeUrl = safeHref(sc.url, true);
+                if (isSos && !scSafeUrl) {
+                  return `<button class="rescue-btn sos" type="button" data-action="open-modal" data-idx="${sosModalIdx}"><span class="r-ico">${esc(sc.icon || '🆘')}</span><span>${esc(sc.label || '急難電話')}</span></button>`;
+                }
+                const href = scSafeUrl || mapsUrl((sc.query || sc.label || '') + ' ' + (META.destination || ''));
+                const isTel = href.startsWith('tel:');
+                return `<a class="rescue-btn ${isSos ? 'sos' : ''}" href="${esc(href)}" ${isTel ? '' : 'target="_blank" rel="noopener noreferrer"'}><span class="r-ico">${esc(sc.icon || '📍')}</span><span>${esc(sc.label || '導航')}</span></a>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+
+        // 2. AI In-Trip Concierge (Context-Aware + Graceful Offline Handling)
+        html += `
+          <div class="card">
+            <span class="card-time">${esc(t('concKicker'))}</span>
+            <h3 class="card-title">${esc(t('concTitle'))}</h3>
+            <div class="concierge-row">
+              <input id="concierge-input" class="concierge-in" type="text" placeholder="${esc(t('concPh'))}" />
+              <button id="concierge-send-btn" class="concierge-send" type="button">${esc(t('concSend'))}</button>
+            </div>
+            <div class="concierge-chips" id="concierge-chips">
+              <button class="concierge-chip" type="button" data-cq="飯店附近哪裡有自助洗衣或寄放行李？">🧺 附近洗衣服</button>
+              <button class="concierge-chip" type="button" data-cq="如果不小心錯過末班車，怎麼安全叫車回飯店？">🌙 錯過末班車</button>
+              <button class="concierge-chip" type="button" data-cq="明天如果突然下大雨，附近有哪些高分室內備案？">☔ 明天下雨備案</button>
+              <button class="concierge-chip" type="button" data-cq="當地餐廳點餐要注意什麼？如何避開我的飲食禁忌？">🍜 這餐怎麼點</button>
+            </div>
+            <div id="concierge-result"></div>
+          </div>
+        `;
+
+        // 3. Hotel Base Camp Quick Card
+        if (HOTEL && HOTEL.name) {
+          const cleanHotelTitle = cleanDriverName(HOTEL.name);
+          const hotelCopyIdx = regCopy(cleanHotelTitle + (HOTEL.localAddress ? ', ' + HOTEL.localAddress : ''));
+          html += `
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <span class="card-time">🏠 住宿大本營</span>
+                  <h3 class="card-title">${esc(cleanHotelTitle)}</h3>
+                </div>
+              </div>
+              ${HOTEL.localAddress ? `<div class="card-addr">📍 ${esc(HOTEL.localAddress)}${HOTEL.englishAddress ? '<br/>' + esc(HOTEL.englishAddress) : ''}</div>` : ''}
+              ${Array.isArray(HOTEL.flightsSummary) && HOTEL.flightsSummary.length ? `
+                <div class="card-desc">${HOTEL.flightsSummary.map(f => esc(f)).join('<br/>')}</div>
+              ` : ''}
+              <div class="btn-row">
+                <a class="act-btn map" href="${esc(mapsUrl(HOTEL.mapQuery || cleanHotelTitle))}" target="_blank" rel="noopener noreferrer">🗺️ 導航回飯店</a>
+                <button class="act-btn book" type="button" data-action="home-card">🚕 司機大字卡</button>
+                <button class="act-btn" type="button" data-action="copy" data-idx="${hotelCopyIdx}">📋 複製地址</button>
+              </div>
+            </div>
+          `;
+        }
+
+        // 4. Offline Big-Font Communication Cards (deduplicated against PHRASES & PRONUNCIATION)
+        const bigCards = Array.isArray(hubData.offlineBigCards)
+          ? hubData.offlineBigCards
+          : ((SURVIVAL && Array.isArray(SURVIVAL.offlineBigCards)) ? SURVIVAL.offlineBigCards : []);
+        const seenLocalKeys = new Set();
+        const normPhraseKey = (s) => String(s || '').toLowerCase().replace(/[\s.,!?！？。、「」'"()（）-]+/g, '').trim();
+        const dedupedCards = [];
+        bigCards.concat(PHRASES).forEach(card => {
+          if (!card || typeof card !== 'object') return;
+          const rawLoc = card.local || card.text || card.localText || '';
+          const cleaned = Object.assign({}, card);
+          if (card.id === 'driver_hotel' || /司機|飯店|回飯店/.test(card.tag || card.title || '')) {
+            cleaned.local = cleanDriverName(rawLoc);
+          }
+          const k = normPhraseKey(cleaned.local || cleaned.zh || cleaned.meaning);
+          if (k && seenLocalKeys.has(k)) return;
+          if (k) seenLocalKeys.add(k);
+          dedupedCards.push(cleaned);
+        });
+        if (dedupedCards.length) {
+          html += `
+            <div class="card">
+              <h3 class="card-title">🗣️ 離線大字溝通卡（點擊全螢幕給司機／店員看）</h3>
+              <div style="margin-top:10px;">${renderPhraseList(dedupedCards)}</div>
+            </div>
+          `;
+        }
+
+        // 5. Must-Install Local App Wall
+        const localApps = (SURVIVAL && Array.isArray(SURVIVAL.localApps)) ? SURVIVAL.localApps : [];
+        if (localApps.length) {
+          html += `
+            <div class="card">
+              <span class="card-time">📱 落地前必裝 App 牆</span>
+              <h3 class="card-title">當地必載 App 與出發前綁卡警示</h3>
+              ${localApps.map(app => {
+                const appUrl = safeHref(app.storeUrl);
+                return `
+                  <div class="app-wall-item">
+                    <div class="app-wall-top">
+                      <div>
+                        <strong style="font-size:14px;">${esc(app.name)}</strong>
+                        ${app.category ? `<span class="badge" style="margin-left:5px;">${esc(app.category)}</span>` : ''}
+                      </div>
+                      ${appUrl ? `<a class="act-btn map" style="flex:0 0 auto;min-width:68px;min-height:36px;padding:5px 9px;font-size:11.5px;" href="${esc(appUrl)}" target="_blank" rel="noopener noreferrer">下載 ↗</a>` : ''}
+                    </div>
+                    ${app.why ? `<div class="card-desc" style="margin-top:4px;font-size:12.5px;">${esc(app.why)}</div>` : ''}
+                    ${app.preDepartureWarning ? `<div class="app-wall-warn">🚨 出發前注意：${esc(stripLeadEmoji(app.preDepartureWarning))}</div>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        // 6. Dynamic Special Survival Packs (Safari / Self-Drive / Laundry / Ski / Diving / Religious)
+        if (SURVIVAL && SURVIVAL.transitGuide) {
+          const tg = SURVIVAL.transitGuide;
+          if (typeof tg === 'string') {
+            html += renderSpecialPacks([{ icon: '🚇', title: '當地交通攻略', desc: tg }]);
+          } else if (typeof tg === 'object') {
+            const tgItems = [];
+            if (tg.cardOrPass) tgItems.push('交通卡／票券：' + tg.cardOrPass);
+            if (tg.airportToCity) tgItems.push('機場進市區：' + tg.airportToCity);
+            if (Array.isArray(tg.tips)) tg.tips.forEach(t => tgItems.push(t));
+            html += renderSpecialPacks([{ icon: '🚇', title: '當地交通攻略', desc: tg.summary || tg.desc || '', items: tgItems }]);
+          }
+        }
+        if (SURVIVAL && SURVIVAL.specialPacks) {
+          html += renderSpecialPacks(SURVIVAL.specialPacks);
+        }
+
+        // 7. Country Basics (Cash/Card, Voltage, Water Safety, Tipping, Emergency)
+        const basics = Object.assign({}, (SURVIVAL && SURVIVAL.basics) || {}, VISA_INFO || {});
+        if (basics.waterSafety || basics.tippingRule || basics.cashVsCard || basics.voltageAndPlug) {
+          html += `
+            <div class="card">
+              <h3 class="card-title">🧭 當地生活基本規則速查</h3>
+              <div class="basics-grid">
+                ${basics.cashVsCard ? `<div class="basic-cell"><div class="basic-lbl">💵 現金 vs 刷卡</div><div class="basic-val">${esc(basics.cashVsCard)}</div></div>` : ''}
+                ${basics.voltageAndPlug ? `<div class="basic-cell"><div class="basic-lbl">🔌 電壓與插頭</div><div class="basic-val">${esc(basics.voltageAndPlug)}</div></div>` : ''}
+                ${basics.waterSafety ? `<div class="basic-cell"><div class="basic-lbl">🚰 飲水安全</div><div class="basic-val">${esc(basics.waterSafety)}</div></div>` : ''}
+                ${basics.tippingRule ? `<div class="basic-cell"><div class="basic-lbl">💸 小費習慣</div><div class="basic-val">${esc(basics.tippingRule)}</div></div>` : ''}
+              </div>
+              ${sosInfo ? `<div class="card-addr" style="margin-top:8px;">🆘 報警：${esc(sosInfo.police || '—')} ｜ 救護：${esc(sosInfo.ambulance || '—')}${sosInfo.embassy ? '<br/>🏛️ ' + esc(sosInfo.embassy) : ''}</div>` : ''}
+            </div>
+          `;
+        }
+
+        // 8. Pronunciation & Useful Local Phrases (Clean Minimal IPA / Natural Phonics, deduplicated)
+        if (PRONUNCIATION && Array.isArray(PRONUNCIATION.items) && PRONUNCIATION.items.length) {
+          const seenList = Array.from(seenLocalKeys);
+          const uniquePron = PRONUNCIATION.items.filter(it => {
+            if (!it || (!it.local && !it.zh)) return false;
+            const k = normPhraseKey(it.local || it.zh);
+            if (k && (seenLocalKeys.has(k) || seenList.some(sk => sk.length >= 8 && (sk.includes(k) || k.includes(sk))))) return false;
+            if (k) { seenLocalKeys.add(k); seenList.push(k); }
+            return true;
+          });
+          if (uniquePron.length) {
+            const rawTitle = (PRONUNCIATION.title || '').replace(/\u7a7a\u8033/g, '發音').trim();
+            const pronTitle = rawTitle || '🎙️ 當地實用句與發音';
+            const pronSub = (PRONUNCIATION.subtitle || '').replace(/\u7a7a\u8033/g, '自然發音').trim();
+            html += `
+              <div class="card">
+                <h3 class="card-title">${esc(pronTitle)}</h3>
+                ${pronSub ? `<div class="card-desc">${esc(pronSub)}</div>` : ''}
+                <div class="pron-list">
+                  ${uniquePron.map(it => {
+                    const localTxt = (it.local || '').trim();
+                    const ph = (it.phonetic || '').trim();
+                    const cleanPh = (ph && !CJK_KANA_RE.test(ph)) ? ph : '';
+                    return `
+                      <div class="pron-row">
+                        <div class="pron-top">
+                          <span class="pron-zh">${esc(it.zh || '')}</span>
+                        </div>
+                        ${localTxt ? `<div class="pron-local">${esc(localTxt)}</div>` : ''}
+                        ${cleanPh ? `<div class="pron-ph">${esc(cleanPh)}</div>` : ''}
+                        ${it.tip ? `<div class="pron-tip">${esc(it.tip)}</div>` : ''}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        // 9. Key Notes
+        if (NOTES && Array.isArray(NOTES.bullets) && NOTES.bullets.length) {
+          html += `
+            <div class="card">
+              <h3 class="card-title">${esc(NOTES.title || '⚠️ 重要提醒')}</h3>
+              <ul style="margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--text-muted);">
+                ${NOTES.bullets.map(b => `<li>${esc(b)}</li>`).join('')}
+              </ul>
+            </div>
+          `;
+        }
+
+        root.innerHTML = html;
+
+        // Wire AI Concierge handlers
+        const cInput = document.getElementById('concierge-input');
+        const cBtn = document.getElementById('concierge-send-btn');
+        const cChips = document.getElementById('concierge-chips');
+        const cRes = document.getElementById('concierge-result');
+
+        async function askConcierge(qText) {
+          const q = (qText || (cInput ? cInput.value : '') || '').trim();
+          if (!q || !cRes) return;
+          if (cInput) cInput.value = q;
+          if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+            cRes.innerHTML = '<div class="concierge-ans">✈️ <strong>目前處於離線模式</strong>：即時 AI 導遊需要網路連線；上方「一鍵救援網格」與下方「離線大字卡、匯率換算、當地生存手冊」仍可 100% 離線使用！</div>';
+            return;
+          }
+          if (cBtn) { cBtn.disabled = true; cBtn.textContent = '思考中...'; }
+          cRes.innerHTML = '<div class="concierge-ans">🤖 正在結合你的行程與飯店資訊查詢建議...</div>';
+          try {
+            const cHeaders = { 'Content-Type': 'application/json' };
+            try {
+              const inv = sessionStorage.getItem('trip_os_invite_code') || '';
+              if (inv) cHeaders['X-Invite-Code'] = inv;
+            } catch (e) {}
+            const resp = await fetch('/api/concierge/ask', {
+              method: 'POST',
+              headers: cHeaders,
+              body: JSON.stringify({
+                question: q,
+                lang: state.lang || 'zh-TW',
+                context: {
+                  city: META.destination || '',
+                  destCountry: (VISA_INFO && VISA_INFO.destCountryCode) || META.badgeCode || '',
+                  hotelName: (HOTEL && HOTEL.name) || '',
+                  party: META.partyLabel || META.party || 'solo',
+                  dietary: Array.isArray(META.dietaryAvoid) ? META.dietaryAvoid.join('、') : '',
+                  days: DAYS.length,
+                  market: META.market || 'TW',
+                  passport: (VISA_INFO && VISA_INFO.passport) || META.passport || META.market || 'TW',
+                  lang: state.lang || 'zh-TW',
+                  specialTags: Array.isArray(META.specialTags) ? META.specialTags : []
+                }
+              })
+            });
+            if (!resp.ok) throw new Error('offline_or_static');
+            const ans = await resp.json();
+            const steps = Array.isArray(ans.steps) ? ans.steps : [];
+            const links = (Array.isArray(ans.jumpLinks) ? ans.jumpLinks : []).filter(l => l && safeHref(l.url));
+            cRes.innerHTML = `
+              <div class="concierge-ans">
+                <div><strong>💡 ${esc(ans.answerSummary || '建議如下：')}</strong></div>
+                ${steps.length ? `<ol>${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
+                ${links.length ? `<div class="btn-row" style="margin-top:8px;">${links.map(l => `<a class="act-btn map" href="${esc(safeHref(l.url))}" target="_blank" rel="noopener noreferrer">${esc((l.icon ? l.icon + ' ' : '') + (l.label || '開啟'))}</a>`).join('')}</div>` : ''}
+                ${ans.source ? `<div style="margin-top:6px;font-size:11px;opacity:0.75;">來源：${esc(ans.source)}</div>` : ''}
+              </div>
+            `;
+          } catch (e) {
+            cRes.innerHTML = '<div class="concierge-ans">✈️ <strong>目前為離線／純靜態 App 模式</strong>：無法連回線上 AI 導遊伺服器，但你可以直接使用上方「一鍵救援網格」或點開下方離線大字卡與生存手冊！</div>';
+          } finally {
+            if (cBtn) { cBtn.disabled = false; cBtn.textContent = '發問'; }
+          }
+        }
+
+        if (cBtn) cBtn.addEventListener('click', () => askConcierge());
+        if (cInput) cInput.addEventListener('keydown', e => { if (e.key === 'Enter') askConcierge(); });
+        if (cChips) {
+          cChips.addEventListener('click', e => {
+            const chip = e.target.closest('[data-cq]');
+            if (chip) askConcierge(chip.getAttribute('data-cq'));
+          });
+        }
+      }
+
+      function renderChecklist() {
+        const box = document.getElementById('checklist-box');
+        if (!box) return;
+        let done = 0;
+        box.innerHTML = CHECKLIST.map(it => {
+          const isDone = !!state.checks[it.id];
+          if (isDone) done++;
+          return `
+            <div class="check-item ${isDone ? 'done' : ''}" data-action="toggle-check" data-id="${esc(it.id)}">
+              <div class="check-box">${isDone ? '✓' : ''}</div>
+              <div class="check-text">${esc(it.text)}</div>
+            </div>
+          `;
+        }).join('');
+        const prog = document.getElementById('check-progress');
+        const stageProg = document.getElementById('pack-stage-badge');
+        if (prog) prog.textContent = `${done}/${CHECKLIST.length}`;
+        if (stageProg) stageProg.textContent = `${done}/${CHECKLIST.length}`;
+      }
+
+      // ========= GLOBAL EVENT DELEGATION =========
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+        const action = target.getAttribute('data-action');
+        if (action === 'toggle-mode') {
+          toggleMode();
+        } else if (action === 'share-trip') {
+          shareCurrentTrip();
+        } else if (action === 'home-card') {
+          openHomeCard();
+        } else if (action === 'switch-tab') {
+          switchTab(target.getAttribute('data-tab'));
+        } else if (action === 'select-day') {
+          state.dayIdx = Number(target.getAttribute('data-idx')) || 0;
+          saveState();
+          renderDaySelector();
+          renderDayContent();
+        } else if (action === 'select-day-opt') {
+          state.dayOpt[state.dayIdx] = Number(target.getAttribute('data-opt')) || 0;
+          saveState();
+          renderDayContent();
+        } else if (action === 'select-qpin') {
+          const qidx = Number(target.getAttribute('data-qidx')) || 0;
+          document.querySelectorAll('.qpin').forEach(p => p.classList.toggle('active', Number(p.getAttribute('data-qidx')) === qidx));
+          const tipEl = document.getElementById('qmap-tip');
+          if (tipEl) tipEl.innerHTML = renderQMapTipHtml(qidx);
+        } else if (action === 'jump-card') {
+          const tid = target.getAttribute('data-target');
+          const el = tid ? document.getElementById(tid) : null;
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.classList.remove('card-flash');
+            void el.offsetWidth;
+            el.classList.add('card-flash');
+          }
+        } else if (action === 'set-split') {
+          calcSplitBy = Math.max(1, Number(target.getAttribute('data-split')) || 1);
+          document.querySelectorAll('#calc-split-row .split-chip').forEach(ch => {
+            ch.classList.toggle('active', Number(ch.getAttribute('data-split')) === calcSplitBy);
+          });
+          updateSplitDisplay();
+        } else if (action === 'select-cat') {
+          state.placeCat = target.getAttribute('data-cat') || 'all';
+          renderPlaceFilters();
+          renderPlaces();
+        } else if (action === 'toggle-booked') {
+          const id = target.getAttribute('data-id');
+          state.booked[id] = !state.booked[id];
+          saveState();
+          renderPlaces();
+          showToast(state.booked[id] ? '✅ 已標記為「已完成訂位」！' : '已取消訂位標記');
+        } else if (action === 'toggle-check') {
+          const id = target.getAttribute('data-id');
+          state.checks[id] = !state.checks[id];
+          saveState();
+          renderChecklist();
+        } else if (action === 'toggle-checkout') {
+          const id = target.getAttribute('data-id');
+          state.checkoutDone[id] = !state.checkoutDone[id];
+          saveState();
+          renderCheckoutProgress();
+        } else if (action === 'select-custom-sub') {
+          const tabId = target.getAttribute('data-tab');
+          const subId = target.getAttribute('data-sub');
+          state.customSub[tabId] = subId;
+          saveState();
+          const ct = CUSTOM_TABS.find(x => x.id === tabId);
+          if (ct) renderCustomTab(ct);
+        } else if (action === 'copy') {
+          const idx = Number(target.getAttribute('data-idx'));
+          if (!isNaN(idx) && idx >= 0 && idx < COPY_STORE.length) {
+            copyText(COPY_STORE[idx]);
+          }
+        } else if (action === 'open-modal') {
+          const idx = Number(target.getAttribute('data-idx'));
+          if (!isNaN(idx) && idx >= 0 && idx < MODAL_STORE.length) {
+            openModal(MODAL_STORE[idx]);
+          }
+        } else if (action === 'quick-amt') {
+          const val = Number(target.getAttribute('data-val'));
+          const localEl = document.getElementById('calc-local');
+          const homeEl = document.getElementById('calc-home');
+          if (localEl && homeEl && CURRENCY && CURRENCY.localPerHome) {
+            localEl.value = val;
+            homeEl.value = Math.round(val / Number(CURRENCY.localPerHome));
+            updateSplitDisplay();
+          }
+        }
+      });
+
+      document.getElementById('place-search').addEventListener('input', renderPlaces);
+      document.getElementById('phrase-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'phrase-modal') closeModal();
+      });
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('modal-copy-btn').addEventListener('click', () => {
+        copyText(modalCopyVal, '✅ 已複製文字！');
+      });
+
+      // ========= INIT =========
+      buildChrome();
+      applyModeUI();
+      renderDaySelector();
+      renderDayContent();
+      renderPlaceFilters();
+      renderPlaces();
+      CUSTOM_TABS.forEach(renderCustomTab);
+      renderCheckoutTab();
+      renderHubTab();
+      switchTab(state.activeTab);
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>

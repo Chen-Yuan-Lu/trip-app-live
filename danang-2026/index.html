@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="峴港懶人包" />
+  <meta name="theme-color" content="#0F766E" id="theme-color-meta" />
+  <title>🇻🇳 峴港懶人包 2026</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg: #FBF8F3;
+      --bg-elevated: #FFFFFF;
+      --bg-soft: #F2ECE1;
+      --text: #1B1917;
+      --text-muted: #676058;
+      --border: #E7DFD2;
+      --primary: #0F766E;
+      --primary-dark: #0B5C55;
+      --primary-soft: rgba(15, 118, 110, 0.14);
+      --primary-text: #FFFFFF;
+      --accent: #D97706;
+      --accent-soft: rgba(217, 119, 6, 0.14);
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --shadow: 0 2px 10px rgba(27, 25, 23, 0.06);
+      --radius: 16px;
+      --nav-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    body.dark-mode {
+      --bg: #0B0E17;
+      --bg-elevated: #141928;
+      --bg-soft: #1E2538;
+      --text: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --border: #283149;
+      --primary: #8B5CF6;
+      --primary-dark: #5B21B6;
+      --primary-soft: rgba(139, 92, 246, 0.22);
+      --primary-text: #FFFFFF;
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.18);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.18);
+      --ok: #4ADE80;
+      --ok-soft: rgba(74, 222, 128, 0.16);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      --nav-bg: rgba(15, 19, 32, 0.94);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand { min-width: 0; }
+    .brand h1 {
+      margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand .sub {
+      font-size: 11px; color: var(--text-muted); font-weight: 500;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px; font-weight: 700;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+      transition: transform 0.1s ease, background 0.2s ease;
+    }
+    .pill-btn:active { transform: scale(0.95); }
+    .pill-btn.mode-dark {
+      background: linear-gradient(135deg, #4C1D95, #7C3AED);
+      color: #FFF; border-color: transparent;
+    }
+    .pill-btn.home-btn {
+      background: var(--primary); color: var(--primary-text); border-color: transparent;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 14px calc(86px + env(safe-area-inset-bottom));
+    }
+
+    .section-view { display: none; animation: fadeIn 0.2s ease; }
+    .section-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Horizontal Scrollers */
+    .h-scroll {
+      display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .h-scroll::-webkit-scrollbar { display: none; }
+
+    .day-chip {
+      flex: 0 0 auto;
+      min-width: 68px;
+      padding: 10px 10px 8px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .day-chip .d-date { font-size: 13px; font-weight: 800; }
+    .day-chip .d-wk { font-size: 11px; color: var(--text-muted); }
+    .day-chip .d-ico { font-size: 14px; margin-top: 2px; }
+    .day-chip.active {
+      background: var(--primary); color: #FFF; border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+    .day-chip.active .d-wk { color: rgba(255,255,255,0.85); }
+    .day-chip .fest-dot {
+      position: absolute; top: 2px; right: 4px; font-size: 9px; line-height: 1;
+    }
+
+    /* Filter Chips */
+    .filter-chip {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 13px; font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: var(--primary); color: #FFF; border-color: var(--primary);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #FFF; border: none;
+    }
+    body.dark-mode .hero-card {
+      background: linear-gradient(135deg, #2E1065, #5B21B6);
+    }
+    .hero-card .muted { color: rgba(255,255,255,0.88); font-size: 13px; }
+    .hero-title { font-size: 18px; font-weight: 800; margin: 2px 0 6px; line-height: 1.3; }
+    .weather-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .w-badge {
+      background: rgba(255,255,255,0.18);
+      padding: 4px 9px; border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+    }
+
+    .card-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    }
+    .card-head > .badge { flex-shrink: 0; white-space: nowrap; }
+    .card-title { font-size: 16px; font-weight: 800; margin: 0; line-height: 1.3; }
+    .card-time {
+      font-size: 12px; font-weight: 700; color: var(--primary);
+      margin-bottom: 3px; display: inline-block;
+    }
+    .card-desc { font-size: 13.5px; color: var(--text-muted); margin: 6px 0 0; }
+    .card-addr {
+      font-size: 12px; color: var(--text-muted); margin-top: 6px;
+      background: var(--bg-soft); padding: 6px 9px; border-radius: 10px;
+      word-break: break-word;
+    }
+    .price-box {
+      font-size: 12.5px; margin-top: 7px; padding: 7px 10px; border-radius: 10px;
+      background: var(--accent-soft); color: var(--text); line-height: 1.45;
+      border-left: 3px solid var(--accent);
+    }
+    .price-box strong { color: var(--accent); }
+
+    /* Multi-Option Sub-Links */
+    .opt-links-wrap { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .opt-link-item {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 10px;
+    }
+    .opt-link-name {
+      font-size: 13px; font-weight: 800; margin-bottom: 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .opt-link-item .btn-row { margin-top: 0; }
+    .opt-link-item .act-btn { padding: 7px 8px; font-size: 12px; min-width: 76px; }
+
+    /* Badges */
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: var(--bg-soft); color: var(--text-muted);
+    }
+    .badge.p0 { background: var(--danger-soft); color: var(--danger); }
+    .badge.saved { background: var(--primary-soft); color: var(--primary); }
+    .badge.fest { background: var(--accent-soft); color: var(--accent); }
+    .badge.ok { background: var(--ok-soft); color: var(--ok); }
+    .badge.warn { background: var(--danger-soft); color: var(--danger); }
+
+    /* Action Buttons Row */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+    .act-btn {
+      flex: 1 1 auto;
+      min-width: 92px;
+      text-decoration: none;
+      text-align: center;
+      padding: 9px 10px;
+      border-radius: 11px;
+      font-size: 13px; font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: transform 0.1s ease;
+    }
+    .act-btn:active { transform: scale(0.97); }
+    .act-btn.map { background: var(--primary); color: #FFF; border-color: transparent; }
+    .act-btn.book { background: var(--accent); color: #FFF; border-color: transparent; }
+    .act-btn.booked-on { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+
+    /* Search Input */
+    .search-box {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 15px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); }
+
+    /* Segmented Control */
+    .seg-control {
+      display: flex; background: var(--bg-soft); padding: 4px;
+      border-radius: 12px; margin-bottom: 12px; gap: 4px;
+    }
+    .seg-btn {
+      flex: 1; padding: 8px 6px; border: none; border-radius: 9px;
+      background: transparent; color: var(--text-muted);
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--bg-elevated); color: var(--text);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    /* Section Header */
+    .sec-h {
+      font-size: 14px; font-weight: 800; color: var(--text-muted);
+      letter-spacing: 0.3px;
+      margin: 18px 2px 8px; display: flex; align-items: center; gap: 6px;
+    }
+
+    /* Currency Converter */
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .calc-input {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg-soft);
+      color: var(--text); font-size: 18px; font-weight: 800; outline: none;
+    }
+    .quick-amts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .quick-amt {
+      padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text); font-size: 12px; font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid var(--border); cursor: pointer;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-box {
+      width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0;
+      border: 2px solid var(--primary); display: flex; align-items: center;
+      justify-content: center; font-size: 13px; font-weight: 800; margin-top: 1px;
+    }
+    .check-item.done .check-box { background: var(--primary); color: #FFF; }
+    .check-item.done .check-text { text-decoration: line-through; opacity: 0.55; }
+
+    /* Pronunciation Table */
+    .pron-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .pron-row {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 11px;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .pron-top {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pron-zh { font-size: 13px; font-weight: 800; color: var(--text); }
+    .pron-local { font-size: 13px; font-weight: 700; color: var(--primary); }
+    .pron-ph { font-size: 14px; font-weight: 800; color: var(--accent); letter-spacing: 0.2px; }
+    .pron-tip { font-size: 12px; color: var(--text-muted); }
+
+    /* Phrase Card */
+    .phrase-card {
+      padding: 12px; border-radius: 13px; background: var(--bg-soft);
+      margin-bottom: 8px; cursor: pointer; border: 1px solid var(--border);
+    }
+    .phrase-zh { font-size: 13px; color: var(--text-muted); font-weight: 700; }
+    .phrase-local { font-size: 16px; font-weight: 800; margin-top: 3px; }
+    .phrase-en { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      display: grid;
+    }
+    .nav-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 5px 2px; cursor: pointer; font-size: 11px; font-weight: 700;
+    }
+    .nav-btn .ico { font-size: 20px; line-height: 1.1; }
+    .nav-btn.active { color: var(--primary); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(0, 0, 0, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 460px;
+      background: var(--bg-elevated); color: var(--text);
+      border-radius: 22px; padding: 22px 18px;
+      border: 1px solid var(--border); text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .big-local {
+      font-size: 25px; font-weight: 900; line-height: 1.3; margin: 12px 0;
+      word-break: break-word;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: calc(82px + env(safe-area-inset-bottom));
+      left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #18181B; color: #FFF; padding: 10px 16px;
+      border-radius: 999px; font-size: 13px; font-weight: 700;
+      opacity: 0; pointer-events: none; z-index: 99;
+      transition: all 0.22s ease; white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .safety-box {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 12px 13px; border-radius: 12px; margin-bottom: 12px;
+      font-size: 13.5px;
+    }
+    .safety-box ul { margin: 6px 0 0; padding-left: 18px; }
+    .safety-box li { margin-bottom: 5px; }
+
+    /* Weather Freshness Reminder Banner */
+    .weather-banner {
+      border: 1px solid #F59E0B;
+      border-left: 4px solid #D97706;
+      background: #FEF3C7;
+      color: #78350F;
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    body.dark-mode .weather-banner {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      border-left-color: #F59E0B;
+      color: #FEF3C7;
+    }
+    .weather-banner-head {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 6px; margin-bottom: 6px;
+    }
+    .weather-banner-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px;
+      background: rgba(217, 119, 6, 0.16); color: #92400E;
+    }
+    body.dark-mode .weather-banner-badge {
+      background: rgba(245, 158, 11, 0.25); color: #FDE68A;
+    }
+    .weather-banner-meta {
+      font-size: 11px; font-weight: 600; opacity: 0.82;
+    }
+    .weather-banner-text {
+      font-size: 13px; font-weight: 700; line-height: 1.48;
+      margin: 0; word-break: break-word; overflow-wrap: anywhere;
+    }
+    .weather-banner-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      margin-top: 9px; width: 100%;
+      padding: 9px 12px; border-radius: 11px;
+      background: #D97706; color: #FFFFFF;
+      text-decoration: none; font-size: 13px; font-weight: 800;
+      border: none; cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .weather-banner-btn:active { transform: scale(0.98); background: #B45309; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="app-title">🇻🇳 峴港懶人包 2026</h1>
+      <div class="sub" id="mode-subtitle"></div>
+    </div>
+    <div class="top-actions" id="top-actions"></div>
+  </header>
+
+  <main id="app-main">
+    <!-- TAB 1: ITINERARY -->
+    <section id="tab-itinerary" class="section-view active">
+      <div class="h-scroll" id="day-selector"></div>
+      <div id="day-content"></div>
+    </section>
+
+    <!-- TAB 2: PLACES & BOOKING -->
+    <section id="tab-places" class="section-view">
+      <input type="search" id="place-search" class="search-box" placeholder="🔍 搜尋餐廳、景點、必點、地址..." />
+      <div class="h-scroll" id="place-filters"></div>
+      <div id="places-count" style="font-size:12px;color:var(--text-muted);margin:0 2px 8px;"></div>
+      <div id="places-list"></div>
+    </section>
+
+    <!-- DYNAMIC CUSTOM TABS (0-2 injected by JS) -->
+    <div id="custom-tabs-host"></div>
+
+    <!-- LAST TAB: TOOLS -->
+    <section id="tab-tools" class="section-view">
+      <div id="tools-root"></div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation (dynamically built for 3-5 tabs) -->
+  <nav class="bottom-nav" id="bottom-nav"></nav>
+
+  <!-- Fullscreen Phrase / Driver Card Modal -->
+  <div class="modal-backdrop" id="phrase-modal">
+    <div class="modal-sheet" id="modal-sheet">
+      <div id="modal-tag" class="badge fest" style="display:inline-block;"></div>
+      <div id="modal-local" class="big-local"></div>
+      <div id="modal-zh" style="font-size:15px;font-weight:700;margin-bottom:4px;"></div>
+      <div id="modal-en" style="font-size:13px;color:var(--text-muted);margin-bottom:16px;"></div>
+      <div class="btn-row">
+        <button class="act-btn map" id="modal-copy-btn" type="button">📋 複製文字</button>
+        <button class="act-btn" id="modal-close-btn" type="button">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    window.__TRIP_DATA__ = {"meta":{"slug":"danang-2026","title":"🇻🇳 峴港懶人包 2026","shortTitle":"峴港懶人包","subtitle":"☀️ 陽光模式 · Awaken 12/21–31","darkSubtitle":"🌙 深夜放鬆模式 · After Dark","destination":"Da Nang, Vietnam","badgeCode":"VN","themeColor":"#0F766E","accentColor":"#D97706","darkTabId":"night","partyLabel":"👤 11天獨旅","persona":"solo_pragmatic_feast","copySuccessMsg":"✅ 已複製越文地址，直接貼到 Grab！"},"hotel":{"name":"Awaken Da Nang Hotel","localAddress":"148 Võ Nguyên Giáp, Phước Mỹ, Sơn Trà, Đà Nẵng","englishAddress":"148 Vo Nguyen Giap St, My Khe Beach, Da Nang","driverPromptLocal":"Cho tôi về khách sạn Awaken Đà Nẵng (148 Võ Nguyên Giáp)","driverPromptZh":"請載我回 Awaken Da Nang 飯店（美溪沙灘）","driverPromptEn":"Please take me to Awaken Da Nang Hotel, 148 Vo Nguyen Giap Street.","mapQuery":"Awaken Da Nang Hotel 148 Vo Nguyen Giap","flightsSummary":["✈️ 去程：12/21 (一) 15:20 桃園 (TPE) ➔ 17:20 峴港 (DAD)","✈️ 回程：12/31 (四) 18:00 峴港 (DAD) ➔ 桃園 (TPE)（15:40 出發去機場即可）","🏨 住宿：Awaken Da Nang Hotel 連住 10 晚零搬家"]},"currency":{"localCode":"VND","localLabel":"🇻🇳 越盾 (VND)","homeCode":"TWD","homeLabel":"🇹🇼 台幣 (TWD)","localPerHome":800,"hint":"參考匯率 1 TWD ≈ 800 VND（去三個零再除以 0.8，或點下方快捷金額）","quickAmounts":[{"label":"50k","value":50000},{"label":"100k","value":100000},{"label":"200k","value":200000},{"label":"500k","value":500000},{"label":"100萬","value":1000000},{"label":"200萬","value":2000000}]},"categories":[{"id":"seafood","label":"🦞 海鮮"},{"id":"french","label":"🍷 米其林/法餐"},{"id":"bar","label":"🍸 酒吧"},{"id":"viet","label":"🇻🇳 越菜"},{"id":"bbq","label":"🥩 日韓燒肉"},{"id":"cafe","label":"☕ Mac 咖啡廳"},{"id":"sight","label":"🏛️ 景點/秀"}],"places":[{"id":"le-comptoir","name":"Le Comptoir","cat":"french","p0":true,"saved":true,"rating":"4.9 (2,568)","tag":"米其林入選｜里昂主廚法菜","hours":"天天開 17:00–21:00（17:00 / 20:00 兩輪）","mustTry":"手切和牛塔塔 (Wagyu Tartare)、烤牛骨髓、法式鴨肝、當季海鮮","price":"6道 Tasting 2,090k / 8道 2,890k VND（約 NT$2,600–3,600）；搭酒 +640k 起","note":"建議今晚先訂！Smart Casual 穿搭，可線上 TableCheck 一鍵預約。","addr":"16 Chế Lan Viên, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng","mapQ":"Le Comptoir 16 Che Lan Vien Da Nang","bookUrl":"https://www.tablecheck.com/en/le-comptoir-danang/reserve/landing","bookLabel":"📅 TableCheck 訂位"},{"id":"cabanon-palace","name":"Cabanon Palace","cat":"french","p0":true,"saved":true,"rating":"4.8 (2,709)","tag":"21F 高空南法料理｜座位極少","hours":"週一～六 17:00–22:00","warn":"⚠️ 週日公休","mustTry":"馬賽魚湯 Bouillabaisse、蟹肉濃湯 (340k)、茴香火焰大蝦、油封羊膝、墨魚麵","price":"4道個人套餐 1,950k VND（約 NT$2,440）、搭酒2杯 +420k；單點主菜 540k–580k","note":"平安夜 12/24 或 12/26 週六首選！需訂金，Smart Casual。","addr":"21F Cordial Grand Hotel, 27-29 Loseby, Sơn Trà, Đà Nẵng","mapQ":"Cabanon Palace Da Nang","bookUrl":"https://www.tablecheck.com/en/cabanon-palace-danang/reserve/landing","bookLabel":"📅 TableCheck 訂位"},{"id":"the-temptation","name":"The Temptation","cat":"french","p0":true,"saved":true,"rating":"4.5 (888)","tag":"米其林入選｜法式花園餐廳","hours":"每日午晚餐｜離 Awaken 飯店超近！","mustTry":"法式鴨肝、進口生蠔冷前菜、越法融合創意主餐","price":"單點每道 450k–1,900k VND；Tasting 套餐 2,000k–4,900k VND（約 NT$2,500–6,100）","note":"美溪沙灘旁浪漫花園法菜，很適合排 12/25 聖誕晚餐。","addr":"125 Hồ Nghinh, Phước Mỹ, Sơn Trà, Đà Nẵng","mapQ":"The Temptation Restaurant 125 Ho Nghinh Da Nang","bookUrl":"https://www.tablecheck.com/en/the-temptation-vietnam/reserve/landing","bookLabel":"📅 TableCheck 訂位"},{"id":"gypsy-rooftop","name":"Gypsy Rooftop Restaurant & Bar","cat":"french","p0":true,"saved":true,"rating":"4.9 (2,651)","tag":"10F 高空地中海餐酒館","hours":"天天開 17:00–00:00","mustTry":"地中海碳烤海鮮分享盤、招牌創意調酒","price":"低消約 300k/人；調酒 210k–280k VND；節慶多道套餐 880k–1,690k（約 NT$1,100–2,100）","note":"漢江 360 度高空夜景超美，吃晚餐或 21:30 續攤喝一杯都讚。","addr":"10F New Orient Hotel, 20 Đống Đa, Hải Châu, Đà Nẵng","mapQ":"The Gypsy Rooftop Restaurant Bar Da Nang","bookUrl":"https://www.tablecheck.com/en/the-gypsy-rooftop-restaurant-bar/reserve/landing","bookLabel":"📅 TableCheck 訂位"},{"id":"gu-wine","name":"Gụ Wine Bistro","cat":"french","p0":true,"saved":true,"rating":"4.9 (314)","tag":"法式自然酒餐酒館｜離飯店近","hours":"天天開 11:00–23:30（午餐可 walk-in）","mustTry":"每日黑板法式小菜、冷肉起司盤、單杯自然酒","price":"單盤約 100k–400k+ VND（人均約 NT$500–1,200 視點酒量）","note":"獨旅喝自然酒配法式小菜氛圍極佳，Day 1 宵夜或 12/29 都很順。","addr":"42 Đặng Vũ Hỷ, An Hải, Sơn Trà, Đà Nẵng","mapQ":"Gu Wine Bistro Da Nang","bookUrl":"https://www.tablecheck.com/en/gu-wine-bistro/reserve/landing","bookLabel":"📅 TableCheck 訂位"},{"id":"le-petit-bistro","name":"Le Petit Bistro Da Nang","cat":"french","p0":true,"saved":true,"rating":"4.7 (386)","tag":"巷弄溫馨法式小酒館","hours":"週二～日 17:00–22:00","warn":"⚠️ 週一公休","mustTry":"白酒煮蛤蜊 (175k)、法式冷肉盤、主廚義麵與排餐","price":"前菜 78k–258k、主餐 210k–350k+；聖誕節慶套餐約 995k–1,200k VND（約 NT$1,250–1,500）","note":"藏在美安巷弄內，溫馨法式家常味，建議提前 2 天訂。","addr":"81/09 Phan Tứ, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng","mapQ":"Le Petit Bistro Da Nang","bookUrl":"https://www.tablecheck.com/en/le-petit-bistro-dng/reserve/message","bookLabel":"📅 TableCheck 訂位"},{"id":"bep-cuon","name":"Bếp Cuốn Đà Nẵng","cat":"viet","p0":false,"saved":true,"rating":"4.9 (19,445)","tag":"米其林入選｜必吃越式米紙捲＆煎餅","hours":"天天開 10:30–21:00｜離 Awaken 很近","mustTry":"中越脆煎餅 Bánh Xèo (60k–90k)、招牌拼盤 Combo (179k–479k)、蒜蓉奶油蝦配法棍 (110k–140k)","price":"人均約 180k–300k VND（約 NT$225–375）","note":"超人氣！獨旅建議吃午餐（11:30 或 14:00）免排隊，或請飯店代打電話訂。","addr":"31-33 Trần Bạch Đằng, Phước Mỹ, Sơn Trà, Đà Nẵng","mapQ":"Bep Cuon Da Nang","bookUrl":"tel:+84702689989","bookLabel":"📞 電話訂位"},{"id":"thia-go","name":"Thìa Gỗ 峴港餐廳","cat":"viet","p0":false,"saved":true,"rating":"4.7 (7,795)","tag":"米其林必比登｜越式家常料理","hours":"天天開 10:00–22:00","mustTry":"南越牛肉河粉 Phở Nam (80k–110k)、西貢大煎餅 (80k–110k)、鮮蝦春捲 (80k)、炒空心菜 (67k)","price":"人均約 150k–250k VND（約 NT$190–310）","note":"綠意庭園環境舒適，離飯店車程 7 分鐘。","addr":"53 Phan Thúc Duyện, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng","mapQ":"Thia Go Restaurant Da Nang","bookUrl":"tel:+842363689005","bookLabel":"📞 電話訂位"},{"id":"moc-quan","name":"Mộc Quán Seafood (峴港人氣冷氣海鮮)","cat":"seafood","saved":true,"rating":"4.7+","tag":"🦞 必吃海鮮｜環境最乾淨冷氣足","hours":"10:30–22:30｜離美溪沙灘＆Awaken 僅 5 分鐘","mustTry":"蒜蓉奶油虎蝦、起司烤扇貝、避風塘炒蟹／香辣蟶子、海鮮炒飯","price":"秤重透明標價｜獨旅點 2–3 樣海鮮人均約 350k–600k VND（約 NT$440–750）","note":"有冷氣、菜單清楚不怕被坑，是峴港口碑最穩的海鮮首選！","addr":"26 Tô Hiến Thành, Phước Mỹ, Sơn Trà, Đà Nẵng","mapQ":"Moc Quan Seafood 26 To Hien Thanh Da Nang"},{"id":"be-ni-2","name":"Hải Sản Bé Ni 2 (美溪沙灘不坑人活龍蝦石斑首選!)","cat":"seafood","saved":true,"rating":"4.5+","tag":"🦞 米其林推薦級｜水族箱明碼標價｜離飯店超近","hours":"10:00–02:00（開到凌晨兩點！）","mustTry":"現撈活龍蝦（清蒸／起司焗烤／蒜蓉）、清蒸活石斑魚 (Cá Mú)、蔥油烤生蠔、蒜炒蟶子","price":"活龍蝦約 1,200k–2,200k/kg（1隻350g小青龍約NT$550–850！）、活石斑 400k–700k/kg","note":"就在美溪沙灘 Võ Nguyên Giáp 大道上！水族箱旁寫明當日價目表，獨旅也能實現龍蝦石斑自由！","addr":"228 Võ Nguyên Giáp, Phước Mỹ, Sơn Trà, Đà Nẵng","mapQ":"Hai San Be Ni 2 Vo Nguyen Giap Da Nang"},{"id":"thoi-co","name":"Hải Sản Thời Cổ (在地人最愛平價透明海鮮)","cat":"seafood","saved":true,"rating":"4.4+","tag":"🦞 美溪沙灘高 CP 不宰客｜價格板超透明","hours":"10:30–23:00｜離 Awaken 飯店約 5 分鐘","mustTry":"活青龍蝦、清蒸石斑魚、奶油炒海螺、海鮮炒麵","price":"活石斑 400k–650k/kg、活龍蝦 1,200k–2,000k/kg；人均約 350k–700k VND","note":"超多峴港當地人吃這間！價格實在、秤重透明不坑觀光客。","addr":"354/1 Võ Nguyên Giáp, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng","mapQ":"Hai San Thoi Co 354/1 Vo Nguyen Giap Da Nang"},{"id":"be-man","name":"Hải Sản Bé Mặn (美溪沙灘傳奇大排檔海鮮)","cat":"seafood","saved":true,"rating":"4.3+","tag":"🦞 現撈水族箱海鮮｜就在 Awaken 同一條路上！","hours":"09:00–00:00（開到午夜！）","mustTry":"現撈清蒸花蟹、炭烤生蠔佐蔥油花生、蒜炒象拔蚌／蟶子、海鮮火鍋","price":"現場水族箱稱重現算｜人均約 350k–700k VND（約 NT$440–875）","note":"峴港最經典的熱鬧海鮮大排檔！就在美溪沙灘大道上，想體驗當地人喝啤酒啃螃蟹必去。","addr":"Lô 9 Võ Nguyên Giáp, Mân Thái, Sơn Trà, Đà Nẵng","mapQ":"Hai San Be Man Vo Nguyen Giap Da Nang"},{"id":"nam-danh","name":"Hải Sản Năm Đảnh (在地人最愛平價巷弄海鮮)","cat":"seafood","saved":true,"rating":"4.3+","tag":"🦞 CP 值破表｜獨旅爽點 4 盤不心痛","hours":"10:30–20:30","mustTry":"羅望子炒蟹、起司烤扇貝、炭烤章魚、海瓜子湯","price":"多數熱炒海鮮每盤只要 60k–90k VND！人均 200k–350k（約 NT$250–440）","note":"藏在山茶區巷子裡，價錢便宜到像批發價，獨旅可以一次點滿整桌不同貝類與海鮮！","addr":"139/59/38 Trần Quang Khải, Thọ Quang, Sơn Trà, Đà Nẵng","mapQ":"Hai San Nam Danh Da Nang"},{"id":"brilliant-seafood","name":"Brilliant Seafood (高質感精品冷氣海鮮)","cat":"seafood","saved":true,"rating":"4.6+","tag":"🦞 高檔質感｜活龍蝦＆帝王蟹明碼標價","hours":"10:00–22:30｜離 Awaken 步行/車程 3 分鐘","mustTry":"奶油焗烤活龍蝦、避風塘大沙公、清蒸石斑魚、海膽粥","price":"人均約 600k–1,200k+ VND（約 NT$750–1,500+）","note":"不想坐塑膠椅流汗、想在高級冷氣餐廳優雅獨享頂級活海鮮首選，就在飯店旁邊！","addr":"178 Hồ Nghinh, An Hải Bắc, Sơn Trà, Đà Nẵng","mapQ":"Brilliant Seafood 178 Ho Nghinh Da Nang"},{"id":"mi-quang-ba-mua","name":"Mỳ Quảng Bà Mua (峴港必吃廣南麵)","cat":"viet","saved":true,"rating":"4.2+","tag":"🍜 在地代表麵食｜已加入你的地圖清單","hours":"06:30–21:30","mustTry":"鮮蝦豬肉廣南麵 (Mì Quảng Tôm Thịt)、田雞廣南麵 (Mì Quảng Ếch)","price":"每碗約 45k–65k VND（約 NT$55–80）","note":"來到峴港一定要吃的在地代表薑黃寬麵，附大片脆米餅＆生菜！","addr":"19 Trần Bình Trọng, Phước Ninh, Hải Châu, Đà Nẵng","mapQ":"My Quang Ba Mua 19 Tran Binh Trong Da Nang"},{"id":"banh-mi-ba-lan","name":"Bánh Mì Bà Lan (峴港在地人法國麵包)","cat":"viet","saved":true,"rating":"4.5+","tag":"🥖 在地排隊名店｜已加入你的地圖清單","hours":"15:00–22:00","mustTry":"綜合豬肉肝醬法國麵包 (Bánh Mì Thập Cẩm)","price":"每條約 25k–35k VND（約 NT$30–45）","note":"酥脆現烤、自製豬肝醬香氣炸裂，回台前帶一條去機場最讚！","addr":"62 Trưng Nữ Vương, Phước Ninh, Hải Châu, Đà Nẵng","mapQ":"Banh Mi Ba Lan 62 Trung Nu Vuong Da Nang"},{"id":"banh-mi-phuong","name":"Bánh Mì Phượng (會安傳奇法國麵包)","cat":"viet","saved":true,"rating":"4.4+","tag":"🥖 會安必吃｜已加入你的地圖清單","hours":"06:30–21:30","mustTry":"招牌綜合 No.3 Mixed（炭烤豬肉＋肝醬＋秘製醬汁）","price":"每條約 35k–45k VND（約 NT$45–55）","note":"安東尼波登盛讚的會安名店，逛燈籠節前墊胃必吃！","addr":"2B Phan Chu Trinh, Cẩm Châu, Hội An","mapQ":"Banh Mi Phuong Hoi An"},{"id":"morning-glory","name":"Morning Glory Signature (會安三寶名店)","cat":"viet","saved":true,"rating":"4.6+","tag":"🏮 會安必吃三寶｜已加入你的地圖清單","hours":"11:00–22:00","mustTry":"會安高樓麵 (Cao Lầu)、白玫瑰餃 (White Rose)、炸雲吞","price":"每道約 80k–160k；人均約 250k–350k VND（約 NT$310–440）","note":"環境雅緻、一次收集會安三大代表料理，獨旅也不尷尬。","addr":"106 Nguyễn Thái Học, Minh An, Hội An","mapQ":"Morning Glory Signature Hoi An"},{"id":"ky-vat","name":"Ky Vat - Vietnamese Restaurant","cat":"viet","saved":true,"rating":"4.9 (787)","tag":"高評價越式料理","hours":"峴港市區","mustTry":"炭烤豬肉米線、越式春捲、家常燉鍋","price":"人均約 150k–250k VND（約 NT$190–310）","note":"你的口袋清單越菜。","addr":"Ky Vat Vietnamese Restaurant, Đà Nẵng","mapQ":"Ky Vat Vietnamese Restaurant Da Nang"},{"id":"vdg","name":"VDG's Restaurant","cat":"viet","saved":true,"rating":"5.0 (1,638)","tag":"滿分口碑越式餐廳","hours":"峴港市區","mustTry":"越式招牌春捲、焦糖魚煲、越式煎餅","price":"人均約 150k–250k VND（約 NT$190–310）","note":"你的口袋清單越菜，評價高達 5.0！","addr":"VDG's Restaurant, Đà Nẵng","mapQ":"VDG's Restaurant Da Nang"},{"id":"ngon-da-nang","name":"NGON DA NANG - Vietnamese Cuisine","cat":"viet","saved":true,"rating":"4.9 (2,639)","tag":"精緻道地越式料理","hours":"峴港市區","mustTry":"中越特色拼盤、檸檬草烤肉、椰子蝦","price":"人均約 180k–300k VND（約 NT$225–375）","note":"你的口袋清單越菜。","addr":"NGON DA NANG Vietnamese Cuisine Restaurant, Đà Nẵng","mapQ":"NGON DA NANG VIETNAMESE CUISINE RESTAURANT"},{"id":"hoangs-kitchen","name":"Hoang's Kitchen Đà Nẵng","cat":"viet","saved":true,"rating":"4.9 (3,445)","tag":"越式與清爽蔬食料理","hours":"峴港市區","mustTry":"酪梨春捲、越式烤肉飯、清爽河粉","price":"人均約 150k–250k VND（約 NT$190–310）","note":"大魚大肉幾天後想吃清爽一點超適合。","addr":"Hoang's Kitchen Đà Nẵng","mapQ":"Hoang's Kitchen Da Nang"},{"id":"ngon-pho-da","name":"Ngon Phố Đà - Homey Vietnamese","cat":"viet","saved":true,"rating":"4.9 (734)","tag":"家常道地越南菜","hours":"峴港市區","mustTry":"家庭式燉肉、脆皮煎餅、越式炒空心菜","price":"人均約 150k–250k VND（約 NT$190–310）","note":"溫馨家常菜風格。","addr":"Ngon Phố Đà, Đà Nẵng","mapQ":"Ngon Pho Da Homey Authentic Vietnamese Cuisine Da Nang"},{"id":"nha-an","name":"Nhà An - Vietnamese Local Food","cat":"viet","saved":true,"rating":"4.8 (4,466)","tag":"人氣在地越菜","hours":"峴港市區","mustTry":"招牌越式春捲、鳳梨海鮮炒飯、炭烤豬肉米線","price":"人均約 150k–260k VND（約 NT$190–325）","note":"你的口袋清單越菜，4,400+ 則高評。","addr":"Nhà An Vietnamese local food restaurant, Đà Nẵng","mapQ":"Nha An Vietnamese local food restaurant Da Nang"},{"id":"olivias-prime","name":"Olivia's Prime Steakhouse (米其林柴火牛排)","cat":"bbq","rating":"4.7+","tag":"🥩 米其林入選｜獨旅大口吃厚切牛排免乾等","hours":"11:00–23:00｜漢江旁 Indochina Mall 1F","mustTry":"USDA Prime 肋眼牛排、澳洲黑安格斯、日本 A5 和牛、烤蘆筍＆松露薯條","price":"牛排約 1,000k–2,500k VND（人均約 NT$1,500–2,500，想吃多快就多快！）","note":"比吃 3 小時法餐更痛快！獨旅坐著大口吃牛排配紅酒完全不無聊。","addr":"74 Bạch Đằng, Hải Châu 1, Hải Châu, Đà Nẵng","mapQ":"Olivia's Prime Steakhouse 74 Bach Dang Da Nang","bookUrl":"https://oliviasprime.com/","bookLabel":"📅 官網訂位"},{"id":"nen-danang","name":"Nén Danang (全越南首間米其林綠星)","cat":"viet","rating":"4.8+","tag":"🌿 米其林綠星｜99% 越南在地食材說故事","hours":"午餐＆晚餐（⚠️ 週一公休，需預付訂金）","mustTry":"推薦「4 道午間套餐」：台北吃不到的現代越式風味，節奏快又省一半！","price":"午間 4 道 1,480k（約 NT$1,850）｜晚餐 7 道 2,420k / 9 道 2,975k VND","note":"想體驗一次「真正只有越南吃得到」的高級料理首選，訂午餐 CP 值最高。","addr":"16 Mỹ Đa Tây 2, Khuê Mỹ, Ngũ Hành Sơn, Đà Nẵng","mapQ":"Nen Danang 16 My Da Tay 2 Da Nang","bookUrl":"https://tablecheck.com/nen-danang-restaurant/reserve","bookLabel":"📅 TableCheck 訂位"},{"id":"buzz-bbq","name":"BUZZ BBQ & BEER - Nhà hàng Bia tươi","cat":"bbq","saved":true,"rating":"4.9 (2,907)","tag":"亞洲 Fusion 燒烤＆鮮釀生啤","hours":"晚餐＆宵夜好去處","mustTry":"炭烤豬肋排、串燒拼盤、招牌鮮釀生啤","price":"人均約 300k–500k VND（約 NT$375–625）","note":"大口吃烤肉配生啤！","addr":"BUZZ BBQ & BEER, Đà Nẵng","mapQ":"BUZZ BBQ & BEER Da Nang"},{"id":"bikini-bottom","name":"Bikini Bottom Express","cat":"bbq","saved":true,"rating":"4.7 (8,753)","tag":"超人氣美式手工漢堡","hours":"離美安區超近，獨旅快速解決一餐超讚","mustTry":"雙層招牌堡 (95k)、啤酒麵糊炸雞堡 (110k)、蒙特婁肉汁起司薯條 Poutine (105k)","price":"漢堡＋薯條飲料約 200k–260k VND（約 NT$250–325）","note":"落地宵夜或不想吃越菜時的罪惡救星！","addr":"Bikini Bottom Express, Mỹ An, Đà Nẵng","mapQ":"Bikini Bottom Express Da Nang"},{"id":"fuji-yaki","name":"Fuji Yaki - Japanese BBQ","cat":"bbq","saved":true,"rating":"4.9 (457)","tag":"日式燒肉","hours":"晚餐推薦","mustTry":"和牛／牛五花烤肉拼盤、牛舌、生啤","price":"人均約 400k–700k VND（約 NT$500–875）","note":"你的口袋清單日式燒肉。","addr":"Fuji Yaki Japanese BBQ Restaurant, Đà Nẵng","mapQ":"Fuji Yaki Japanese BBQ Restaurant Da Nang"},{"id":"kokoro-izakaya","name":"KOKORO IZAKAYA","cat":"bbq","saved":true,"rating":"4.9 (176)","tag":"日式居酒屋｜獨旅友善","hours":"適合下雨天夜晚小酌","mustTry":"炭烤雞肉串燒、炸雞唐揚、明太子玉子燒、Highball","price":"人均約 250k–450k VND（約 NT$310–560）","note":"一個人坐吧台吃串燒喝 Highball 超舒服。","addr":"KOKORO IZAKAYA, Đà Nẵng","mapQ":"KOKORO IZAKAYA Japan Restaurant Da Nang"},{"id":"kanpai-izakaya","name":"Kanpai Izakaya & Sushi","cat":"bbq","saved":true,"rating":"4.9 (2,502)","tag":"日式居酒屋＆壽司手捲","hours":"口碑極高","mustTry":"鮭魚／海膽手捲、炙燒壽司拼盤、日式串燒","price":"人均約 300k–550k VND（約 NT$375–690）","note":"2,500+ 則評論 4.9 分的居酒屋。","addr":"Kanpai Izakaya & Sushi, Đà Nẵng","mapQ":"Kanpai Izakaya & Sushi Da Nang"},{"id":"khong-do-c","name":"영도씨 (NHÀ HÀNG KHÔNG ĐỘ C BBQ KOREA)","cat":"bbq","saved":true,"rating":"4.9 (298)","tag":"道地韓式燒肉","hours":"峴港韓國人愛店","mustTry":"厚切熟成五花肉、泡菜豬肉鍋、蒸蛋","price":"人均約 300k–500k VND（約 NT$375–625）","note":"峴港韓料水準超高，有專人代烤免動手。","addr":"NHÀ HÀNG KHÔNG ĐỘ C ĐÀ NẴNG","mapQ":"NHA HANG KHONG DO C DA NANG BBQ KOREA"},{"id":"danang-yeoul","name":"Danang Yeoul (다낭 여울) Korean Restaurant","cat":"bbq","saved":true,"rating":"4.8 (146)","tag":"韓式料理","hours":"峴港","mustTry":"韓式烤肉、辣炒豬肉、大醬湯","price":"人均約 250k–450k VND（約 NT$310–560）","note":"你的口袋清單韓式餐廳。","addr":"Danang Yeoul Korean Restaurant, Đà Nẵng","mapQ":"Danang Yeoul Korean Restaurant"},{"id":"tue-chi","name":"돼지 BBQ 뷔페 - Tue Chi BBQ Buffet","cat":"bbq","saved":true,"rating":"4.9 (237)","tag":"韓式烤豬肉吃到飽","hours":"食量大首選","mustTry":"五花肉、梅花豬、各式韓式小菜與熟食無限續","price":"吃到飽約 220k–300k VND/人（約 NT$275–375）","note":"想大口吃肉吃爽爽時去這間！","addr":"Tue Chi BBQ Buffet, Đà Nẵng","mapQ":"Tue Chi BBQ Buffet Da Nang"},{"id":"busan-korean","name":"Busan Korean Food (부산국밥집)","cat":"bbq","saved":true,"rating":"4.8 (145)","tag":"釜山豬肉湯飯｜冷雨天救星","hours":"獨旅 1 人用餐最棒","mustTry":"正宗釜山濃郁豬肉湯飯 (Dwaeji Gukbap)、血腸湯飯","price":"每份約 120k–180k VND（約 NT$150–225）","note":"12/27–29 降溫下雨時來碗熱騰騰釜山湯飯超療癒！","addr":"Busan Korean Food, Đà Nẵng","mapQ":"Busan Korean Food Da Nang"},{"id":"korea-bbq-house","name":"Korea BBQ House","cat":"bbq","saved":true,"rating":"4.8 (3,710)","tag":"韓式烤牛肉名店","hours":"3,700+ 好評","mustTry":"特級烤牛肋排、厚切豬五花、冷麵","price":"人均約 350k–600k VND（約 NT$440–750）","note":"口碑超穩的韓式牛肉燒烤。","addr":"Korea BBQ House, Đà Nẵng","mapQ":"Korea BBQ House Da Nang"},{"id":"xliii-coffee","name":"XLIII Specialty Coffee","cat":"cafe","saved":true,"rating":"4.6+","tag":"💻 Mac 首選｜已加入你的地圖清單","hours":"06:30–22:30","mustTry":"淺焙單品手沖、衣索比亞／藝伎冷萃","price":"單杯約 85k–160k VND（約 NT$105–200）","note":"空間寬敞安靜、極簡工業風，帶 Mac 放空或工作超有質感。","addr":"Lô 422 Ngô Thì Sĩ, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng","mapQ":"XLIII Specialty Coffee Da Nang"},{"id":"reply-1988","name":"Reply 1988 Cafe","cat":"cafe","saved":true,"rating":"4.6+","tag":"💻 Mac 雨天首選｜已加入你的地圖清單","hours":"07:00–00:00（開到午夜！）","mustTry":"招牌鹽咖啡 (Cà Phê Muối)、越式煉乳拿鐵、可頌","price":"飲品約 45k–65k VND（約 NT$55–80）","note":"插座多、冷氣強，獨旅帶筆電完全不尷尬！","addr":"20 Lê Hồng Phong, Phước Ninh, Hải Châu, Đà Nẵng","mapQ":"Reply 1988 Cafe Da Nang"},{"id":"ikigai-garden","name":"Ikigai Garden Cafe","cat":"cafe","saved":true,"rating":"4.7+","tag":"💻 Mac 看雨庭院｜已加入你的地圖清單","hours":"07:30–22:00","mustTry":"日式宇治抹茶拿鐵、椰子冰沙咖啡、冷萃","price":"飲品約 45k–70k VND（約 NT$55–90）","note":"日式禪風庭院配雨聲超療癒！","addr":"02 Phan Thành Tài / 60 Nguyễn Chí Thanh, Hải Châu, Đà Nẵng","mapQ":"Ikigai Garden Cafe Da Nang"},{"id":"te-bar","name":"Tê Bar (越共咖啡 3F 無招牌密室調酒)","cat":"bar","saved":true,"rating":"4.8+","tag":"🍸 必去 Speakeasy｜招牌「河粉調酒」","hours":"19:00–01:30","mustTry":"招牌河粉調酒 Phở Cocktail（八角肉桂豆蔻香氣超神！）、越南特色香料特調","price":"每杯約 200k–260k VND（約 NT$250–325）","note":"走進 39-41 Nguyễn Thái Học 的越共咖啡，直接爬上 3 樓找無招牌木門！日系微醺氛圍超適合獨旅坐吧台。","addr":"3F, 39-41 Nguyễn Thái Học, Hải Châu, Đà Nẵng","mapQ":"Te Bar 39 Nguyen Thai Hoc Da Nang"},{"id":"craftsman-bar","name":"The Craftsman Cocktail Bar","cat":"bar","saved":true,"rating":"4.9+","tag":"🍸 美安區復古爵士調酒吧｜離飯店 6 分鐘","hours":"19:00–01:30","mustTry":"煙燻威士忌特調、自製草本琴酒調酒、客製風味調酒","price":"每杯約 180k–250k VND（約 NT$225–310）","note":"超受歐美獨旅者歡迎的質感調酒吧，爵士樂配超專業調酒師，一個人坐吧台聊整晚都很舒服！","addr":"48 Phan Tứ, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng","mapQ":"The Craftsman Cocktail Bar 48 Phan Tu Da Nang"},{"id":"sky36-bar","name":"Sky36 (Novotel 36F 全越最高高空酒吧)","cat":"bar","saved":true,"rating":"4.4+","tag":"🌃 36F 無敵夜景＋DJ 派對","hours":"18:00–02:00","mustTry":"高空特調、香檳／威士忌單杯","price":"每杯約 250k–350k VND（約 NT$310–440）","note":"18:00 看夕陽夜景 Chill，22:00 後轉高能量 DJ 舞者派對！","addr":"36 Bạch Đằng, Thạch Thang, Hải Châu, Đà Nẵng","mapQ":"Sky36 Novotel Danang"},{"id":"on-the-radio","name":"On The Radio Bar (峴港最強 Live Band)","cat":"bar","saved":true,"rating":"4.6+","tag":"🎸 現場樂團大合唱＋後期 DJ","hours":"19:00–02:00","mustTry":"生啤、威士忌可樂、經典調酒","price":"免門票｜啤酒 70k–100k、調酒 160k–220k VND","note":"每天晚上爆滿的傳奇現場樂團酒吧，氣氛超嗨完全不尷尬！","addr":"76 Thái Phiên, Phước Ninh, Hải Châu, Đà Nẵng","mapQ":"On The Radio Bar 76 Thai Phien Da Nang"},{"id":"esco-beach","name":"Esco Beach Bar Lounge (美溪沙灘海景吧)","cat":"bar","saved":true,"rating":"4.5+","tag":"🏖️ 飯店旁沙灘第一排｜看海喝調酒","hours":"08:00–00:00｜離 Awaken 僅 3 分鐘","mustTry":"熱帶水果調酒、精釀啤酒、海景早午餐／火舞秀（週末晚間）","price":"調酒約 160k–230k VND（約 NT$200–290）","note":"就在美溪沙灘上、離 Awaken 超近！下午看海放空或晚上吹海風小酌首選。","addr":"Lô 12 Võ Nguyên Giáp, Phước Mỹ, Sơn Trà, Đà Nẵng","mapQ":"Esco Beach Bar Lounge Da Nang"},{"id":"east-west-brewing","name":"East West Brewing Co. (海景精釀啤酒吧)","cat":"bar","saved":true,"rating":"4.5+","tag":"🍺 越南頂級精釀啤酒｜美溪沙灘旁","hours":"11:00–00:00","mustTry":"精釀試飲 4 小杯 Flight (190k)：百香果 IPA、龍眼啤酒、越式咖啡黑啤","price":"單杯 95k–145k VND（約 NT$120–180）","note":"就在 Võ Nguyên Giáp 海邊大馬路上，一個人坐吧台喝精釀配薯條超爽！","addr":"1A Võ Nguyên Giáp, Phước Mỹ, Sơn Trà, Đà Nẵng","mapQ":"East West Brewing Co Da Nang"},{"id":"cham-museum","name":"峴港占婆雕刻博物館","cat":"sight","saved":true,"rating":"4.2 (8,461)","tag":"室內避雨必訪｜占婆王朝文物","hours":"07:00–17:00","price":"門票 60k VND（約 NT$75）","note":"完美接續 Day 3 美山聖地，12/26 雨天室內首選。","addr":"Số 02 Đường 2 Tháng 9, Bình Hiên, Hải Châu, Đà Nẵng","mapQ":"Da Nang Museum of Cham Sculpture"},{"id":"con-market","name":"Con Market (貢市場)","cat":"sight","saved":true,"rating":"4.3 (23,881)","tag":"最道地在地市場｜熟食天堂","hours":"07:00–19:00","mustTry":"室內熟食區：廣南麵、炸春捲米線、酪梨冰淇淋 Kem Bơ","price":"每樣小吃約 20k–40k VND（約 NT$25–50）","note":"比漢市場更接地氣、物價更實惠！","addr":"290 Hùng Vương, Vĩnh Trung, Thanh Khê, Đà Nẵng","mapQ":"Con Market Da Nang"},{"id":"han-market","name":"越南峴港漢市場 (Han Market)","cat":"sight","saved":true,"rating":"3.9 (47,229)","tag":"觀光伴手禮傳統市場","hours":"06:00–19:00","mustTry":"帶皮腰果、芒果乾、咖啡豆（記得殺價！）","price":"帶皮腰果約 120k–160k / 500g","note":"買伴手禮方便（衣服版型小不建議在這買）。","addr":"119 Trần Phú, Hải Châu 1, Hải Châu, Đà Nẵng","mapQ":"Han Market Da Nang"},{"id":"pink-cathedral","name":"Da Nang Cathedral (粉紅大教堂)","cat":"sight","saved":true,"rating":"4.3 (2,835)","tag":"🎄 12/24 平安夜必訪點燈地標","hours":"週一～六 06:00–17:00（平安夜開放彌撒）","price":"免費參觀","note":"12/24 吃完法餐過來感受平安夜燈海與熱鬧氛圍！","addr":"156 Trần Phú, Hải Châu 1, Hải Châu, Đà Nẵng","mapQ":"Da Nang Cathedral"},{"id":"hoian-memories","name":"《印象會安》大型水上實景秀","cat":"sight","p0":true,"saved":true,"rating":"4.7+","tag":"🎟️ 必訂票｜500人震撼實景秀","hours":"園區 16:00–22:00｜主秀 20:00","warn":"⚠️ 週二公休","price":"Eco 席 600k / High 席 750k / VIP 1,200k VND（約 NT$750–1,500，含園區票）","note":"排在 12/23 (三) 最乾爽日！建議選 High 席視野最棒。","addr":"Cồn Hến, 200 Nguyễn Tri Phương, Cẩm Nam, Hội An","mapQ":"Hoi An Memories Land","bookUrl":"https://booking.hoianmemoriesland.com/","bookLabel":"🎟️ 官方訂票"},{"id":"teh-dar","name":"《Teh Dar》越南竹馬戲 (Lune Center)","cat":"sight","p0":true,"saved":true,"rating":"4.8+","tag":"🎟️ 特色表演｜室內竹穹頂馬戲","hours":"約 18:00 開演（60 分鐘，依當週場次）","price":"Aah! 席約 800k / Ooh! 席 1,250k / Wow! 席 1,750k VND（約 NT$1,000–2,200）","note":"結合部落現場打擊樂與高空竹子特技，下雨也能看！","addr":"01A Nguyễn Phúc Chu, Minh An, Hội An","mapQ":"Hoi An Lune Center","bookUrl":"https://luneproduction.com/","bookLabel":"🎟️ 官方查場次/訂票"},{"id":"bana-hills","name":"巴拿山 Sun World Ba Na Hills","cat":"sight","p0":true,"saved":true,"rating":"4.6+","tag":"🎟️ 經典必去｜佛手橋＋聖誕法國村","hours":"08:00–20:00（山上冷帶外套）","price":"門票含來回纜車約 950k VND（約 NT$1,190）；含午間自助餐套票約 1,250k","note":"12/24 平安夜趁大雨前衝！先線上買好門票免現場排隊。","addr":"Thôn An Sơn, Hòa Ninh, Hòa Vang, Đà Nẵng","mapQ":"Sun World Ba Na Hills","bookUrl":"https://sunworld.vn/","bookLabel":"🎟️ 官方購票"},{"id":"nui-than-tai","name":"神財山溫泉公園 (泥漿浴＋天然溫泉)","cat":"sight","saved":true,"rating":"4.5+","tag":"♨️ 雨天反差神行程","hours":"08:30–17:30","price":"標準入園 480k VND（約 NT$600）含天然溫泉；含泥漿浴套票約 650k–850k","note":"12/27 濕冷 21°C 下雨天泡熱呼呼泥漿浴＋天然溫泉超爽！","addr":"QL14G, Hòa Phú, Hòa Vang, Đà Nẵng","mapQ":"Nui Than Tai Hot Springs Park Da Nang","bookUrl":"https://ticket.nuithantai.vn/","bookLabel":"🎟️ 官方購票"},{"id":"khai-dinh","name":"啟定皇陵 (順化古都選配)","cat":"sight","saved":true,"rating":"4.6+","tag":"👑 12/28 順化亮點｜已加入你的地圖清單","hours":"07:00–17:30","price":"門票 150k VND（約 NT$190）；順化皇城聯票約 360k","note":"全越南最狂的法式巴洛克混搭彩瓷飛龍皇陵，室內華麗雨天也好拍！","addr":"Thủy Bằng, Hương Thủy, Thừa Thiên Huế","mapQ":"Mausoleum of Emperor Khai Dinh Hue"},{"id":"awaken-hotel","name":"Awaken Danang Hotel (你的飯店)","cat":"sight","saved":true,"rating":"4.4 (1,797)","tag":"🏠 全程 10 晚大本營｜美溪沙灘第一排","hours":"24小時櫃檯（可請禮賓代訂位）","note":"離機場 15 分鐘，周邊全是你的口袋清單美食！","addr":"148 Võ Nguyên Giáp, Phước Mỹ, Sơn Trà, Đà Nẵng","mapQ":"Awaken Da Nang Hotel 148 Vo Nguyen Giap"}],"days":[{"date":"12/21","wk":"週一","ico":"🌦️","temp":"19–22°C","weather":"多雲偶陣雨","title":"落地晚間採買專車 ➔ Awaken 入住","tip":"15:20 桃園飛 ➔ 17:20 落地！機場旁 AEON＋大尺碼店全開到 21:30–22:00，順路買齊 15 分鐘就到飯店。","items":[{"time":"17:20–18:20","title":"抵達峴港機場 (DAD) ＆ 開啟 eSIM","badge":"✈️ 抵達","desc":"越南慢台灣 1 小時。領行李出關後可先換少量越盾備用，預約好的包車或直接叫 Grab 出發。"},{"time":"18:30–19:30","title":"AEON Mall 清溪店：晚餐＋買斜肩包＆折疊雨傘","badge":"🛍️ 必買","desc":"離機場 5 分鐘（開到 22:00）！2F MUJI / 1F AEON 超市搞定包包雨傘，順便吃晚餐墊胃。","addr":"46 Điện Biên Phủ, Thanh Khê, Đà Nẵng","mapQ":"AEON Mall Da Nang Thanh Khe"},{"time":"19:35–20:20","title":"大尺碼男裝採買（兩間任選或都逛）","badge":"👕 2XL–3XL","desc":"兩家都在順路上（開到 21:30）！快買 3–4 件上衣褲子，順便挑一件吃法餐穿的 Smart Casual 襯衫。","optionsLinks":[{"label":"Shop Chú Mập（70–160kg 最推）","addr":"205/3 Nguyễn Hoàng, Hải Châu, Đà Nẵng","mapQ":"205 Nguyen Hoang Hai Chau Da Nang"},{"label":"Old Sailor（質感休閒至 5XL）","addr":"234 Ông Ích Khiêm, Thanh Khê, Đà Nẵng","mapQ":"Old Sailor 234 Ong Ich Khiem Da Nang"}]},{"time":"20:40","title":"Awaken Da Nang 入住（＋附近宵夜／小酌）","badge":"🏠 清單","desc":"美溪沙灘第一排，接下來 10 晚零搬家！放完行李想吃宵夜或喝一杯，附近 5 分鐘全都有。","optionsLinks":[{"placeId":"awaken-hotel","label":"Awaken Da Nang Hotel（飯店）"},{"placeId":"be-man","label":"宵夜海鮮：Bé Mặn（開到 00:00！）"},{"placeId":"bikini-bottom","label":"宵夜漢堡：Bikini Bottom Express"},{"placeId":"gu-wine","label":"微醺小酌：Gụ Wine Bistro 自然酒"}]}]},{"date":"12/22","wk":"週二","ico":"🏮","fest":"🏮","temp":"19–24°C","weather":"早雨・午後轉多雲","title":"午去晚回會安：量身訂製＋咖啡課＋竹馬戲＋🏮滿月燈籠節","tip":"今天是 2026 最終場農曆十四滿月燈籠節！早上在飯店躲雨，中午出發；記得先約好 21:30 回程包車避開散場搶車！","items":[{"time":"上午","title":"飯店睡到自然醒＋美溪沙灘散步／早咖啡","badge":"☀️ 懶人","desc":"早晨預報有陣雨，在飯店看海吃早餐，或去旁邊 Esco Beach 喝杯早咖啡。","optionsLinks":[{"placeId":"esco-beach","label":"Esco Beach（飯店旁海景吧）"}]},{"time":"13:30","title":"會安裁縫量身訂製（三間名店任選）","badge":"✂️ 特殊","desc":"40 分鐘車程到會安。178/110kg 訂製亞麻襯衫＆休閒長褲爽度爆表！約好明天 16:30 試穿。","optionsLinks":[{"label":"BeBe Tailor（最快 24–48hr）","addr":"05-07 Hoàng Diệu, Cẩm Châu, Hội An","mapQ":"BeBe Tailor 1 Hoi An","bookUrl":"https://bebetailor.com/","bookLabel":"🌐 官網"},{"label":"Yaly Couture（布料最頂級）","addr":"358 Nguyễn Duy Hiệu, Cẩm Châu, Hội An","mapQ":"Yaly Couture 358 Nguyen Duy Hieu Hoi An","bookUrl":"https://yalycouture.com/","bookLabel":"🌐 官網"},{"label":"Kimmy Tailor（男裝挺度極佳）","addr":"70 Trần Hưng Đạo, Minh An, Hội An","mapQ":"Kimmy Tailor Hoi An"}]},{"time":"14:30–16:30","title":"越南咖啡沖煮工作坊（蛋咖啡／鹽咖啡／滴漏）","badge":"☕ 特殊","desc":"深入學沖越式濾杯與特色咖啡，獨旅互動輕鬆有趣。","mapQ":"Hoi An Vietnamese Coffee Making Class"},{"time":"17:00–19:00","title":"吃會安三寶 ＋ 18:00《Teh Dar》竹馬戲 (60分)","badge":"🎟️ 必看","desc":"17:30 進 Lune Center 喝迎賓飲料，18:00 看越南版太陽馬戲團（推薦 Ooh! 席），19:00 散場剛好無縫逛燈籠節！","optionsLinks":[{"placeId":"teh-dar","label":"《Teh Dar》竹馬戲 (18:00–19:00)"},{"placeId":"morning-glory","label":"Morning Glory（高樓麵三寶）"},{"placeId":"banh-mi-phuong","label":"Bánh Mì Phượng（傳奇法棍）"}]},{"time":"19:00–21:15","title":"🏮 會安滿月燈籠節（2026 壓軸最終場！）","badge":"🏮 節慶","desc":"全鎮熄電燈只剩數千絲綢燈籠！避開擠爆的安會橋，走懷河東岸放水燈＋聽街頭民歌，21:30 搭專車回 Awaken。","addr":"Phố cổ Hội An, Quảng Nam","mapQ":"Hoi An Ancient Town"}]},{"date":"12/23","wk":"週三","ico":"⛅","temp":"21–27°C","weather":"陰天偏乾（最乾爽！）","title":"全趟最乾爽日：包車美山聖地＋會安取新衣＋印象會安秀","tip":"這天最乾爽暖和！直接包一台車從 Awaken 出發串完「美山 ➔ 會安 ➔ 印象會安 ➔ 回飯店」，極致省力！","items":[{"time":"09:00–13:00","title":"美山聖地 (My Son Sanctuary)","badge":"🏛️ 經典","desc":"世界遺產千年占婆紅磚神廟（越南小吳哥窟），12 月微涼逛起來完全不中暑，記得看傳統占婆舞！","addr":"Duy Phú, Duy Xuyên, Quảng Nam","mapQ":"My Son Sanctuary"},{"time":"14:00–16:00","title":"下午體驗二選一（或兩個都玩！）","badge":"🛶 經典/特殊","desc":"熱鬧奇觀玩 45 分鐘椰子船（150k–200k）；安靜質感做 1 小時可折疊絲綢燈籠帶回台灣（250k–350k）。","optionsLinks":[{"label":"選1：迦南島簸箕椰子船 (45分)","addr":"Cẩm Thanh, Hội An, Quảng Nam","mapQ":"Cam Thanh Coconut Forest Hoi An"},{"label":"選2：會安手作絲綢燈籠工坊 (1hr)","addr":"Hoi An Lantern Making Class, Hội An","mapQ":"Hoi An Lantern Making Workshop"}]},{"time":"16:30","title":"會安裁縫店試穿＆取新衣","badge":"✂️ 取件","desc":"試穿滿意直接帶走！若需微調請店家改完直接快遞送到峴港 Awaken 櫃檯。","mapQ":"BeBe Tailor 1 Hoi An"},{"time":"17:30–21:15","title":"印象會安公園＋20:00《印象會安》大型實景秀","badge":"🎟️ 必訂票","desc":"週二公休所以排今天！推薦買 HIGH 席（750k）或遮雨 VIP 席（1,200k），散場原車 40 分鐘直回 Awaken。","placeId":"hoian-memories"}]},{"date":"12/24","wk":"週四","ico":"🎄","fest":"🎄","temp":"22–28°C","weather":"多雲偶短陣雨","title":"🎄平安夜：巴拿山聖誕村 ➔ 🦞活龍蝦石斑大餐＋教堂＋Live Band！","tip":"08:00 早點上巴拿山買純纜車票！晚上不拘束吃 3 小時法餐，改吃帝王活海鮮＋看聖誕燈＋聽 Live Band 爽度破表！","items":[{"time":"08:00–16:00","title":"巴拿山 Sun World（佛手橋＋法國村聖誕城）","badge":"🎟️ 必訂票","desc":"買純纜車票（約 1,000k）即可！山上冷必帶外套；先拍佛手橋 ➔ 愛情花園 ➔ 法國村聖誕樹＋高山過山車 ➔ Beer Plaza 喝德式鮮啤 ➔ 15:15 提早下山避人潮。","placeId":"bana-hills"},{"time":"18:30","title":"🎄 平安夜帝王活海鮮大餐（活龍蝦＋活石斑自由！）","badge":"🦞 爽度天花板","desc":"拿原本吃法餐的一半預算就在飯店旁大嗑活青龍兩吃＋清蒸石斑＋鹹蛋黃香螺配法棍！","optionsLinks":[{"placeId":"be-ni-2","label":"首選1：Bé Ni 2（明碼標價活龍蝦石斑）"},{"placeId":"brilliant-seafood","label":"首選2：Brilliant Seafood（精品冷氣活海鮮）"},{"placeId":"moc-quan","label":"首選3：Mộc Quán Seafood（人氣冷氣海鮮）"}]},{"time":"21:00–深夜","title":"粉紅大教堂平安夜＋漢江聖誕樹 ➔ Live Band / 密室酒吧！","badge":"🎄 節慶+酒","desc":"飯後逛粉紅大教堂＆漢江 20m 聖誕樹，接著去 On The Radio 聽平安夜 Live Band 或 Tê Bar 坐吧台跟調酒師聊天喝河粉調酒！","optionsLinks":[{"placeId":"pink-cathedral","label":"Da Nang Cathedral（粉紅大教堂）"},{"label":"漢江東岸公園 20m 聖誕樹燈海","addr":"Đường Trần Hưng Đạo, Sơn Trà, Đà Nẵng","mapQ":"Dragon Bridge East Bank Park Da Nang"},{"placeId":"on-the-radio","label":"On The Radio（聖誕夜最強 Live Band）"},{"placeId":"te-bar","label":"Tê Bar（越共咖啡 3F 密室調酒）"}]}]},{"date":"12/25","wk":"週五","ico":"🌧️","fest":"🎄","temp":"22–27°C","weather":"陰有穩定降雨","title":"🎄聖誕降雨享受日：Mac 咖啡＋米其林越菜＋Spa＋牛排/燒肉＋龍橋＆酒吧","tip":"今天預報有雨，排滿滿室內高質感行程！晚上大口吃米其林牛排或韓式烤肉，再去爵士酒吧坐吧台！","items":[{"time":"10:00–12:00","title":"特色咖啡廳帶 Mac 看雨放空（三間神店）","badge":"💻 Mac","desc":"XLIII 離飯店 7 分鐘美術館級精品手沖；Reply 1988 插座最多鹽咖啡超強；Ikigai 日式庭院聽雨超療癒！","optionsLinks":[{"placeId":"xliii-coffee","label":"XLIII Specialty（極簡手沖・7分）"},{"placeId":"reply-1988","label":"Reply 1988（插座最多・鹽咖啡）"},{"placeId":"ikigai-garden","label":"Ikigai Garden（日式庭院看雨）"}]},{"time":"12:30","title":"午餐：Bếp Cuốn Đà Nẵng（米其林入選）","badge":"⭐ 清單","desc":"離 Awaken 超近！中午去吃超人氣越式米紙捲＆煎餅，避開晚餐大排長龍。","placeId":"bep-cuon"},{"time":"14:30–16:30","title":"越式洗頭＋掏耳＋全身熱石 Spa（三間名店）","badge":"💆 放鬆","desc":"下雨天最爽的享受！Herbal 按摩最強、KiaSu 專精越式草本洗頭、Queen 溫熱竹子按摩超解壓。","optionsLinks":[{"label":"Herbal Spa（人氣 No.1 離飯店5分）","addr":"201 Dương Đình Nghệ, Sơn Trà, Đà Nẵng","mapQ":"Herbal Spa 201 Duong Dinh Nghe Da Nang","bookUrl":"https://herbalspa.vn/","bookLabel":"📅 預約"},{"label":"KiaSu Spa（正統越式草本洗頭）","addr":"433/1 Trần Hưng Đạo, Sơn Trà, Đà Nẵng","mapQ":"KiaSu Spa Da Nang","bookUrl":"https://kiasuspa.com/","bookLabel":"📅 預約"},{"label":"Queen Spa（溫熱竹子／蠟燭按摩）","addr":"144 Phạm Cự Lượng, Sơn Trà, Đà Nẵng","mapQ":"Queen Spa 144 Pham Cu Luong Da Nang","bookUrl":"https://www.queenspadanang.vn/","bookLabel":"📅 預約"}]},{"time":"18:30","title":"🎄 聖誕大口吃肉夜：米其林柴火牛排 OR 韓式烤牛","badge":"🥩 爽吃免乾等","desc":"不用拘束等 3 小時法餐！吃 Olivia's Prime 厚切肋眼配紅酒，或去你清單裡的韓式烤牛肉吃爽爽！","optionsLinks":[{"placeId":"olivias-prime","label":"Olivia's Prime（米其林柴火牛排）"},{"placeId":"korea-bbq-house","label":"Korea BBQ House（韓式烤牛）"},{"placeId":"khong-do-c","label":"영도씨 BBQ KOREA（熟成五花肉）"}]},{"time":"21:00–23:00","title":"龍橋噴火秀 ➔ 美安爵士調酒吧坐吧台","badge":"🔥 經典+酒","desc":"21:00 看週五限定龍橋噴火噴水秀，散場去 The Craftsman 爵士調酒吧坐吧台跟調酒師聊天小酌！","optionsLinks":[{"label":"龍橋東端龍頭（21:00 噴火秀）","addr":"Cầu Rồng, Sơn Trà, Đà Nẵng","mapQ":"Dragon Bridge Da Nang"},{"placeId":"craftsman-bar","label":"The Craftsman（美安質感爵士調酒）"}]}]},{"date":"12/26","wk":"週六","ico":"🌧️","temp":"22–24°C","weather":"轉涼・較大雨勢","title":"室內文化＋雙市場尋寶＋輕鬆法式小館/平價海鮮＋高空酒吧","tip":"今天有雨，白天把博物館＋雙市場＋3D 館收齊；晚上想吃輕鬆不貴的法式小館或批發級海鮮都超讚！","items":[{"time":"10:00","title":"峴港占婆雕刻博物館（室內避雨）","badge":"🏛️ 清單","desc":"看完 Day 3 美山聖地再來看千年雕刻真品，超有共鳴！","placeId":"cham-museum"},{"time":"12:00–15:00","title":"貢市場在地覓食 ➔ 漢市場／Lotte Mart 掃貨","badge":"🍜 清單","desc":"在貢市場吃廣南麵、酪梨冰；順路去漢市場（順便去對面 Soạn Hà 銀樓換匯！）或 Lotte Mart 掃伴手禮！","optionsLinks":[{"placeId":"con-market","label":"Con Market 貢市場（吃在地小吃）"},{"placeId":"han-market","label":"漢市場 Han Market（對面 Soạn Hà 換匯）"},{"label":"Lotte Mart（大超市明碼標價）","addr":"06 Nại Nam, Hải Châu, Đà Nẵng","mapQ":"Lotte Mart Da Nang"}]},{"time":"15:30","title":"室內趣味打卡：3D 藝術博物館 Art in Paradise（選配）","badge":"🎨 雨備","desc":"離飯店車程 8 分鐘的超大型室內 3D 錯覺美術館，下雨天想動一動拍照很促咪！","addr":"Lô C2-10 Trần Nhân Tông, Thọ Quang, Sơn Trà, Đà Nẵng","mapQ":"Art in Paradise Da Nang"},{"time":"19:00","title":"週六晚餐：高 CP 法式小館／自然酒 OR 巷弄批發海鮮","badge":"🍷🦞 彈性選","desc":"花 NT$700–900 吃傳統紅酒燉牛肉／鴨肝自然酒完全沒壓力；或衝 Năm Đảnh 爽點 5 盤海鮮才 NT$400！","optionsLinks":[{"placeId":"le-petit-bistro","label":"Le Petit Bistro（NT$700 傳統法菜）"},{"placeId":"gu-wine","label":"Gụ Wine Bistro（黑膠自然酒＆鴨肝）"},{"placeId":"nam-danh","label":"Năm Đảnh（批發價平價巷弄海鮮）"}]},{"time":"21:30","title":"週六酒吧續攤（10F 高空夜景 vs 密室調酒）","badge":"🍸 夜生活","desc":"Gypsy 10F 看漢江夜景微醺；或去 Tê Bar 喝招牌「河粉調酒」！","optionsLinks":[{"placeId":"gypsy-rooftop","label":"Gypsy Rooftop（10F 高空餐酒）"},{"placeId":"te-bar","label":"Tê Bar（越共咖啡 3F 密室調酒）"}]}]},{"date":"12/27","wk":"週日","ico":"🌧️","temp":"21–22°C","weather":"較大雨勢・偏涼有風","title":"濕冷雨天反差爽：神財山泥漿溫泉 ＋ 日式居酒屋＆精釀啤酒夜","tip":"21°C 下雨天去神財山泡熱溫泉＋泥漿浴超級享受！懶得拉車就切版本 B 在市區爽吃！","options":[{"label":"♨️ 版本 A：神財山泥漿溫泉（推薦！）","items":[{"time":"10:00–16:00","title":"包車去神財山溫泉公園（泥漿浴＋日式湯屋）","badge":"♨️ 特殊","desc":"峴港郊區大型天然溫泉度假園區！21°C 下雨天泡火山礦物泥漿浴＋日式露天溫泉＋吃溫泉蛋，完全不冷超爽！","placeId":"nui-than-tai"},{"time":"19:00","title":"泡完湯坐吧台吃串燒／手捲：日式居酒屋夜","badge":"🍶 清單","desc":"獨旅坐居酒屋吧台吃串燒配 Highball 最自在！","optionsLinks":[{"placeId":"kokoro-izakaya","label":"KOKORO IZAKAYA（獨旅吧台串燒）"},{"placeId":"kanpai-izakaya","label":"Kanpai Izakaya & Sushi（4.9⭐壽司手捲）"},{"placeId":"fuji-yaki","label":"Fuji Yaki（日式燒肉）"}]},{"time":"21:30","title":"海邊精釀啤酒小酌（East West Brewing）","badge":"🍺 酒吧","desc":"就在美溪沙灘大馬路上，喝杯百香果 IPA 或咖啡黑啤完美收尾！","placeId":"east-west-brewing"}]},{"label":"☕ 版本 B：純市區極致吃喝懶人版","items":[{"time":"12:00","title":"午餐：Thìa Gỗ（米其林必比登越菜）","badge":"⭐ 清單","desc":"睡飽直接去飯店旁吃招牌煎餅與南越河粉！","placeId":"thia-go"},{"time":"14:30","title":"Ikigai Garden Cafe 帶 Mac 看雨放空","badge":"💻 Mac","desc":"日式禪風庭院配雨聲，超療癒！","placeId":"ikigai-garden"},{"time":"19:00","title":"在地透明活海鮮 OR 日式居酒屋 ➔ 21:00 補看龍橋","badge":"🦞 清單","desc":"去飯店旁 Thời Cổ 吃在地透明海鮮，或去 KOKORO / Kanpai 坐吧台喝一杯！","optionsLinks":[{"placeId":"thoi-co","label":"Thời Cổ（美溪在地高 CP 透明海鮮）"},{"placeId":"kokoro-izakaya","label":"KOKORO IZAKAYA（日式串燒）"},{"placeId":"kanpai-izakaya","label":"Kanpai Izakaya & Sushi（壽司手捲）"}]}]}]},{"date":"12/28","wk":"週一","ico":"🌦️","temp":"19–22°C","weather":"陰天偶零星雨（趨緩）","title":"深度選配：海雲關＋順化古都一日包車（或純吃喝慢活）","tip":"前一天晚上看天氣與體力再決定要不要去順化即可！（提醒：Le Petit Bistro 與 Nén Danang 週一公休）","options":[{"label":"🚗 版本 A：海雲關＋順化古都（9–10hr）","items":[{"time":"08:30–10:30","title":"最美海雲關公路 ➔ 俯瞰靈姑灣潟湖","badge":"🌊 特殊","desc":"《國家地理》人生必訪公路，坐包車停高點拍山海大景。","mapQ":"Hai Van Pass Da Nang"},{"time":"11:30–13:00","title":"順化正宗牛肉粉＋發源地鹽咖啡","badge":"🍜 必吃","desc":"順化就是 Bún Bò Huế 與爆紅鹽咖啡（Cà Phê Muối）的發源地！","mapQ":"Ca Phe Muoi Hue"},{"time":"13:30–16:30","title":"順化古都三大亮點（皇城＋啟定皇陵＋廢墟石龍）","badge":"👑 世界遺產","desc":"啟定皇陵的法式巴洛克混搭彩瓷飛龍極震撼！愛獵奇可加停胡水仙廢棄水龍公園。","optionsLinks":[{"placeId":"khai-dinh","label":"啟定皇陵（最狂彩瓷巴洛克）"},{"label":"順化皇城（阮朝紫禁城）","mapQ":"Imperial City Hue"},{"label":"胡水仙廢棄石龍公園（獵奇選配）","mapQ":"Ho Thuy Tien Abandoned Water Park Hue"}]},{"time":"19:00","title":"回峴港吃熱湯飯或燒烤生啤收尾","badge":"🍲 清單","desc":"走海雲隧道快速回城，來碗熱呼呼釜山湯飯或大口吃烤肉配生啤！","optionsLinks":[{"placeId":"busan-korean","label":"Busan Korean Food（釜山湯飯）"},{"placeId":"buzz-bbq","label":"BUZZ BBQ & BEER（燒烤生啤）"}]}]},{"label":"🛌 版本 B：不拉車・峴港美食＋海鮮＋酒吧日","items":[{"time":"中午","title":"清單高分越菜／在地廣南麵解鎖","badge":"⭐ 清單","desc":"把你清單裡評價 4.9–5.0 的高分餐廳或正宗廣南麵慢慢收掉！","optionsLinks":[{"placeId":"vdg","label":"VDG's Restaurant (5.0⭐)"},{"placeId":"ky-vat","label":"Ky Vat Vietnamese (4.9⭐)"},{"placeId":"mi-quang-ba-mua","label":"Mỳ Quảng Bà Mua（廣南麵）"}]},{"time":"下午","title":"美安區咖啡廳用 Mac ＋ Queen Spa 竹子按摩","badge":"💆 放鬆","desc":"試試 Queen Spa 溫熱竹子按摩，徹底充電。","mapQ":"Queen Spa 144 Pham Cu Luong Da Nang","bookUrl":"https://www.queenspadanang.vn/","bookLabel":"📅 Queen Spa"},{"time":"晚上","title":"大排檔海鮮／燒烤 ＋ 精釀＆調酒夜","badge":"🦞🍺","desc":"飯店門口就能吃 Bé Mặn 活海鮮或 BUZZ BBQ，飯後去 East West 喝精釀！","optionsLinks":[{"placeId":"be-man","label":"Bé Mặn 海鮮大排檔（飯店旁）"},{"placeId":"buzz-bbq","label":"BUZZ BBQ & BEER（烤肉生啤）"},{"placeId":"east-west-brewing","label":"East West Brewing（百香果 IPA）"}]}]}]},{"date":"12/29","wk":"週二","ico":"☁️","temp":"16–21°C","weather":"微涼多雲偶小雨","title":"山茶半島尋葉猴＋五行山＋米其林綠星午餐／法餐彈性日","tip":"轉涼到 16–21°C 記得穿外套！如果臨時想體驗頂級精緻餐飲，今天中午 Nén 綠星或晚上法餐隨時能補上！","items":[{"time":"09:30–11:30","title":"山茶半島靈應寺 ➔ 猴山尋珍稀紅腿白臀葉猴","badge":"🐒 生態","desc":"看 67 公尺白玉觀音俯瞰峴港灣，請司機順開猴山段碰運氣看瀕危「五彩葉猴」！","addr":"Chùa Linh Ứng, Bãi Bụt, Sơn Trà, Đà Nẵng","mapQ":"Linh Ung Pagoda Son Tra Da Nang"},{"time":"12:00–13:30","title":"五行山（懶人搭電梯上山探玄空洞）","badge":"⛰️ 經典","desc":"買電梯票直達半山腰免爬斷腿！鐘乳石佛寺洞穴超壯觀。","addr":"81 Huyền Trân Công Chúa, Hòa Hải, Ngũ Hành Sơn, Đà Nẵng","mapQ":"Marble Mountains Da Nang"},{"time":"15:00","title":"美溪沙灘散步吹風＋海景酒吧看海","badge":"🏖️ 放空","desc":"就在飯店門口，微涼不曬去 Esco Beach 坐躺椅喝杯熱椰子咖啡或調酒超愜意！","optionsLinks":[{"placeId":"esco-beach","label":"Esco Beach Bar Lounge（海景第一排）"}]},{"time":"19:00","title":"晚餐完全彈性：韓式燒肉吃到飽 OR 臨時想試法餐","badge":"🥩🍷 彈性","desc":"想大口吃肉去 Tue Chi 韓式烤肉吃到飽；若屆時心血來潮想試試米其林法餐，點下面直接看當天有沒有空位！","optionsLinks":[{"placeId":"tue-chi","label":"Tue Chi BBQ Buffet（韓式烤豬吃到飽）"},{"placeId":"nen-danang","label":"Nén Danang（米其林綠星現代越菜）"},{"placeId":"le-comptoir","label":"備案法餐：Le Comptoir（看當天位子）"},{"placeId":"the-temptation","label":"備案法餐：The Temptation（花園法餐）"}]}]},{"date":"12/30","wk":"週三","ico":"🎉","fest":"🎆","temp":"16–21°C","weather":"微涼多雲偶小雨","title":"海鮮＆伴手禮補齊 ➔ 🎉壓軸：2027 峴港新年節開幕＋高空派對！","tip":"因為明天傍晚就要搭機，今晚就是你的「壓軸跨年慶典＋微醺之夜」！記得穿外套帶折疊傘。","items":[{"time":"11:30–16:00","title":"午餐海鮮／清單遺珠 ➔ Lotte Mart 掃齊伴手禮","badge":"🦞🛍️","desc":"把握最後完整白天！把還沒吃到的平價巷弄海鮮 Năm Đảnh 或高分越菜補齊，再去超市買咖啡腰果打包。","optionsLinks":[{"placeId":"nam-danh","label":"Năm Đảnh（超便宜巷弄海鮮）"},{"placeId":"moc-quan","label":"Mộc Quán Seafood（冷氣海鮮）"},{"label":"Lotte Mart（大超市買伴手禮）","addr":"06 Nại Nam, Hải Châu, Đà Nẵng","mapQ":"Lotte Mart Da Nang"}]},{"time":"17:00–21:30","title":"🎉 2027 峴港新年節開幕（白藤步行街）","badge":"🎆 節慶壓軸","desc":"開幕首日！多國國際文化市集＋近 100 攤新年美食街＋漢江燈海與舞台表演，把新年慶典感一次拉滿！","addr":"Đường Bạch Đằng, Hải Châu, Đà Nẵng","mapQ":"Bach Dang Walking Street Da Nang"},{"time":"21:30–深夜","title":"最後一晚高空派對／Live Band／密室酒吧！","badge":"🌙 必逛酒吧","desc":"舉杯慶祝這趟超爽獨旅！想看 36F 夜景派對選 Sky36、質感小酌選 Gypsy／Tê Bar、愛聽團選 On The Radio！","optionsLinks":[{"placeId":"sky36-bar","label":"Sky36（36F 全越最高酒吧）"},{"placeId":"gypsy-rooftop","label":"Gypsy Rooftop（10F 高空餐酒）"},{"placeId":"te-bar","label":"Tê Bar（3F 密室河粉調酒）"},{"placeId":"on-the-radio","label":"On The Radio（最強 Live Band）"}]}]},{"date":"12/31","wk":"週四","ico":"✈️","temp":"16–20°C","weather":"微涼多雲偶小雨","title":"優雅收尾：美食＋出發前越式洗頭 Spa ➔ 18:00 返台","tip":"Awaken 到機場只要 15 分鐘！15:40 從飯店出發去機場超從容。","items":[{"time":"11:00–11:30","title":"打包退房（行李寄放 Awaken 櫃檯）","badge":"🧳 退房","desc":"檢查 Mac、充電器、護照、會安定製服與伴手禮是否都收妥！"},{"time":"12:00–13:15","title":"最後一頓收尾大餐（海鮮／米其林越菜任選）","badge":"⭐ 清單","desc":"挑一間你最愛或還沒吃到的清單好店好好告別中越！","optionsLinks":[{"placeId":"bep-cuon","label":"Bếp Cuốn（米其林入選）"},{"placeId":"thia-go","label":"Thìa Gỗ（米其林必比登）"},{"placeId":"brilliant-seafood","label":"Brilliant Seafood（飯店旁頂級海鮮）"},{"placeId":"nha-an","label":"Nhà An（4,400+ 好評越菜）"}]},{"time":"13:30–15:00","title":"出發前最後 90 分鐘：越式洗頭＋全身按摩","badge":"💆 最爽收尾","desc":"洗完頭香噴噴、肩頸鬆開直接去搭飛機，舒服到起飛！","optionsLinks":[{"label":"Charm Spa Grand（五星包廂）","addr":"36 Thái Phiên, Hải Châu, Đà Nẵng","mapQ":"Charm Spa Grand Da Nang","bookUrl":"https://charmspagrand.com/","bookLabel":"📅 預約"},{"label":"KiaSu Spa（正統越式洗頭）","addr":"433/1 Trần Hưng Đạo, Sơn Trà, Đà Nẵng","mapQ":"KiaSu Spa Da Nang","bookUrl":"https://kiasuspa.com/","bookLabel":"📅 預約"},{"label":"Herbal Spa（離 Awaken 最近）","addr":"201 Dương Đình Nghệ, Sơn Trà, Đà Nẵng","mapQ":"Herbal Spa 201 Duong Dinh Nghe Da Nang","bookUrl":"https://herbalspa.vn/","bookLabel":"📅 預約"}]},{"time":"15:40–16:00","title":"領行李買法棍 ➔ 15 分鐘直達峴港機場","badge":"✈️ 18:00 起飛","desc":"順手買條現烤越式法國麵包帶去機場，從容登機返台！","optionsLinks":[{"placeId":"banh-mi-ba-lan","label":"Bánh Mì Bà Lan（順路買法棍）"},{"label":"峴港國際機場 (DAD)","addr":"Sân bay Quốc tế Đà Nẵng, Hải Châu, Đà Nẵng","mapQ":"Da Nang International Airport"}]}]}],"customTabs":[{"id":"night","icon":"🌙","label":"深夜放鬆","hero":{"badge":"🌙 After Dark 深夜放鬆＆夜生活模式","title":"越式洗頭・密室調酒・高空派對・防雷手冊","subtitle":"一個人晚上想放鬆、微醺或逛夜場，這裡挑好正派口碑洗頭按摩、最強酒吧夜店，還有必看避坑提醒。隨時點右上角「🏠 回飯店」秒回家！"},"subTabs":[{"id":"spa","label":"💆 洗頭＆按摩","cards":[{"name":"KiaSu Spa（專精正統越式草本洗頭）","tag":"💆 越式洗頭＋掏耳＋肩頸｜龍橋旁","hours":"09:00–22:00","price":"💰 越式草本洗頭＋掏耳＋肩頸 60分 約 350k–450k VND（約 NT$440–560）","desc":"想體驗道地「越式草本洗頭（Gội đầu dưỡng sinh）」＋溫熱水循環＋臉部清潔按摩，這家專門店口碑極佳！","addr":"433/1 Trần Hưng Đạo, An Hải, Sơn Trà, Đà Nẵng","mapQ":"KiaSu Spa Da Nang","bookUrl":"https://kiasuspa.com/","bookLabel":"📅 官網預約"},{"name":"Herbal Spa（峴港人氣第一名）","tag":"🌿 四手按摩＋草本熱石｜離 Awaken 5 分鐘","hours":"09:00–22:30（最晚預約 21:00）","price":"💰 招牌草本/熱石 60分 550k / 90分 750k（約 NT$690–940）；四手按摩約 1,150k","desc":"峴港超強口碑名店，環境安靜乾淨、手法專業不推銷，淋雨後去按 90–120 分鐘像重生。","addr":"201 Dương Đình Nghệ, An Hải Bắc, Sơn Trà, Đà Nẵng","mapQ":"Herbal Spa 201 Duong Dinh Nghe Da Nang","bookUrl":"https://herbalspa.vn/","bookLabel":"📅 官網預約"},{"name":"Queen Spa（16年竹子＆蠟燭按摩始祖）","tag":"🕯️ 獨特溫熱蠟燭＆竹子按摩｜山茶區","hours":"09:00–22:00（最晚預約 20:30）","price":"💰 溫熱竹子／蠟燭按摩 60分 500k / 90分 680k VND（約 NT$625–850）","desc":"峴港最資深口碑 Spa 之一，12 月微涼雨天做溫熱竹子按摩超級解壓！","addr":"144 Phạm Cự Lượng, An Hải, Sơn Trà, Đà Nẵng","mapQ":"Queen Spa 144 Pham Cu Luong Da Nang","bookUrl":"https://www.queenspadanang.vn/","bookLabel":"📅 官網預約"},{"name":"Charm Spa Grand","tag":"✨ 五星級獨立包廂｜開到 23:00","hours":"09:00–23:00","price":"💰 全身深層／越式按摩 60分約 550k–650k / 90分 750k–900k VND","desc":"高規格豪華環境、獨立私密空間、深層指壓與越式按摩皆有，適合 12/31 搭機前最後享受。","addr":"36 Thái Phiên, Phước Ninh, Hải Châu, Đà Nẵng","mapQ":"Charm Spa Grand Da Nang","bookUrl":"https://charmspagrand.com/","bookLabel":"📅 官網預約"},{"name":"Rosa Spa（越式洗頭＋全身放鬆）","tag":"🌸 越式洗頭＆足部按摩","hours":"09:00–22:30","price":"💰 越式洗頭／足療 60分約 300k–450k VND（約 NT$375–560）","desc":"乾淨明亮的口碑越式洗頭與全身舒壓店，價格透明。","addr":"Rosa Spa, Đà Nẵng","mapQ":"Rosa Spa Da Nang","bookUrl":"https://rosaspadanang.com/","bookLabel":"📅 官網預約"},{"name":"深夜正派按摩備案：Levénin Spa / Heart Spa","tag":"🌙 營業至凌晨 01:00–02:00","hours":"晚上 22:30 後仍營業（出發前先看 Google 即時狀態）","price":"💰 60–90分約 350k–650k VND（入內先確認透明價目表）","desc":"半夜喝酒或散步完突然想按腳放鬆，選有透明價目表、Google 高評價的正派深夜 Spa 最安心。","addr":"Levénin Spa, Đà Nẵng","mapQ":"Levenin Spa Da Nang"}]},{"id":"bar","label":"🍸 酒吧＆夜店","cards":[{"name":"Tê Bar（越共咖啡 3F 無招牌密室調酒）","tag":"🍸 必去 Speakeasy｜招牌「河粉調酒」","hours":"19:00–01:30","price":"💰 招牌河粉調酒 Phở Cocktail＆創意特調 約 200k–260k VND/杯（約 NT$250–325）","desc":"超酷暗門體驗！走進 39-41 Nguyễn Thái Học 的 Cộng Cà Phê，直上三樓找無招牌木門。日系幽暗氛圍，獨旅坐吧台超有感！","addr":"3F, 39-41 Nguyễn Thái Học, Hải Châu, Đà Nẵng","mapQ":"Te Bar 39 Nguyen Thai Hoc Da Nang"},{"name":"Sky36（Novotel 36F 全越南最高高空酒吧）","tag":"🌃 36F 奢華高空夜景＋DJ 派對","hours":"18:00–02:00","price":"💰 單杯調酒 250k–350k VND（約 NT$310–440）；免門票或抵低消一杯","desc":"35–37 樓俯瞰整個漢江、龍橋與峴港海岸線！傍晚看景 Chill，22:00 後轉高能量 EDM 與舞者表演。","addr":"36 Bạch Đằng, Thạch Thang, Hải Châu, Đà Nẵng","mapQ":"Sky36 Novotel Danang"},{"name":"Gypsy Rooftop Restaurant & Bar（你的清單！）","tag":"🍷 10F 高空地中海餐酒館","hours":"17:00–00:00","price":"💰 調酒 210k–280k VND｜低消約 300k/人","desc":"已在你的清單裡！氛圍比 Sky36 更質感微醺，適合吃完飯來喝兩杯看夜景。","addr":"10F, 20 Đống Đa, Hải Châu, Đà Nẵng","mapQ":"The Gypsy Rooftop Restaurant Bar Da Nang","bookUrl":"https://www.tablecheck.com/en/the-gypsy-rooftop-restaurant-bar/reserve/landing","bookLabel":"📅 TableCheck 訂位"},{"name":"On The Radio Bar（峴港最強現場樂團）","tag":"🎸 爆滿 Live Band＋後期 DJ","hours":"19:00–02:00","price":"💰 免門票｜啤酒 70k–100k、調酒 160k–220k VND（約 NT$90–275）","desc":"峴港 2011 年開到現在的傳奇現場樂團酒吧！氣氛炸裂、全場大合唱，一個人站在吧台聽團超爽完全不尷尬。","addr":"76 Thái Phiên, Phước Ninh, Hải Châu, Đà Nẵng","mapQ":"On The Radio Bar 76 Thai Phien Da Nang"},{"name":"OQ Lounge Pub（漢江旁炫目夜店）","tag":"🪩 高能量 EDM / House 夜店","hours":"20:00–02:30","price":"💰 單杯約 150k–250k；吧台免開瓶，桌位開酒套餐約 2,500k+ VND","desc":"就在漢江邊黃金地段，浮誇矩陣燈光、重低音音響與年輕潮人／觀光客聚集。","addr":"18-20 Bạch Đằng, Hải Châu, Đà Nẵng","mapQ":"OQ Lounge Pub 18 Bach Dang Da Nang"},{"name":"New Phương Đông（峴港最大傳奇巨型夜店）","tag":"🔥 超浮誇舞台雷射＋舞者表演","hours":"20:00–03:00","price":"💰 單杯約 150k–250k；桌位開酒套餐約 2,500k–5,000k+ VND","desc":"越南最具代表性的超大型劇院式夜店，體驗在地越式夜店文化（獨旅建議先在吧台點單杯感受氣氛）。","addr":"20 Đống Đa, Thuận Phước, Hải Châu, Đà Nẵng","mapQ":"New Phuong Dong Club 20 Dong Da Da Nang"},{"name":"East West Brewing / 7 Bridges Brewing","tag":"🍺 精釀啤酒｜美安＆漢江區","hours":"11:00–23:30 / 00:00","price":"💰 精釀生啤單杯 95k–145k｜試飲 Flight 四小杯約 190k VND","desc":"想輕鬆喝好喝的越南在地特色精釀（百香果 IPA、龍眼啤酒、越式咖啡黑啤），獨旅坐吧台最無壓力！","addr":"1A Võ Nguyên Giáp, Phước Mỹ, Sơn Trà, Đà Nẵng","mapQ":"East West Brewing Co Da Nang"}]},{"id":"safe","label":"🛡️ 防雷指南","callouts":[{"title":"🛡️ 峴港深夜獨旅防雷＆避坑手冊（好奇逛夜場必看）","bullets":["明確法律紅線：越南禁止性交易，路邊或網路主動招攬的灰色場所常伴隨臨檢、仙人跳或敲詐，建議完全避開。","酒吧防灌單鐵律：進門一定先看「有標明價格的菜單」，未主動點的水果盤、毛巾或陌生人主動靠過來請的酒水，一律禮貌搖頭拒絕。","路邊拉客按摩店雷區：不要跟街上主動拉手臂、沒有透明價目表的無名小店走；選 Herbal / Queen / Charm / KiaSu 等透明口碑名店最安心。","飲料與回家安全：在夜店飲料別離開視線；喝完微醺點右上角「🏠 回飯店」，用 Grab Car 點對點回 Awaken。"]}],"showHomeCard":true}]},{"id":"shop","icon":"🛍️","label":"採買裁縫","hero":{"badge":"🛍️ 178cm / 110kg（2XL–3XL）專屬採購路線","title":"12/21 落地 18:30 順路一次買齊！","subtitle":"機場出來 5–10 分鐘車程內全開到 21:30–22:00：先買斜肩包＆折疊傘，再去大尺碼男裝店買換洗衣物，15 分鐘直達 Awaken！"},"sections":[{"heading":"📍 Day 1 落地採買站（營業至 21:30–22:00）","cards":[{"name":"AEON Mall Da Nang Thanh Khe (清溪永旺)","tag":"第 1 站｜機場 5 分鐘｜開到 22:00","price":"💰 斜肩包約 200k–500k｜折疊傘 150k–300k VND（約 NT$190–625）","desc":"2026/7 新開幕！先吃落地晚餐，再去 2F MUJI 或 1F AEON 超市買【輕便斜肩包＋折疊雨傘】；2F 有峴港首間 UNIQLO（現貨多到 XL，可碰運氣看寬版）。","addr":"46 Điện Biên Phủ, Thanh Khê, Đà Nẵng","mapQ":"AEON Mall Da Nang Thanh Khe 46 Dien Bien Phu"},{"name":"Shop Chú Mập (大尺碼男裝專賣)","tag":"第 2 站最推｜70–160kg (3XL–5XL+)｜開到 ~21:30","price":"💰 素T／短褲／休閒褲約 150k–450k VND（約 NT$190–560）","desc":"峴港最知名大尺碼男裝店！T-shirt、短褲、長褲、休閒襯衫通通穿得下，店員很懂 110kg 挑版型。","addr":"205/3 Nguyễn Hoàng, Hải Châu, Đà Nẵng","mapQ":"205 Nguyen Hoang Hai Chau Da Nang"},{"name":"Old Sailor / The BS (大尺碼男裝連鎖)","tag":"第 2 站備選｜最高到 5XL｜開到 21:30–22:00","price":"💰 Polo 衫／襯衫／長褲約 300k–650k VND（約 NT$375–810）","desc":"越南知名大尺碼品牌，質感偏 Smart Casual，吃法餐直接穿這家買的襯衫！","addr":"234 Ông Ích Khiêm, Thanh Khê, Đà Nẵng","mapQ":"Old Sailor 234 Ong Ich Khiem Da Nang"}]},{"heading":"✂️ Day 2–3 會安量身訂製服（大尺碼神級體驗）","cards":[{"name":"BeBe Tailor (會安旗艦店)","tag":"效率最快｜24–48 小時交貨","price":"💰 亞麻襯衫 $35–$55｜休閒長褲 $45–$65｜西裝套裝 $180+ USD","desc":"流程最標準化、速度快不踩雷！12/22 下午量身，12/23 下午試穿取件，亞麻襯衫＆休閒長褲超適合 178/110kg 體型。","addr":"05-07 Hoàng Diệu, Cẩm Châu, Hội An","mapQ":"BeBe Tailor 1 Hoi An","bookUrl":"https://bebetailor.com/","bookLabel":"🌐 官網/預約"},{"name":"Yaly Couture (會安頂級布料)","tag":"布料最多最細緻｜口碑老店","price":"💰 襯衫約 $45–$75｜西裝套裝約 $220–$400 USD（視布料）","desc":"會安規模最大、布料質感最頂，想訂做挺度超好的西裝外套或高級絲麻襯衫首選，可協調送到峴港飯店。","addr":"358 Nguyễn Duy Hiệu, Cẩm Châu, Hội An","mapQ":"Yaly Couture 358 Nguyen Duy Hieu Hoi An","bookUrl":"https://yalycouture.com/","bookLabel":"🌐 官網/預約"},{"name":"Kimmy Tailor","tag":"男裝剪裁挺度極佳","price":"💰 襯衫約 $40–$65｜西裝套裝約 $200–$350 USD","desc":"很擅長國際標準男裝與現代修身剪裁，對寬肩厚胸體型修飾效果好。","addr":"70 Trần Hưng Đạo, Minh An, Hội An","mapQ":"Kimmy Tailor Hoi An"}]}],"phrasesHeading":"💬 直接拿給店員／裁縫看（點卡片放大）","phrases":[{"tag":"大尺碼買衣","zh":"請幫我找 3XL–4XL（178cm / 110kg）寬鬆舒適的男裝","local":"Tôi cao 1m78, nặng 110kg (size 3XL - 4XL). Cho tôi xem áo quần nam form rộng, mặc thoải mái nhé.","en":"I am 178cm, 110kg (3XL-4XL). Please show me comfortable loose-fit men's clothes."},{"tag":"會安裁縫訂製","zh":"我想訂做亞麻襯衫／休閒褲，請幫我 48 小時內交貨，如改完可送到峴港 Awaken 飯店嗎？","local":"Tôi muốn may áo sơ mi vải linen / quần dài, cần lấy trong 48 giờ. Nếu cần sửa có thể giao về khách sạn Awaken Đà Nẵng không?","en":"I want custom linen shirts/trousers within 48 hours. Can you deliver to Awaken Da Nang Hotel if needed?"},{"tag":"找斜肩包＆折疊傘","zh":"請問輕便斜肩包和防風折疊雨傘在哪裡？","local":"Cho tôi hỏi túi đeo chéo nhỏ gọn và ô (dù) gấp gọn bán ở đâu ạ?","en":"Where can I find compact crossbody bags and folding umbrellas?"}]}],"toolSections":[{"title":"💵 峴港最優匯率換匯銀樓（帶美金必存！）","desc":"12/21 機場先換 US$100 救急即可，隔天進市區再去漢市場對面銀樓分批換！新版藍色防偽線 US$100 完整無折損新鈔匯率最高；小心 20,000 與 500,000 VND 皆藍綠色別拿錯。","links":[{"label":"🥇 Tiệm Vàng Soạn Hà（漢市場正對面・匯率天花板）","addr":"121 Trần Phú, Hải Châu 1, Hải Châu, Đà Nẵng","mapQ":"Tiem Vang Soan Ha 121 Tran Phu Da Nang"},{"label":"🥈 Tiệm Vàng Kim Yến（隔壁幾步・同級好匯率備案）","addr":"107 Trần Phú, Hải Châu 1, Hải Châu, Đà Nẵng","mapQ":"Tiem Vang Kim Yen 107 Tran Phu Da Nang"}]},{"title":"🧺 飯店旁 3 分鐘洗衣＆24H 自助烘洗","desc":"12 月中越潮濕衣服難乾，直接送洗烘折 1kg 才 30k VND（NT$38），或去 24H 自助洗邊用 Mac 邊烘乾！","links":[{"label":"☕ Flower Laundromat & Cafe（24H 自助洗烘＋冷氣 Wi-Fi）","addr":"248/14 Dương Đình Nghệ, Sơn Trà, Đà Nẵng","mapQ":"Flower Laundromat Cafe 248 Duong Dinh Nghe Da Nang"},{"label":"🚚 Laundry An An（4.9⭐ 30k/kg｜可約 Awaken 櫃檯收送）","addr":"04 Phước Trường 9, Sơn Trà, Đà Nẵng","mapQ":"Laundry An An 04 Phuoc Truong 9 Da Nang","bookUrl":"https://laundrydanang.com/","bookLabel":"🌐 官網/預約"},{"label":"👟 2H Laundry（Hồ Nghinh 路上｜可洗烘折＋洗濕球鞋）","addr":"300 Hồ Nghinh, Phước Mỹ, Sơn Trà, Đà Nẵng","mapQ":"2H Laundry 300 Ho Nghinh Da Nang"}]}],"checklist":[{"id":"c1","text":"📄 印出越南 E-Visa 核准函紙本＋存好 Pre-Arrival 入境 QR Code 截圖"},{"id":"c2","text":"🛡️ 富邦產險旅平險＋不便險（600萬方案 C+）電子保單存手機"},{"id":"c3","text":"📱 手機裝好 Grab（台灣先綁好卡）＋ WhatsApp（聯絡司機＆洗衣店）"},{"id":"c4","text":"📶 Klook 越南 5G eSIM（11天每日15GB）先安裝好，明天落地開數據漫遊"},{"id":"c5","text":"🔌 Mac 充電器＋歐規兩圓腳轉接頭＋防潑水電腦內膽包＋備用鞋/拖鞋"},{"id":"c6","text":"💵 US$1,500 新版藍色百元新鈔（機場只換 US$100，市區去 Soạn Hà 換！）"},{"id":"c7","text":"🚗 約好 12/22 燈籠節回程、12/23 美山會安全日、12/24 巴拿山來回包車"},{"id":"c8","text":"🎟️ 線上買好 12/22 竹馬戲、12/23 印象會安、12/24 巴拿山純纜車票"}],"pronunciation":{"title":"🗣️ 越文生存口語（英文直覺拼音版）","subtitle":"不用背聲調符號！直接照英文重音唸，越南店員與司機秒聽懂且超開心：","items":[{"zh":"你好","local":"Xin chào","phonetic":"sin chow","tip":"尾音微微往下掉，微笑說最萬用"},{"zh":"謝謝","local":"Cảm ơn","phonetic":"gahm uhn","tip":"像英文 calm (去 L) + earn (不捲舌)"},{"zh":"不好意思／借過","local":"Xin lỗi","phonetic":"sin loy","tip":"像 boy 的 oy 音"},{"zh":"買單！","local":"Tính tiền","phonetic":"ting tee-en","tip":"舉手說這個超道地！"},{"zh":"多少錢？","local":"Bao nhiêu?","phonetic":"bow nyoo?","tip":"bow 像鞠躬的 bow"},{"zh":"太貴了（小殺價）","local":"Mắc quá","phonetic":"mahk gwah","tip":"逛市場微笑講這句常自動打折"},{"zh":"非常好吃！","local":"Ngon quá!","phonetic":"ngawn gwah!","tip":"老闆聽了絕對眉開眼笑"},{"zh":"不用了，謝謝","local":"Không, cảm ơn","phonetic":"kohm, gahm uhn","tip":"婉拒路邊拉客最俐落的一句"},{"zh":"不辣 / 不要香菜","local":"Không cay / Không rau mùi","phonetic":"kohm kai / kohm zow moo-ee","tip":"點小吃必備防雷口訣"}]},"phrases":[{"tag":"回飯店（給司機看）","zh":"請載我到 Awaken Da Nang 飯店","local":"Cho tôi về khách sạn Awaken Đà Nẵng (148 Võ Nguyên Giáp)","en":"Please take me to Awaken Da Nang Hotel."},{"tag":"🦞 活海鮮防坑必問","zh":"這價錢是 1 公斤還是 100 克？煮前請給我看秤重與總金額。","local":"Giá này tính theo 1kg hay 100g? Cho tôi xem cân và tổng tiền trước khi nấu nhé.","en":"Is this per 1kg or 100g? Please show me the weight & total price before cooking."},{"tag":"🦞 活海鮮老饕點餐","zh":"龍蝦起司蒜蓉烤+蝦頭煮粥 / 清蒸石斑 / 鹹蛋黃香螺+2條白法棍","local":"Tôm hùm nướng phô mai bơ tỏi + đầu nấu cháo / Cá mú hấp xì dầu / Ốc hương sốt trứng muối + 2 bánh mì không","en":"Garlic cheese lobster + head porridge / Steamed grouper / Salted egg sea snails + 2 plain baguettes"},{"tag":"🍜 點餐客製化","zh":"我只有一個人，可以點小份嗎？少冰、不辣、不要香菜。","local":"Tôi đi một mình, cho phần nhỏ nhé. Ít đá, không cay, không rau mùi (ngò rí).","en":"Table for one, small portion. Less ice, no spicy, no cilantro."},{"tag":"💵 換匯搭小鈔","zh":"請幫我換成越盾，並搭一些 50k / 100k / 200k 小鈔。","local":"Đổi giúp tôi sang tiền Việt, cho tôi thêm tiền lẻ (50k, 100k, 200k) nhé.","en":"Exchange to VND with some smaller bills (50k/100k/200k) please."},{"tag":"🧺 送洗防縮水","zh":"這幾件（亞麻／訂製襯衫）請冷水洗、不要高溫烘乾！","local":"Mấy áo này giặt nước lạnh, KHÔNG sấy nóng giúp tôi nhé!","en":"Cold wash only, DO NOT tumble dry hot for these shirts!"},{"tag":"💆 越式按摩／洗頭","zh":"越式洗頭＋全身按摩，重點按肩頸（輕一點：Nhẹ hơn / 重一點：Mạnh hơn）","local":"Gội đầu dưỡng sinh + massage toàn thân, tập trung vai gáy. (Nhẹ hơn chút / Mạnh hơn chút)","en":"Herbal hair wash + full body massage, focus on neck & shoulders."},{"tag":"🛶 椰子船不轉圈","zh":"輕輕划就好，我怕暈不要轉船！","local":"Chèo nhẹ thôi, tôi dễ say sóng, KHÔNG quay thuyền nhé!","en":"Paddle gently please, no spinning the boat!"},{"tag":"🛡️ 防雷先看價目表","zh":"請先給我看有清楚標價的菜單，確認金額再點。","local":"Cho tôi xem thực đơn có ghi rõ giá trước nhé.","en":"Please show me the menu with clear prices first."}],"notes":{"title":"💻 帶 Mac 獨旅備忘＆緊急電話","bullets":["越南 220V，多帶一顆「歐規兩圓腳」轉接頭防插座鬆動。","平常逛街把 Mac 鎖在 Awaken 房間，下雨耍廢日再裝防潑水袋搭 Grab 去咖啡廳。","優先使用 Viettel 線路 eSIM，巴拿山與海雲關山路最穩。","緊急電話：越南報警 113｜救護車 115｜駐越南台北辦事處急難救助 +84-913-219-986。"]}};
+
+    (function () {
+      const DATA = window.__TRIP_DATA__ || {};
+      const META = DATA.meta || {};
+      const HOTEL = DATA.hotel || null;
+      const CURRENCY = DATA.currency || null;
+      const CATEGORIES = DATA.categories || [];
+      const PLACES = DATA.places || [];
+      const DAYS = DATA.days || [];
+      const CUSTOM_TABS = (DATA.customTabs || []).slice(0, 2);
+      const TOOL_SECTIONS = DATA.toolSections || [];
+      const CHECKLIST = DATA.checklist || [];
+      const PRONUNCIATION = DATA.pronunciation || null;
+      const PHRASES = DATA.phrases || [];
+      const NOTES = DATA.notes || null;
+
+      const PLACE_MAP = Object.create(null);
+      PLACES.forEach(p => { PLACE_MAP[p.id] = p; });
+
+      // Action payload registry (avoids inline quote escaping bugs for any language)
+      const COPY_STORE = [];
+      const MODAL_STORE = [];
+      function regCopy(text) {
+        const idx = COPY_STORE.length;
+        COPY_STORE.push(text || '');
+        return idx;
+      }
+      function regModal(obj) {
+        const idx = MODAL_STORE.length;
+        MODAL_STORE.push(obj);
+        return idx;
+      }
+
+      const STORE_KEY = 'trip_app_' + (META.slug || 'default') + '_v1';
+      let state = {
+        dark: false,
+        activeTab: 'itinerary',
+        dayIdx: 0,
+        dayOpt: {},
+        placeCat: 'all',
+        customSub: {},
+        booked: {},
+        checks: {}
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+        if (saved && typeof saved === 'object') {
+          state = Object.assign(state, saved);
+          state.dayOpt = Object.assign({}, state.dayOpt);
+          state.customSub = Object.assign({}, state.customSub);
+          state.booked = Object.assign({}, state.booked);
+          state.checks = Object.assign({}, state.checks);
+        }
+      } catch (e) {}
+
+      if (state.dayIdx < 0 || state.dayIdx >= DAYS.length) state.dayIdx = 0;
+
+      function saveState() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function mapsUrl(query) {
+        return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query || META.destination || '');
+      }
+
+      function liveForecastUrl() {
+        if (META.liveForecastUrl && typeof META.liveForecastUrl === 'string' && META.liveForecastUrl.trim()) {
+          return META.liveForecastUrl.trim();
+        }
+        const dest = (META.destination || META.title || '').trim();
+        return 'https://www.google.com/search?q=' + encodeURIComponent((dest ? dest + ' ' : '') + 'weather forecast');
+      }
+
+      function renderWeatherBanner() {
+        const disclaimer = (META.weatherDisclaimer || '').trim();
+        if (!disclaimer) return '';
+        const isLive = META.weatherMode === 'live';
+        const badgeText = isLive ? '🌤️ 即時天氣預報' : '📅 歷年同期氣候參考';
+        const genAt = (META.generatedAt || '').trim();
+        return `
+          <div class="weather-banner" role="note" aria-label="天氣預報提醒">
+            <div class="weather-banner-head">
+              <span class="weather-banner-badge">${esc(badgeText)}</span>
+              ${genAt ? `<span class="weather-banner-meta">更新：${esc(genAt)}</span>` : ''}
+            </div>
+            <p class="weather-banner-text">${esc(disclaimer)}</p>
+            <a class="weather-banner-btn" href="${esc(liveForecastUrl())}" target="_blank" rel="noopener">🌤️ 查看最新即時預報</a>
+          </div>
+        `;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+      }
+
+      function copyText(text, customMsg) {
+        const msg = customMsg || META.copySuccessMsg || '✅ 已複製！';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+        } else {
+          fallbackCopy(text, msg);
+        }
+      }
+
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(msg);
+        } catch (e) {
+          showToast('請長按地址手動複製');
+        }
+        document.body.removeChild(ta);
+      }
+
+      let modalCopyVal = '';
+      function openModal(obj) {
+        document.getElementById('modal-tag').textContent = obj.tag || '💬 溝通卡';
+        document.getElementById('modal-local').textContent = obj.local || '';
+        document.getElementById('modal-zh').textContent = obj.zh || '';
+        document.getElementById('modal-en').textContent = obj.en || '';
+        modalCopyVal = obj.local || obj.zh || '';
+        document.getElementById('phrase-modal').classList.add('open');
+      }
+
+      function closeModal() {
+        document.getElementById('phrase-modal').classList.remove('open');
+      }
+
+      function openHomeCard() {
+        if (!HOTEL) return;
+        openModal({
+          tag: '🚕 給司機看 · ' + (HOTEL.name || '回飯店'),
+          local: HOTEL.driverPromptLocal || HOTEL.localAddress || HOTEL.name || '',
+          zh: HOTEL.driverPromptZh || ('請載我回 ' + (HOTEL.name || '飯店')),
+          en: HOTEL.driverPromptEn || HOTEL.englishAddress || ''
+        });
+      }
+
+      // ========= NAVIGATION & CHROME =========
+      const TABS = [
+        { id: 'itinerary', icon: '📅', label: '行程', sectionId: 'tab-itinerary' },
+        { id: 'places', icon: '📍', label: '探索訂位', sectionId: 'tab-places' }
+      ];
+      CUSTOM_TABS.forEach(ct => {
+        TABS.push({ id: ct.id, icon: ct.icon || '✨', label: ct.label || ct.id, sectionId: 'tab-custom-' + ct.id, isCustom: true });
+      });
+      TABS.push({ id: 'tools', icon: '🧰', label: '工具', sectionId: 'tab-tools' });
+
+      function buildChrome() {
+        document.getElementById('app-title').textContent = META.title || 'Trip Companion';
+
+        // Top actions
+        const actions = document.getElementById('top-actions');
+        let actHtml = '<button class="pill-btn" id="mode-toggle-btn" type="button" data-action="toggle-mode">🌙 深色</button>';
+        if (HOTEL && HOTEL.name) {
+          actHtml += '<button class="pill-btn home-btn" type="button" data-action="home-card">🏠 回飯店</button>';
+        }
+        actions.innerHTML = actHtml;
+
+        // Custom tab sections host
+        const host = document.getElementById('custom-tabs-host');
+        host.innerHTML = CUSTOM_TABS.map(ct => `<section id="tab-custom-${esc(ct.id)}" class="section-view"></section>`).join('');
+
+        // Bottom nav
+        const nav = document.getElementById('bottom-nav');
+        nav.style.gridTemplateColumns = `repeat(${TABS.length}, 1fr)`;
+        nav.innerHTML = TABS.map(t => `
+          <button class="nav-btn" id="nav-${esc(t.id)}" type="button" data-action="switch-tab" data-tab="${esc(t.id)}">
+            <span class="ico">${esc(t.icon)}</span><span>${esc(t.label)}</span>
+          </button>
+        `).join('');
+      }
+
+      function applyModeUI() {
+        document.body.classList.toggle('dark-mode', !!state.dark);
+        const btn = document.getElementById('mode-toggle-btn');
+        const sub = document.getElementById('mode-subtitle');
+        const metaTheme = document.getElementById('theme-color-meta');
+        const hasDarkTab = !!(META.darkTabId && CUSTOM_TABS.some(ct => ct.id === META.darkTabId));
+
+        if (state.dark) {
+          if (btn) {
+            btn.classList.add('mode-dark');
+            btn.textContent = hasDarkTab ? '☀️ 切回陽光' : '☀️ 淺色';
+          }
+          sub.textContent = META.darkSubtitle || META.subtitle || '';
+          if (metaTheme) metaTheme.setAttribute('content', '#0B0E17');
+        } else {
+          if (btn) {
+            btn.classList.remove('mode-dark');
+            btn.textContent = hasDarkTab ? '🌙 深夜' : '🌙 深色';
+          }
+          sub.textContent = META.subtitle || '';
+          if (metaTheme) metaTheme.setAttribute('content', META.themeColor || '#0F766E');
+        }
+      }
+
+      function switchTab(tabId) {
+        const valid = TABS.find(t => t.id === tabId) || TABS[0];
+        state.activeTab = valid.id;
+        saveState();
+        document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+        const sec = document.getElementById(valid.sectionId);
+        const navBtn = document.getElementById('nav-' + valid.id);
+        if (sec) sec.classList.add('active');
+        if (navBtn) navBtn.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function toggleMode() {
+        state.dark = !state.dark;
+        saveState();
+        applyModeUI();
+        if (META.darkTabId && CUSTOM_TABS.some(ct => ct.id === META.darkTabId)) {
+          if (state.dark) {
+            switchTab(META.darkTabId);
+            showToast('🌙 已切換至深夜模式');
+          } else {
+            switchTab('itinerary');
+            showToast('☀️ 已切換回陽光模式');
+          }
+        }
+      }
+
+      // ========= SHARED OPTION-LINK RENDERER =========
+      function renderOptionLinks(links) {
+        if (!links || !links.length) return '';
+        return '<div class="opt-links-wrap">' + links.map(opt => {
+          const p = opt.placeId ? PLACE_MAP[opt.placeId] : null;
+          const label = opt.label || (p ? p.name : '選項');
+          const addr = opt.addr || (p ? p.addr : '');
+          const mapQ = opt.mapQ || (p ? (p.mapQ || p.name) : label);
+          const bookUrl = opt.bookUrl || (p ? p.bookUrl : '');
+          const bookLabel = opt.bookLabel || (p ? p.bookLabel : '📅 訂位/詳情');
+          const copyIdx = addr ? regCopy(addr) : -1;
+          return `
+            <div class="opt-link-item">
+              <div class="opt-link-name"><span>📍 ${esc(label)}</span></div>
+              <div class="btn-row">
+                <a class="act-btn map" href="${esc(mapsUrl(mapQ))}" target="_blank" rel="noopener">🗺️ 地圖</a>
+                ${bookUrl ? `<a class="act-btn book" href="${esc(bookUrl)}" target="_blank" rel="noopener">${esc(bookLabel)}</a>` : ''}
+                ${copyIdx >= 0 ? `<button class="act-btn" type="button" data-action="copy" data-idx="${copyIdx}">📋 複製</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('') + '</div>';
+      }
+
+      // ========= TAB 1: ITINERARY =========
+      function renderDaySelector() {
+        const el = document.getElementById('day-selector');
+        if (!DAYS.length) {
+          el.innerHTML = '';
+          return;
+        }
+        el.innerHTML = DAYS.map((d, i) => `
+          <button class="day-chip ${i === state.dayIdx ? 'active' : ''}" type="button" data-action="select-day" data-idx="${i}">
+            ${d.fest ? `<span class="fest-dot">${esc(d.fest)}</span>` : ''}
+            <div class="d-date">${esc(d.date || ('Day ' + (i + 1)))}</div>
+            <div class="d-wk">${esc(d.wk || '')}</div>
+            <div class="d-ico">${esc(d.ico || '📅')}</div>
+          </button>
+        `).join('');
+        const activeChip = el.querySelector('.day-chip.active');
+        if (activeChip && typeof activeChip.scrollIntoView === 'function') {
+          try { activeChip.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch (e) {}
+        }
+      }
+
+      function renderDayContent() {
+        const host = document.getElementById('day-content');
+        if (!DAYS.length) {
+          host.innerHTML = renderWeatherBanner() + '<div class="card">尚未設定每日行程。</div>';
+          return;
+        }
+        const d = DAYS[state.dayIdx] || DAYS[0];
+        const dayDateLabel = esc(d.date || ('第 ' + (state.dayIdx + 1) + ' 天')) + (d.wk ? `（${esc(d.wk)}）` : '');
+        const dayTitle = (d.title || '').trim() || `Day ${state.dayIdx + 1} 精選行程`;
+        let html = `
+          <div class="card hero-card">
+            <div class="muted">${dayDateLabel}</div>
+            <div class="hero-title">${esc(dayTitle)}</div>
+            <div class="weather-row">
+              ${d.temp ? `<span class="w-badge">${esc(d.ico || '🌤️')} ${esc(d.temp)}</span>` : ''}
+              ${d.weather ? `<span class="w-badge">${esc(d.weather)}</span>` : ''}
+            </div>
+            ${d.tip ? `<div class="muted" style="margin-top:9px;line-height:1.45;">💡 ${esc(d.tip)}</div>` : ''}
+          </div>
+          ${renderWeatherBanner()}
+        `;
+
+        let items = Array.isArray(d.items) ? d.items : [];
+        if (Array.isArray(d.options) && d.options.length) {
+          const optIdx = Math.min(state.dayOpt[state.dayIdx] || 0, d.options.length - 1);
+          html += `<div class="seg-control">` + d.options.map((o, idx) => `
+            <button class="seg-btn ${idx === optIdx ? 'active' : ''}" type="button" data-action="select-day-opt" data-opt="${idx}">${esc(o.label || o.title || o.name || ('版本 ' + (idx + 1)))}</button>
+          `).join('') + `</div>`;
+          const optItems = (d.options[optIdx] || d.options[0]).items;
+          items = Array.isArray(optItems) && optItems.length ? optItems : items;
+        }
+
+        const renderedItems = items.map(it => {
+          if (!it || typeof it !== 'object') return '';
+          const p = it.placeId ? PLACE_MAP[it.placeId] : null;
+          const rawTitle = (it.title || it.name || (p ? p.name : '') || '').trim();
+          const rawDesc = (it.desc || it.note || it.description || (p ? (p.note || p.mustTry || '') : '') || '').trim();
+          const addr = (it.addr || (p ? p.addr : '') || '').trim();
+          const mapQ = (it.mapQ || (p ? (p.mapQ || p.name) : '') || '').trim();
+          const bookUrl = (it.bookUrl || (p ? p.bookUrl : '') || '').trim();
+          const bookLabel = (it.bookLabel || (p ? p.bookLabel : '') || '📅 訂位/訂票').trim();
+          const hasMulti = Array.isArray(it.optionsLinks) && it.optionsLinks.length > 0;
+          if (!rawTitle && !rawDesc && !addr && !hasMulti) return '';
+          const title = rawTitle || (it.badge ? it.badge.trim() : '行程亮點');
+          const copyIdx = addr ? regCopy(addr) : -1;
+
+          return `
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  ${it.time ? `<span class="card-time">🕒 ${esc(it.time)}</span>` : ''}
+                  <h3 class="card-title">${esc(title)}</h3>
+                </div>
+                ${it.badge ? `<span class="badge fest">${esc(it.badge)}</span>` : ''}
+              </div>
+              ${it.groupTag ? `<div class="badges" style="margin-top:5px;"><span class="badge saved">${esc(it.groupTag)}</span></div>` : ''}
+              ${rawDesc ? `<p class="card-desc">${esc(rawDesc)}</p>` : ''}
+              ${addr && !hasMulti ? `<div class="card-addr">📍 ${esc(addr)}</div>` : ''}
+              ${hasMulti ? renderOptionLinks(it.optionsLinks) : (mapQ || bookUrl || copyIdx >= 0 ? `
+                <div class="btn-row">
+                  ${mapQ ? `<a class="act-btn map" href="${esc(mapsUrl(mapQ))}" target="_blank" rel="noopener">🗺️ Google Maps</a>` : ''}
+                  ${bookUrl ? `<a class="act-btn book" href="${esc(bookUrl)}" target="_blank" rel="noopener">${esc(bookLabel)}</a>` : ''}
+                  ${copyIdx >= 0 ? `<button class="act-btn" type="button" data-action="copy" data-idx="${copyIdx}">📋 複製地址</button>` : ''}
+                </div>
+              ` : '')}
+            </div>
+          `;
+        }).filter(Boolean).join('');
+
+        html += renderedItems || '<div class="card"><h3 class="card-title">彈性自由探索時段</h3><p class="card-desc">今天保留彈性步調，可切換至「探索訂位」挑選想吃的在地美食或景點。</p></div>';
+
+        host.innerHTML = html;
+      }
+
+      // ========= TAB 2: PLACES =========
+      function buildPlaceFilters() {
+        const filters = [{ id: 'all', label: '全部' }];
+        if (PLACES.some(p => p.p0)) filters.push({ id: 'p0', label: '🚨 必先訂位' });
+        if (PLACES.some(p => p.saved)) filters.push({ id: 'saved', label: '⭐ 已存清單' });
+        CATEGORIES.forEach(c => filters.push({ id: c.id, label: c.label }));
+        return filters;
+      }
+
+      function renderPlaceFilters() {
+        const filters = buildPlaceFilters();
+        document.getElementById('place-filters').innerHTML = filters.map(c => `
+          <button class="filter-chip ${state.placeCat === c.id ? 'active' : ''}" type="button" data-action="select-cat" data-cat="${esc(c.id)}">${esc(c.label)}</button>
+        `).join('');
+      }
+
+      function renderPlaces() {
+        const q = (document.getElementById('place-search').value || '').trim().toLowerCase();
+        const validPlaces = PLACES.filter(p => p && typeof p === 'object' && ((p.name || '').trim() || (p.id || '').trim()));
+        const filtered = validPlaces.filter(p => {
+          if (state.placeCat === 'p0' && !p.p0) return false;
+          if (state.placeCat === 'saved' && !p.saved) return false;
+          if (state.placeCat !== 'all' && state.placeCat !== 'p0' && state.placeCat !== 'saved' && p.cat !== state.placeCat) return false;
+          if (q) {
+            const hay = [p.name, p.tag, p.note, p.addr, p.mustTry, p.price].filter(Boolean).join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('places-count').textContent = `顯示 ${filtered.length} / ${validPlaces.length} 個地點`;
+        if (!filtered.length) {
+          document.getElementById('places-list').innerHTML = '<div class="card">找不到符合條件的地點，換個關鍵字試試！</div>';
+          return;
+        }
+
+        document.getElementById('places-list').innerHTML = filtered.map(p => {
+          const isBooked = !!state.booked[p.id];
+          const placeName = (p.name || p.id || '精選地點').trim();
+          const copyIdx = regCopy(p.addr || placeName);
+          const mapQ = p.mapQ || placeName;
+          return `
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">${esc(placeName)}</h3>
+                ${p.rating ? `<span class="badge">${esc(p.rating)}</span>` : ''}
+              </div>
+              <div class="badges">
+                ${p.p0 ? '<span class="badge p0">🚨 必先訂位</span>' : ''}
+                ${p.saved ? '<span class="badge saved">⭐ 已存清單</span>' : ''}
+                ${p.tag ? `<span class="badge">${esc(p.tag)}</span>` : ''}
+                ${p.hours ? `<span class="badge">🕒 ${esc(p.hours)}</span>` : ''}
+                ${p.warn ? `<span class="badge warn">${esc(p.warn)}</span>` : ''}
+              </div>
+              ${(p.mustTry || p.price) ? `
+                <div class="price-box">
+                  ${p.mustTry ? `<div><strong>🍴 必點推薦：</strong>${esc(p.mustTry)}</div>` : ''}
+                  ${p.price ? `<div><strong>💰 方案價位：</strong>${esc(p.price)}</div>` : ''}
+                </div>
+              ` : ''}
+              ${p.note ? `<p class="card-desc">${esc(p.note)}</p>` : ''}
+              ${p.addr ? `<div class="card-addr">📍 ${esc(p.addr)}</div>` : ''}
+              <div class="btn-row">
+                <a class="act-btn map" href="${esc(mapsUrl(mapQ))}" target="_blank" rel="noopener">🗺️ Google Maps</a>
+                ${p.bookUrl ? `<a class="act-btn book" href="${esc(p.bookUrl)}" target="_blank" rel="noopener">${esc(p.bookLabel || '📅 訂位')}</a>` : ''}
+                ${p.bookUrl ? `<button class="act-btn ${isBooked ? 'booked-on' : ''}" type="button" data-action="toggle-booked" data-id="${esc(p.id)}">${isBooked ? '✓ 已訂' : '☐ 標記已訂'}</button>` : ''}
+                <button class="act-btn" type="button" data-action="copy" data-idx="${copyIdx}">📋 複製</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ========= DYNAMIC CUSTOM TABS (0-2) =========
+      function renderGenericCard(item) {
+        if (!item || typeof item !== 'object') return '';
+        const name = (item.name || item.title || '').trim();
+        const desc = (item.desc || item.note || item.description || '').trim();
+        if (!name && !desc && !item.addr) return '';
+        const copyIdx = item.addr ? regCopy(item.addr) : -1;
+        const mapQ = item.mapQ || name || item.addr || META.destination || '';
+        return `
+          <div class="card">
+            <h3 class="card-title">${esc(name || '精選推薦')}</h3>
+            <div class="badges">
+              ${item.tag ? `<span class="badge fest">${esc(item.tag)}</span>` : ''}
+              ${item.hours ? `<span class="badge">🕒 ${esc(item.hours)}</span>` : ''}
+            </div>
+            ${item.price ? `<div class="price-box">${esc(item.price)}</div>` : ''}
+            ${desc ? `<p class="card-desc">${esc(desc)}</p>` : ''}
+            ${item.addr ? `<div class="card-addr">📍 ${esc(item.addr)}</div>` : ''}
+            <div class="btn-row">
+              ${mapQ ? `<a class="act-btn map" href="${esc(mapsUrl(mapQ))}" target="_blank" rel="noopener">🗺️ Google Maps</a>` : ''}
+              ${item.bookUrl ? `<a class="act-btn book" href="${esc(item.bookUrl)}" target="_blank" rel="noopener">${esc(item.bookLabel || '🌐 官網/預約')}</a>` : ''}
+              ${copyIdx >= 0 ? `<button class="act-btn" type="button" data-action="copy" data-idx="${copyIdx}">📋 複製</button>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPhraseList(phrases) {
+        return phrases.map(p => {
+          const mIdx = regModal({ tag: p.tag, local: p.local, zh: p.zh, en: p.en });
+          return `
+            <div class="phrase-card" data-action="open-modal" data-idx="${mIdx}">
+              <div class="phrase-zh">${esc(p.tag)} · ${esc(p.zh)}</div>
+              <div class="phrase-local">${esc(p.local)}</div>
+              ${p.en ? `<div class="phrase-en">${esc(p.en)}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderCustomTab(ct) {
+        const el = document.getElementById('tab-custom-' + ct.id);
+        if (!el) return;
+        const hero = ct.hero || {};
+        let html = `
+          <div class="card hero-card">
+            ${hero.badge ? `<div class="w-badge" style="display:inline-block;margin-bottom:6px;">${esc(hero.badge)}</div>` : ''}
+            <div class="hero-title">${esc(hero.title || ct.label)}</div>
+            ${hero.subtitle ? `<div class="muted">${esc(hero.subtitle)}</div>` : ''}
+          </div>
+        `;
+
+        if (Array.isArray(ct.subTabs) && ct.subTabs.length) {
+          const curSubId = state.customSub[ct.id] || ct.subTabs[0].id;
+          const activeSub = ct.subTabs.find(s => s.id === curSubId) || ct.subTabs[0];
+          html += `<div class="seg-control">` + ct.subTabs.map(s => `
+            <button class="seg-btn ${s.id === activeSub.id ? 'active' : ''}" type="button" data-action="select-custom-sub" data-tab="${esc(ct.id)}" data-sub="${esc(s.id)}">${esc(s.label)}</button>
+          `).join('') + `</div>`;
+
+          if (Array.isArray(activeSub.callouts)) {
+            html += activeSub.callouts.map(c => `
+              <div class="safety-box">
+                <strong>${esc(c.title)}</strong>
+                <ul>${(c.bullets || []).map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+              </div>
+            `).join('');
+          }
+          if (Array.isArray(activeSub.cards)) {
+            html += activeSub.cards.map(renderGenericCard).join('');
+          }
+          if (activeSub.showHomeCard && HOTEL) {
+            html += `
+              <div class="card">
+                <h3 class="card-title">🏠 一鍵安全回飯店</h3>
+                <p class="card-desc">隨時點擊即可打開全螢幕大字卡給司機看，直接安全返回 ${esc(HOTEL.name)}。</p>
+                <div class="btn-row">
+                  <button class="act-btn map" type="button" data-action="home-card">🚕 給司機看回飯店卡</button>
+                  <a class="act-btn" href="${esc(mapsUrl(HOTEL.mapQuery || HOTEL.name))}" target="_blank" rel="noopener">🗺️ 開地圖回飯店</a>
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        if (Array.isArray(ct.sections) && ct.sections.length) {
+          html += ct.sections.map(sec => `
+            <div class="sec-h">${esc(sec.heading)}</div>
+            ${(sec.cards || []).map(renderGenericCard).join('')}
+          `).join('');
+        }
+
+        if (Array.isArray(ct.phrases) && ct.phrases.length) {
+          html += `
+            <div class="sec-h">${esc(ct.phrasesHeading || '💬 實用地圖＆溝通卡（點擊放大）')}</div>
+            ${renderPhraseList(ct.phrases)}
+          `;
+        }
+
+        el.innerHTML = html;
+      }
+
+      // ========= LAST TAB: TOOLS =========
+      function renderTools() {
+        const root = document.getElementById('tools-root');
+        let html = '';
+
+        // 0. Weather Freshness Reminder Banner (when present)
+        html += renderWeatherBanner();
+
+        // 1. Hotel & Flights card
+        if (HOTEL && HOTEL.name) {
+          const hotelCopyIdx = regCopy((HOTEL.name || '') + (HOTEL.localAddress ? ', ' + HOTEL.localAddress : ''));
+          html += `
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <span class="card-time">🏠 住宿大本營</span>
+                  <h3 class="card-title">${esc(HOTEL.name)}</h3>
+                </div>
+              </div>
+              ${HOTEL.localAddress ? `<div class="card-addr">📍 ${esc(HOTEL.localAddress)}${HOTEL.englishAddress ? '<br/>' + esc(HOTEL.englishAddress) : ''}</div>` : ''}
+              ${Array.isArray(HOTEL.flightsSummary) && HOTEL.flightsSummary.length ? `
+                <div class="card-desc">${HOTEL.flightsSummary.map(f => esc(f)).join('<br/>')}</div>
+              ` : ''}
+              <div class="btn-row">
+                <a class="act-btn map" href="${esc(mapsUrl(HOTEL.mapQuery || HOTEL.name))}" target="_blank" rel="noopener">🗺️ 導航回飯店</a>
+                <button class="act-btn book" type="button" data-action="home-card">🚕 司機大字卡</button>
+                <button class="act-btn" type="button" data-action="copy" data-idx="${hotelCopyIdx}">📋 複製地址</button>
+              </div>
+            </div>
+          `;
+        }
+
+        // 2. Dynamic Currency Converter
+        if (CURRENCY && CURRENCY.localPerHome) {
+          html += `
+            <div class="card">
+              <h3 class="card-title">💱 離線即時匯率換算（${esc(CURRENCY.localCode)} ↔ ${esc(CURRENCY.homeCode || 'TWD')}）</h3>
+              ${CURRENCY.hint ? `<div class="card-desc">${esc(CURRENCY.hint)}</div>` : ''}
+              <div class="calc-grid">
+                <div>
+                  <label for="calc-local" style="font-size:12px;font-weight:700;color:var(--text-muted);">${esc(CURRENCY.localLabel || CURRENCY.localCode)}</label>
+                  <input type="number" id="calc-local" class="calc-input" placeholder="1000" inputmode="decimal" />
+                </div>
+                <div>
+                  <label for="calc-home" style="font-size:12px;font-weight:700;color:var(--text-muted);">${esc(CURRENCY.homeLabel || CURRENCY.homeCode || 'TWD')}</label>
+                  <input type="number" id="calc-home" class="calc-input" placeholder="100" inputmode="decimal" />
+                </div>
+              </div>
+              ${Array.isArray(CURRENCY.quickAmounts) && CURRENCY.quickAmounts.length ? `
+                <div class="quick-amts">
+                  ${CURRENCY.quickAmounts.map(qa => `
+                    <button class="quick-amt" type="button" data-action="quick-amt" data-val="${esc(qa.value)}">${esc(qa.label)}</button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        // 3. Dynamic Tool Sections (Exchange, Laundry, Transit, etc.)
+        TOOL_SECTIONS.forEach(sec => {
+          if (!sec || typeof sec !== 'object') return;
+          const title = (sec.title || '').trim();
+          const desc = (sec.desc || '').trim();
+          const links = Array.isArray(sec.links) ? sec.links : [];
+          if (!title && !desc && !links.length) return;
+          html += `
+            <div class="card">
+              <h3 class="card-title">${esc(title || '實用工具')}</h3>
+              ${desc ? `<div class="card-desc" style="margin-bottom:8px;">${esc(desc)}</div>` : ''}
+              ${renderOptionLinks(links)}
+            </div>
+          `;
+        });
+
+        // 4. Interactive Checklist
+        if (CHECKLIST.length) {
+          html += `
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">✅ 行前＆必備確認清單</h3>
+                <span class="badge ok" id="check-progress">0/${CHECKLIST.length}</span>
+              </div>
+              <div id="checklist-box" style="margin-top:6px;"></div>
+            </div>
+          `;
+        }
+
+        // 5. Pronunciation Cheat Sheet
+        if (PRONUNCIATION && Array.isArray(PRONUNCIATION.items) && PRONUNCIATION.items.length) {
+          html += `
+            <div class="card">
+              <h3 class="card-title">${esc(PRONUNCIATION.title || '🗣️ 實用當地話拼音速查')}</h3>
+              ${PRONUNCIATION.subtitle ? `<div class="card-desc">${esc(PRONUNCIATION.subtitle)}</div>` : ''}
+              <div class="pron-list">
+                ${PRONUNCIATION.items.map(it => `
+                  <div class="pron-row">
+                    <div class="pron-top">
+                      <span class="pron-zh">${esc(it.zh)}</span>
+                      <span class="pron-local">${esc(it.local)}</span>
+                    </div>
+                    <div class="pron-ph">🗣️ ${esc(it.phonetic)}</div>
+                    ${it.tip ? `<div class="pron-tip">${esc(it.tip)}</div>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        // 6. Bilingual Fullscreen Phrase Cards
+        if (PHRASES.length) {
+          html += `
+            <div class="card">
+              <h3 class="card-title">🗣️ 實用大字溝通卡（點擊放大給對方看）</h3>
+              <div style="margin-top:10px;">${renderPhraseList(PHRASES)}</div>
+            </div>
+          `;
+        }
+
+        // 7. Key Notes
+        if (NOTES && Array.isArray(NOTES.bullets) && NOTES.bullets.length) {
+          html += `
+            <div class="card">
+              <h3 class="card-title">${esc(NOTES.title || '⚠️ 重要提醒')}</h3>
+              <ul style="margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--text-muted);">
+                ${NOTES.bullets.map(b => `<li>${esc(b)}</li>`).join('')}
+              </ul>
+            </div>
+          `;
+        }
+
+        root.innerHTML = html;
+
+        // Wire currency inputs
+        if (CURRENCY && CURRENCY.localPerHome) {
+          const localEl = document.getElementById('calc-local');
+          const homeEl = document.getElementById('calc-home');
+          const rate = Number(CURRENCY.localPerHome);
+          localEl.addEventListener('input', () => {
+            const v = parseFloat(localEl.value);
+            homeEl.value = isNaN(v) ? '' : Math.round(v / rate);
+          });
+          homeEl.addEventListener('input', () => {
+            const v = parseFloat(homeEl.value);
+            localEl.value = isNaN(v) ? '' : Math.round(v * rate);
+          });
+        }
+
+        renderChecklist();
+      }
+
+      function renderChecklist() {
+        const box = document.getElementById('checklist-box');
+        if (!box) return;
+        let done = 0;
+        box.innerHTML = CHECKLIST.map(it => {
+          const isDone = !!state.checks[it.id];
+          if (isDone) done++;
+          return `
+            <div class="check-item ${isDone ? 'done' : ''}" data-action="toggle-check" data-id="${esc(it.id)}">
+              <div class="check-box">${isDone ? '✓' : ''}</div>
+              <div class="check-text">${esc(it.text)}</div>
+            </div>
+          `;
+        }).join('');
+        const prog = document.getElementById('check-progress');
+        if (prog) prog.textContent = `${done}/${CHECKLIST.length}`;
+      }
+
+      // ========= GLOBAL EVENT DELEGATION =========
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+        const action = target.getAttribute('data-action');
+        if (action === 'toggle-mode') {
+          toggleMode();
+        } else if (action === 'home-card') {
+          openHomeCard();
+        } else if (action === 'switch-tab') {
+          switchTab(target.getAttribute('data-tab'));
+        } else if (action === 'select-day') {
+          state.dayIdx = Number(target.getAttribute('data-idx')) || 0;
+          saveState();
+          renderDaySelector();
+          renderDayContent();
+        } else if (action === 'select-day-opt') {
+          state.dayOpt[state.dayIdx] = Number(target.getAttribute('data-opt')) || 0;
+          saveState();
+          renderDayContent();
+        } else if (action === 'select-cat') {
+          state.placeCat = target.getAttribute('data-cat') || 'all';
+          renderPlaceFilters();
+          renderPlaces();
+        } else if (action === 'toggle-booked') {
+          const id = target.getAttribute('data-id');
+          state.booked[id] = !state.booked[id];
+          saveState();
+          renderPlaces();
+          showToast(state.booked[id] ? '✅ 已標記為「已完成訂位」！' : '已取消訂位標記');
+        } else if (action === 'toggle-check') {
+          const id = target.getAttribute('data-id');
+          state.checks[id] = !state.checks[id];
+          saveState();
+          renderChecklist();
+        } else if (action === 'select-custom-sub') {
+          const tabId = target.getAttribute('data-tab');
+          const subId = target.getAttribute('data-sub');
+          state.customSub[tabId] = subId;
+          saveState();
+          const ct = CUSTOM_TABS.find(x => x.id === tabId);
+          if (ct) renderCustomTab(ct);
+        } else if (action === 'copy') {
+          const idx = Number(target.getAttribute('data-idx'));
+          if (!isNaN(idx) && idx >= 0 && idx < COPY_STORE.length) {
+            copyText(COPY_STORE[idx]);
+          }
+        } else if (action === 'open-modal') {
+          const idx = Number(target.getAttribute('data-idx'));
+          if (!isNaN(idx) && idx >= 0 && idx < MODAL_STORE.length) {
+            openModal(MODAL_STORE[idx]);
+          }
+        } else if (action === 'quick-amt') {
+          const val = Number(target.getAttribute('data-val'));
+          const localEl = document.getElementById('calc-local');
+          const homeEl = document.getElementById('calc-home');
+          if (localEl && homeEl && CURRENCY && CURRENCY.localPerHome) {
+            localEl.value = val;
+            homeEl.value = Math.round(val / Number(CURRENCY.localPerHome));
+          }
+        }
+      });
+
+      document.getElementById('place-search').addEventListener('input', renderPlaces);
+      document.getElementById('phrase-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'phrase-modal') closeModal();
+      });
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('modal-copy-btn').addEventListener('click', () => {
+        copyText(modalCopyVal, '✅ 已複製文字！');
+      });
+
+      // ========= INIT =========
+      buildChrome();
+      applyModeUI();
+      renderDaySelector();
+      renderDayContent();
+      renderPlaceFilters();
+      renderPlaces();
+      CUSTOM_TABS.forEach(renderCustomTab);
+      renderTools();
+      switchTab(state.activeTab);
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>

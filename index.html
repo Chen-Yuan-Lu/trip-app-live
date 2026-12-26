@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F766E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Trip App Builder ✈️ 離線旅遊 App 分享中心</title>
+  <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+    (function () {
+        var script = document.createElement("script");
+        script.async = 1;
+        script.setAttribute("data-cmp-ab","2");
+        script.src = 'https://emrldtp.com/NjI0ODIy.js?t=624822';
+        document.head.appendChild(script);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #FBF8F3;
+      --surface: #FFFFFF;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --line: #E7E5E4;
+      --brand: #0F766E;
+      --brand-dark: #115E59;
+      --amber-bg: #FEF3C7;
+      --amber-ink: #92400E;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    header {
+      margin-bottom: 18px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--brand);
+      background: #CCFBF1;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .live-banner {
+      background: linear-gradient(135deg, #0F766E 0%, #115E59 60%, #134E4A 100%);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.18);
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34D399;
+      display: inline-block;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.28);
+    }
+    .live-banner h2 {
+      margin: 0 0 6px;
+      font-size: 19px;
+    }
+    .live-banner p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.92);
+    }
+    .live-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-live {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      color: #0F766E;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      flex: 1 1 200px;
+    }
+    .btn-radar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FEF3C7;
+      color: #92400E;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      flex: 1 1 220px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    .btn-ghost-light {
+      background: rgba(255,255,255,0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.3);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .live-note {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: rgba(255,255,255,0.78);
+    }
+    .static-notice {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+    .notice-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      margin-bottom: 6px;
+    }
+    .static-notice p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .sec-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sec-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .trips-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .trip-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--accent, var(--brand));
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: 0 2px 10px rgba(28, 25, 23, 0.04);
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-head {
+      min-width: 0;
+      flex: 1;
+    }
+    .card-head h3 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .hotel-line {
+      font-size: 12.5px;
+      color: #44403C;
+      background: #F5F5F4;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: #F5F5F4;
+      color: #44403C;
+    }
+    .chip-warn {
+      background: var(--amber-bg);
+      color: var(--amber-ink);
+    }
+    .chip-info {
+      background: #E0F2FE;
+      color: #075985;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-primary {
+      flex: 1 1 150px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent, var(--brand));
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: 11px;
+    }
+    .btn-secondary {
+      flex: 1 1 130px;
+      background: #F5F5F4;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+    .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 12.5px;
+      padding: 10px 10px;
+      border-radius: 11px;
+    }
+    .pwa-guide {
+      margin-top: 22px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .pwa-guide h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 520px) {
+      .guide-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .guide-box {
+      background: #FAFAF9;
+      border: 1px solid #EFECE8;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .guide-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(20px);
+      background: #1C1917;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 99;
+      max-width: calc(100vw - 32px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="kicker">TRIP APP BUILDER · 離線旅遊 PWA</div>
+      <h1>✈️ 旅遊懶人包 App 分享中心</h1>
+      <p class="lead">丟連結給朋友就能立刻開用！支援離線快取、多路線切換、匯率換算、當地地址司機卡與行前直達連結。</p>
+    </header>
+
+    
+    <section class="live-banner" aria-label="線上 AI 行程生成器">
+      <div class="live-pill"><span class="pulse"></span> LIVE 互動生成服務運行中</div>
+      <h2>✨ 客製你的下一趟行程 App</h2>
+      <p>30 秒直覺點選旅遊風格與硬條件，AI 即時生成含機票／飯店／eSIM 直達連結與氣象提醒的離線手機 App，也可直接使用即時機票與飯店比價雷達。</p>
+      <div class="live-actions">
+        <a class="btn-live" href="https://trained-magnificent-finger-ebook.trycloudflare.com" target="_blank" rel="noopener noreferrer">🚀 開啟線上 AI 行程生成器</a>
+        <a class="btn-radar" href="https://trained-magnificent-finger-ebook.trycloudflare.com/flights" target="_blank" rel="noopener noreferrer">✈️ 聰明找機票＆飯店即時比價雷達</a>
+        <button class="btn-ghost-light" type="button" onclick="copyText('https://trained-magnificent-finger-ebook.trycloudflare.com', this)">🔗 複製生成器連結</button>
+      </div>
+      <div class="live-note">安全架構：Gemini / SerpApi / Travelpayouts 金鑰僅保存於主揪本機後端，前端與靜態站點零金鑰外洩。</div>
+    </section>
+
+    <div class="sec-title">
+      <span>📱 已發佈的離線行程 App</span>
+      <span class="sec-count">5 趟行程可立即開啟</span>
+    </div>
+
+    <main class="trips-grid">
+      
+      <article class="trip-card" style="--accent:#0F766E">
+        <div class="card-top">
+          <div class="badge" style="background:#0F766E">VN</div>
+          <div class="card-head">
+            <h3>🇻🇳 峴港懶人包 2026</h3>
+            <p class="subtitle">☀️ 陽光模式 · Awaken 12/21–31</p>
+          </div>
+        </div>
+        <div class="hotel-line">🏨 Awaken Da Nang Hotel</div>
+        <div class="chips"><span class="chip">📅 11 天行程</span><span class="chip">📍 55 個精選點位</span><span class="chip">👤 11天獨旅</span></div>
+        <div class="card-actions">
+          <a class="btn-primary" href="./danang-2026/">📱 開啟行程 App</a>
+          <button class="btn-secondary" type="button" onclick="copyTripUrl('danang-2026', this)">🔗 複製分享連結</button>
+          <a class="btn-mini" href="./danang-2026/danang-2026_pwa.zip" download>📦 離線 ZIP</a>
+        </div>
+      </article>
+
+      <article class="trip-card" style="--accent:#1D4ED8">
+        <div class="card-top">
+          <div class="badge" style="background:#1D4ED8">TH</div>
+          <div class="card-head">
+            <h3>🇹🇭 曼谷極致 CP 4天快閃</h3>
+            <p class="subtitle">⚡ 極簡 3 分頁 · 精算美食與交通</p>
+          </div>
+        </div>
+        <div class="hotel-line">🏨 Eastin Grand Hotel Phayathai</div>
+        <div class="chips"><span class="chip">📅 2 天行程</span><span class="chip">📍 3 個精選點位</span><span class="chip">👥 4人好友・主揪方案</span><span class="chip chip-warn">🛡️ 避開：不吃牛</span></div>
+        <div class="card-actions">
+          <a class="btn-primary" href="./bangkok-cp-3tab/">📱 開啟行程 App</a>
+          <button class="btn-secondary" type="button" onclick="copyTripUrl('bangkok-cp-3tab', this)">🔗 複製分享連結</button>
+          <a class="btn-mini" href="./bangkok-cp-3tab/bangkok-cp-3tab_pwa.zip" download>📦 離線 ZIP</a>
+        </div>
+      </article>
+
+      <article class="trip-card" style="--accent:#9F1239">
+        <div class="card-top">
+          <div class="badge" style="background:#9F1239">KY</div>
+          <div class="card-head">
+            <h3>京都關西・鐵道秘境與海港美食 10 日</h3>
+            <p class="subtitle">零 CDN 離線手機旅遊 App</p>
+          </div>
+        </div>
+        
+        <div class="chips"></div>
+        <div class="card-actions">
+          <a class="btn-primary" href="./kyoto-f00b7c/">📱 開啟行程 App</a>
+          <button class="btn-secondary" type="button" onclick="copyTripUrl('kyoto-f00b7c', this)">🔗 複製分享連結</button>
+          <a class="btn-mini" href="./kyoto-f00b7c/kyoto-f00b7c_pwa.zip" download>📦 離線 ZIP</a>
+        </div>
+      </article>
+
+      <article class="trip-card" style="--accent:#1E3A8A">
+        <div class="card-top">
+          <div class="badge" style="background:#1E3A8A">PA</div>
+          <div class="card-head">
+            <h3>巴黎 10 天極致精明享樂・城市生活感漫遊</h3>
+            <p class="subtitle">零 CDN 離線手機旅遊 App</p>
+          </div>
+        </div>
+        
+        <div class="chips"></div>
+        <div class="card-actions">
+          <a class="btn-primary" href="./paris-2d09ec/">📱 開啟行程 App</a>
+          <button class="btn-secondary" type="button" onclick="copyTripUrl('paris-2d09ec', this)">🔗 複製分享連結</button>
+          <a class="btn-mini" href="./paris-2d09ec/paris-2d09ec_pwa.zip" download>📦 離線 ZIP</a>
+        </div>
+      </article>
+
+      <article class="trip-card" style="--accent:#1E3A8A">
+        <div class="card-top">
+          <div class="badge" style="background:#1E3A8A">PA</div>
+          <div class="card-head">
+            <h3>巴黎 8 天在地巷弄職人與老城深度漫遊</h3>
+            <p class="subtitle">零 CDN 離線手機旅遊 App</p>
+          </div>
+        </div>
+        
+        <div class="chips"></div>
+        <div class="card-actions">
+          <a class="btn-primary" href="./paris-a0c929/">📱 開啟行程 App</a>
+          <button class="btn-secondary" type="button" onclick="copyTripUrl('paris-a0c929', this)">🔗 複製分享連結</button>
+          <a class="btn-mini" href="./paris-a0c929/paris-a0c929_pwa.zip" download>📦 離線 ZIP</a>
+        </div>
+      </article>
+    </main>
+
+    <section class="pwa-guide" aria-label="手機加到主畫面教學">
+      <h3>📲 2 步驟加到手機主畫面（出國零網路照樣用）</h3>
+      <div class="guide-grid">
+        <div class="guide-box">
+          <strong>🍎 iPhone（Safari）</strong>
+          1. 點開上方任一行程 App<br />
+          2. 點底部「分享 ⬆️」→「加入主畫面」即成獨立 App 圖示
+        </div>
+        <div class="guide-box">
+          <strong>🤖 Android（Chrome）</strong>
+          1. 點開上方任一行程 App<br />
+          2. 點右上「⋮」→「加到主畫面 / 安裝應用程式」
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      零 CDN 靜態離線架構 · 永久公開 HTTPS 託管 · 最後更新：2026-12-26 16:39
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+    function copyText(text, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('✅ 已複製連結，直接貼給朋友即可使用！');
+          if (btn) {
+            const orig = btn.textContent;
+            btn.textContent = '✅ 已複製';
+            setTimeout(() => btn.textContent = orig, 1600);
+          }
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('✅ 已複製分享連結！'); }
+      catch (e) { showToast('請手動複製網址：' + text); }
+      document.body.removeChild(ta);
+    }
+    function copyTripUrl(slug, btn) {
+      const base = window.location.href.replace(/index\.html([?#].*)?$/, '').replace(/([?#].*)?$/, '');
+      const normalized = base.endsWith('/') ? base : base + '/';
+      copyText(normalized + slug + '/', btn);
+    }
+  </script>
+</body>
+</html>
